@@ -161,10 +161,9 @@
     }
     b.textContent = text;
   }
-  // Bill desk seedha khulta hai: popup ki jagah neeche chhota button, login tabhi jab dabayein.
-  const onDesk = () => document.body.dataset.desk === '1';
+  // Sirf admin page par login popup. Bill desk / kitchen par kabhi popup nahi, bas neeche chhota button.
   function askLogin(msg) {
-    if (!onDesk()) return connectBox(msg);
+    if (document.getElementById('gate')) return connectBox(msg);
     badge('⚠ Not synced · Tap to sign in');
     const b = document.getElementById('syncBadge');
     b.style.cursor = 'pointer';
@@ -201,5 +200,14 @@
   }
 
   addEventListener('online', () => schedule(0));
-  addEventListener('load', () => { if (connected()) run(); else askLogin(); });
+  // Admin > Settings ke QR / link se device jodna: kuch type nahi karna padta.
+  async function pair(key) {
+    history.replaceState(null, '', location.pathname + location.search); // key address bar mein na rahe
+    badge('Connecting this device…');
+    try { await connect(key); location.reload(); }
+    catch (e) { badge(''); askLogin(e.status === 401 ? 'This setup link has expired. Create a new one in Admin → Settings.' : 'Could not connect. Check the internet and open the setup link again.'); }
+  }
+  const pairKey = () => (location.hash.match(/^#pair=([0-9a-f]{64})$/) || [])[1];
+  addEventListener('hashchange', () => { if (pairKey()) pair(pairKey()); });
+  addEventListener('load', () => { if (pairKey()) pair(pairKey()); else if (connected()) run(); else askLogin(); });
 })();

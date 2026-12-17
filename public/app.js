@@ -200,11 +200,15 @@ $('pm').onclick=e=>{const b=e.target.closest('button');if(!b)return;pay=b.datase
 
 function setPay(p){pay=p;[...$('pm').children].forEach(x=>x.classList.toggle('on',x.dataset.p===p));syncPay()}
 function syncPay(){$('cashBox').classList.toggle('hide',pay!=='Cash');upiQR()}
+const upiAccounts=()=>(settings.upiList||(settings.upi?[{id:settings.upi}]:[])).filter(u=>u&&u.id);
+const upiPicked=()=>{const l=upiAccounts();let id='';try{id=localStorage.getItem('cc_upi_sel')}catch(e){}return l.find(u=>u.id===id)||l[0]};
 function upiQR(){const b=$('upiBox');if(pay!=='UPI'){b.classList.add('hide');b.innerHTML='';return}
- b.classList.remove('hide');const vpa=S('upi','');
- if(!vpa){b.innerHTML='<p class="hint2">Add your UPI ID in Admin → Settings to show a payment QR here.</p>';return}
- try{const qr=qrcode(0,'M');qr.addData(`upi://pay?pa=${encodeURIComponent(vpa)}&pn=${encodeURIComponent(SHOP)}&am=${total.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Token '+pad(nextToken()))}`);qr.make();
-  b.innerHTML=`<div class="upiqr">${qr.createSvgTag({cellSize:5,margin:2,scalable:true})}<p><b>Scan to pay ${fmt(total)}</b><br><small>${esc(vpa)}</small></p></div>`}catch(e){b.innerHTML='<p class="hint2">Could not draw the QR. Check the UPI ID in Admin → Settings.</p>'}}
+ b.classList.remove('hide');const l=upiAccounts(),u=upiPicked();
+ if(!u){b.innerHTML='<p class="hint2">Add your UPI ID in Admin → Settings to show a payment QR here.</p>';return}
+ const pick=l.length>1?'<div class="upipick" role="group" aria-label="Choose payment QR">'+l.map(x=>`<button type="button" data-upi="${esc(x.id)}" class="${x===u?'on':''}" aria-pressed="${x===u}">${esc(x.name||x.id)}</button>`).join('')+'</div>':'';
+ try{const qr=qrcode(0,'M');qr.addData(`upi://pay?pa=${encodeURIComponent(u.id)}&pn=${encodeURIComponent(SHOP)}&am=${total.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Token '+pad(nextToken()))}`);qr.make();
+  b.innerHTML=pick+`<div class="upiqr">${qr.createSvgTag({cellSize:5,margin:2,scalable:true})}<p><b>Scan to pay ${fmt(total)}</b><br><small>${esc(u.name?u.name+' · '+u.id:u.id)}</small></p></div>`}catch(e){b.innerHTML=pick+'<p class="hint2">Could not draw the QR. Check the UPI ID in Admin → Settings.</p>'}}
+$('upiBox').onclick=e=>{const b=e.target.closest('[data-upi]');if(!b)return;try{localStorage.setItem('cc_upi_sel',b.dataset.upi)}catch(x){}upiQR()};
 /* loyalty points: earned on paid orders, redeemed as rupees off */
 function pointsOf(phone){let e=0,r=0;for(const o of orders){if(o.phone!==phone||o.status==='void')continue;e+=o.earn||0;r+=o.redeem||0}return Math.max(0,e-r)}
 function renderLoy(){const box=$('loyBox'),p=normPhone($('cphone').value),L=loy();
@@ -273,13 +277,13 @@ $('done').onclick=()=>{
  const compItems=Object.keys(comps).filter(i=>comps[i]>0&&prod(i)).map(i=>({pid:i,name:prod(i).name,price:priceOf(i),qty:comps[i],cost:costOf(i)}));
  if(!items.length&&!compItems.length)return;
  const L=loy(),f={items,comps:compItems,redeem:c.rd,earn:phone&&L.on?Math.floor(c.tot*L.rate/100):0,sub:c.sub,coupon:c.cp&&c.cp.ok?{code:c.cp.c.code,amt:c.cd}:null,disc:c.d,dtype,dval:dv,discLabel:dtype==='pct'?`Discount (${dv}%)`:'Discount',gst:c.gst,total:c.tot,
-  pay,recv:pay==='Cash'?recv:0,name:$('cname').value.trim(),phone,table:tableValue()};
+  pay,upiTo:pay==='UPI'&&upiPicked()?(upiPicked().name||upiPicked().id):'',recv:pay==='Cash'?recv:0,name:$('cname').value.trim(),phone,table:tableValue()};
  if(edit){const eo=orders.find(x=>x.id===edit.id);
   if(!eo||eo.status!=='pending'){toast('This order was already served, so it is locked');exitEdit();resetBill();$('back').click();refresh();return}
   adjStock(allIt(eo),1);Object.assign(eo,f,{edited:Date.now()});adjStock(allIt(eo),-1);audit('Order edited','Token #'+pad(eo.token)+' · '+fmt(eo.total));save();exitEdit();resetBill();$('back').click();refresh();
   toast(`Token #${pad(eo.token)} updated`);openReceipt(eo,'edited');return}
  const o={id:Date.now(),token:nextToken(),bill:orderNo,ts:Date.now(),...f,status:'pending'};
- orders.unshift(o);orderNo++;adjStock(allIt(o),-1);audit('Order placed','Token #'+pad(o.token)+' · '+fmt(o.total)+' · '+o.pay+(o.disc?' · discount '+fmt(o.disc):'')+(o.redeem?' · points '+fmt(o.redeem):'')+(o.coupon?' · '+o.coupon.code:''));save();
+ orders.unshift(o);orderNo++;adjStock(allIt(o),-1);audit('Order placed','Token #'+pad(o.token)+' · '+fmt(o.total)+' · '+o.pay+(o.upiTo?' ('+o.upiTo+')':'')+(o.disc?' · discount '+fmt(o.disc):'')+(o.redeem?' · points '+fmt(o.redeem):'')+(o.coupon?' · '+o.coupon.code:''));save();
  resetBill();$('back').click();refresh();
  toast(`Token #${pad(o.token)} generated`);openReceipt(o,true)};
 // Print from a plain page element, not the modal <dialog> (dialogs are height-capped and clip the bill when printed)
@@ -332,7 +336,7 @@ function renderOrders(){
  $('olist').innerHTML=f.length?f.map(o=>`<article class="ocard ${o.status}">
   <div class="otok">#${pad(o.token)}</div>
   <div class="obody"><b>${o.items.map(i=>i.qty+'× '+esc(i.name)).join(', ')}${(o.comps||[]).length?`<span class="freeline"> + 🎁 ${o.comps.map(i=>i.qty+'× '+esc(i.name)).join(', ')} <em>free</em></span>`:''}</b>
-   <div class="muted">${range==='all'?dt(o.ts)+', ':''}${tm(o.ts)} · ${esc(o.pay).toUpperCase()}${o.phone?' · '+fmtPhone(o.phone):''}${o.name?' · '+esc(o.name):''}${o.table?' · '+esc(o.table):''}${o.coupon?' · 🏷 '+esc(o.coupon.code):''}${o.edited?' · edited ✎':''}${o.wa?' · WhatsApp sent ✓':''}</div>
+   <div class="muted">${range==='all'?dt(o.ts)+', ':''}${tm(o.ts)} · ${esc(o.pay).toUpperCase()}${o.upiTo?' ('+esc(o.upiTo)+')':''}${o.phone?' · '+fmtPhone(o.phone):''}${o.name?' · '+esc(o.name):''}${o.table?' · '+esc(o.table):''}${o.coupon?' · 🏷 '+esc(o.coupon.code):''}${o.edited?' · edited ✎':''}${o.wa?' · WhatsApp sent ✓':''}</div>
    <div class="oact"><span class="pill ${o.status}">${o.status==='served'?'Served':o.status==='void'?'Cancelled':'Pending'}</span><strong>${fmt(o.total)}</strong>
     <button data-act="print" data-oid="${o.id}" aria-label="Open token to reprint" title="Reprint token">🖨</button>
     <button data-act="wa" data-oid="${o.id}" aria-label="WhatsApp resend" title="WhatsApp resend">💬</button>

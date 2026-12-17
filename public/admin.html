@@ -302,6 +302,9 @@ a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--
 a.tile .ic{font-size:30px;line-height:1}a.tile b{font-size:17px}a.tile span{color:var(--mut);font-size:13px}
 a.tile.big{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff7e6;border-color:transparent}a.tile.big span{color:#f5dcc0}
 @media(max-width:560px){.tiles{grid-template-columns:1fr 1fr;gap:10px}a.tile{min-height:100px;padding:14px}a.tile span{font-size:12px}}
+@media(max-width:400px){.bar .seg{overflow-x:auto}.bar .seg button{flex:1 0 auto;padding-left:8px;padding-right:8px}}
+.upirow{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;margin-bottom:8px}.upirow input{min-width:0;width:100%}
+@media(max-width:560px){.upirow{grid-template-columns:1fr auto}.upirow .un{grid-column:1/-1}}
 /* dark theme: readable selected filter */
 :root[data-theme="dark"] .seg button.on{background:#c63c52;border-color:#c63c52;color:#fff7e6}
 </style></head><body class="locked">
@@ -582,7 +585,8 @@ a.tile.big{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color
   <div class="grid two">
    <form id="setf" autocomplete="off" class="stack">
     <div class="card sc"><div class="ch"><span class="ci" aria-hidden="true">🏪</span><div><h3>Shop details</h3><p class="sub">Printed on every token and used for the UPI payment QR.</p></div></div>
-     <div class="fld"><label class="f" for="sUpi">UPI ID (shows a payment QR for UPI bills)</label><input id="sUpi" placeholder="name@bank"></div>
+     <div class="fld"><span class="f">UPI IDs (each gets its own payment QR; the first is the default)</span><div id="upiRows"></div>
+      <button type="button" class="btn" id="upiAdd">+ Add UPI ID</button></div>
      <div class="fld"><label class="f" for="sAddr">Shop address (printed on token)</label><input id="sAddr"></div>
      <div class="fld"><label class="f" for="sPh">Shop phone</label><input id="sPh" type="tel"></div>
     </div>
@@ -599,6 +603,10 @@ a.tile.big{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color
    </form>
 
    <div class="stack">
+    <div class="card sc"><div class="ch"><span class="ci" aria-hidden="true">📱</span><div><h3>Add a device</h3><p class="sub">Connect the Bill desk or Kitchen phone by scanning a QR code. No username or password to type.</p></div></div>
+     <div class="row"><button class="btn pri" type="button" data-pair="billdesk">Bill desk QR</button><button class="btn pri" type="button" data-pair="kitchen">Kitchen QR</button></div>
+     <div id="pairBox" style="text-align:center"></div>
+     <div class="warn" style="margin:10px 0 0">This QR code and link give full access to the shop data. Show them only to your own devices.</div></div>
     <div class="card sc"><div class="ch"><span class="ci" aria-hidden="true">🔐</span><div><h3>Account &amp; security</h3><p class="sub">This password opens the admin console. The billing counter also asks for it before cancelling orders, giving discounts or changing coupons.</p></div></div>
      <form id="pwf" autocomplete="off" class="stack">
       <div class="fld"><label class="f" for="pwCur">Current password</label><input id="pwCur" type="password" autocomplete="current-password"></div>
@@ -609,10 +617,10 @@ a.tile.big{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color
      <div class="sdiv"></div>
      <div class="fld"><label class="f" for="sLock">Auto-lock after no activity</label>
       <select id="sLock"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></div>
-     <div class="note" style="margin-top:14px">The console asks for the password every time it is opened or refreshed, and locks itself when idle. Your sales data stays on this device's browser, so also keep the device itself locked.</div>
+     <div class="note" style="margin-top:14px">The console asks for the password every time it is opened or refreshed, and locks itself when idle. Keep your devices locked, as they hold your shop data.</div>
     </div>
     <div class="card sc"><div class="ch"><span class="ci" aria-hidden="true">💾</span><div><h3>Backup &amp; restore</h3><p class="sub">Keep a copy of your data safe outside this device.</p></div></div>
-     <div class="warn">All data lives in this browser on this device. <b>Take a backup regularly</b> and before clearing browser data or changing devices.</div>
+     <div class="warn"><b>Take a backup regularly</b>, especially before clearing browser data or changing devices.</div>
      <div class="row"><button class="btn pri" id="bk" type="button">Download full backup</button><label class="btn" style="cursor:pointer">Restore backup<input type="file" id="rs" accept=".json" class="hide"></label></div>
      <p class="sub" style="margin:12px 0 0">The backup does not contain your password. It does contain customer phone numbers, so keep the file private.</p></div>
     <div class="card sc"><div class="ch"><span class="ci" aria-hidden="true">🧹</span><div><h3>Start fresh (set everything to zero)</h3><p class="sub">Use this once, before you open the shop, to remove test bills.</p></div></div>
@@ -640,7 +648,7 @@ a.tile.big{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color
 </form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="db-sync.js"></script>
+<script src="db-sync.js"></script><script src="qrcode.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const fmt=n=>'₹'+(Math.round(n*100)/100).toLocaleString('en-IN',{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});
@@ -1182,12 +1190,25 @@ $('rMail').onclick=()=>{location.href=`mailto:${adminMail()}?subject=${encodeURI
 $('rCopy').onclick=()=>{$('rpt').select();try{navigator.clipboard.writeText($('rpt').value)}catch(e){document.execCommand('copy')}toast('Report copied')};
 
 /* =================== SETTINGS & ACCOUNT =================== */
-function fillSettings(){const s=settings();$('sUpi').value=s.upi||'';$('sOwn').value=s.ownerWa||'9315264440';$('sMail').value=s.adminMail||'chaatdachaska.noida@gmail.com';$('sAddr').value=s.addr||'Opposite D Mart, Tech Zone IV, Amrapali Dream Valley, Greater Noida, Uttar Pradesh 201318';$('sPh').value=s.shopPhone||'+91 93152 64440 · +91 97160 94440';$('sLow').value=s.lowStock??5;$('sLoyOn').checked=s.loyOn!==false;$('sLoyRate').value=s.loyRate??5;$('sLoyMin').value=s.loyMin??50;$('sLock').value=String(s.autoLock||10);
+function fillSettings(){const s=settings();fillUpi(s);$('sOwn').value=s.ownerWa||'9315264440';$('sMail').value=s.adminMail||'chaatdachaska.noida@gmail.com';$('sAddr').value=s.addr||'Opposite D Mart, Tech Zone IV, Amrapali Dream Valley, Greater Noida, Uttar Pradesh 201318';$('sPh').value=s.shopPhone||'+91 93152 64440 · +91 97160 94440';$('sLow').value=s.lowStock??5;$('sLoyOn').checked=s.loyOn!==false;$('sLoyRate').value=s.loyRate??5;$('sLoyMin').value=s.loyMin??50;$('sLock').value=String(s.autoLock||10);
  if(!localStorage.getItem('cc_rec'))$('recBox').innerHTML='<div class="warn" style="margin:10px 0 0">No recovery code exists yet. Tap “New recovery code” (needs your current password) and save it.</div>'}
-$('setf').onsubmit=e=>{e.preventDefault();const upi=$('sUpi').value.trim(),mail=$('sMail').value.trim();
- if(upi&&!/^[\w.\-]{2,}@\w{2,}$/.test(upi)){toast('UPI ID looks wrong (example: name@okhdfcbank)');return}
+function upiRow(u){const d=document.createElement('div');d.className='upirow';
+ d.innerHTML='<input class="un" placeholder="Label, e.g. Counter 1" aria-label="UPI label" maxlength="30"><input class="ui" placeholder="name@bank" aria-label="UPI ID" autocapitalize="none" spellcheck="false"><button type="button" class="btn" aria-label="Remove this UPI ID">✕</button>';
+ d.querySelector('.un').value=u.name||'';d.querySelector('.ui').value=u.id||'';d.querySelector('button').onclick=()=>d.remove();$('upiRows').appendChild(d)}
+function fillUpi(s){$('upiRows').textContent='';(s.upiList||(s.upi?[{id:s.upi}]:[{}])).forEach(upiRow)}
+$('upiAdd').onclick=()=>upiRow({});
+document.querySelectorAll('[data-pair]').forEach(b=>b.onclick=()=>{const k=localStorage.getItem('cc_sync_key'),box=$('pairBox');
+ if(!k){box.innerHTML='<p class="sub">Sign in on this device first: reload this page and use the Sign in box.</p>';return}
+ const url=location.origin+'/'+b.dataset.pair+'#pair='+k,q=qrcode(0,'M');q.addData(url);q.make();
+ box.innerHTML='<p><b>'+b.textContent.replace(' QR','')+'</b>: scan with that phone\'s camera</p><div style="max-width:240px;margin:0 auto;background:#fff;padding:8px;border-radius:12px">'+q.createSvgTag({cellSize:4,margin:4,scalable:true})+'</div><p><button type="button" class="btn">Copy link instead</button></p>';
+ box.querySelector('button').onclick=()=>navigator.clipboard.writeText(url).then(()=>toast('Link copied'),()=>toast('Could not copy the link'))});
+$('setf').onsubmit=e=>{e.preventDefault();const mail=$('sMail').value.trim();
+ const upiList=[...$('upiRows').children].map(r=>({name:r.querySelector('.un').value.trim(),id:r.querySelector('.ui').value.trim()})).filter(u=>u.id||u.name);
+ if(upiList.some(u=>!/^[\w.\-]{2,}@\w{2,}$/.test(u.id))){toast('UPI ID looks wrong (example: name@okhdfcbank)');return}
+ if(new Set(upiList.map(u=>u.id)).size<upiList.length){toast('The same UPI ID is added twice');return}
+ const upi=upiList[0]?.id||'';
  if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){toast('Email looks wrong');return}
- const s=Object.assign(settings(),{upi,adminMail:mail,ownerWa:$('sOwn').value.trim(),addr:$('sAddr').value.trim(),shopPhone:$('sPh').value.trim(),lowStock:Math.max(0,+$('sLow').value||0),loyOn:$('sLoyOn').checked,loyRate:Math.max(0,+$('sLoyRate').value||0),loyMin:Math.max(1,+$('sLoyMin').value||50)});
+ const s=Object.assign(settings(),{upi,upiList,adminMail:mail,ownerWa:$('sOwn').value.trim(),addr:$('sAddr').value.trim(),shopPhone:$('sPh').value.trim(),lowStock:Math.max(0,+$('sLow').value||0),loyOn:$('sLoyOn').checked,loyRate:Math.max(0,+$('sLoyRate').value||0),loyMin:Math.max(1,+$('sLoyMin').value||50)});
  if(put('rb_settings',s)){audit('Settings saved','');$('adminMail').textContent=adminMail();toast('Settings saved')}};
 $('sLock').onchange=()=>{const s=settings();s.autoLock=+$('sLock').value;put('rb_settings',s);audit('Auto-lock changed',s.autoLock+' min');bump();toast('Auto-lock set to '+s.autoLock+' minutes')};
 $('pwf').onsubmit=async e=>{e.preventDefault();

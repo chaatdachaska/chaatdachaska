@@ -407,3 +407,11 @@ header{position:relative}
 
 /* dark theme: enough contrast for light text on selected buttons */
 :root[data-theme="dark"] :is(.cats .on,.cats .on:hover,.badge,.seg .on,.primary){background:var(--acc-dk);border-color:var(--acc-dk)}
+
+/* several UPI IDs: cashier picks which QR to show */
+.upipick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.upipick button{flex:1 1 120px;min-height:46px;font-weight:700;overflow-wrap:anywhere}
+.upipick button.on{background:var(--acc-dk);border-color:var(--acc-dk);color:var(--acc-ink)}
+/* phones: wider item name, tabs share the full width on the bill desk */
+@media(max-width:480px){.slip{padding-left:14px;padding-right:14px}.line{gap:8px}.line>b{min-width:0}}
+@media(max-width:700px){body[data-desk] .tabs{grid-template-columns:repeat(2,1fr)}}
