@@ -18,10 +18,15 @@ async function setup(sql) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  const { DATABASE_URL, SYNC_KEY } = process.env;
-  if (!DATABASE_URL || !SYNC_KEY) return res.status(503).json({ error: 'DATABASE_URL / SYNC_KEY not set' });
-  if (!timingSafeEqual(hash(req.headers['x-sync-key'] || ''), hash(SYNC_KEY)))
-    return res.status(401).json({ error: 'Wrong sync key' });
+  const { DATABASE_URL, ADMIN_USER, ADMIN_PASS } = process.env;
+  if (!DATABASE_URL || !ADMIN_USER || !ADMIN_PASS)
+    return res.status(503).json({ error: 'DATABASE_URL / ADMIN_USER / ADMIN_PASS not set' });
+  // the browser sends SHA-256 of "username:password", never the password itself
+  const expected = hash(ADMIN_USER.trim().toLowerCase() + ':' + ADMIN_PASS).toString('hex');
+  if (!timingSafeEqual(hash(req.headers['x-sync-key'] || ''), hash(expected))) {
+    await new Promise(r => setTimeout(r, 800)); // slows down password guessing
+    return res.status(401).json({ error: 'Wrong username or password' });
+  }
 
   try {
     const sql = neon(DATABASE_URL);

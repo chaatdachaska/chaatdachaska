@@ -128,7 +128,7 @@
       if (navigator.locks) await navigator.locks.request('cc-sync', cycle); else await cycle();
       badge('');
     } catch (e) {
-      if (e.status === 401) { rawDel.call(LS, 'cc_sync_key'); connectBox('Sync key badal gayi hai, dobara daalein.'); }
+      if (e.status === 401) { rawDel.call(LS, 'cc_sync_key'); connectBox('Dobara login karein.'); }
       else badge('⚠ Sync ruka hua hai · ' + outbox().length + ' change pending');
     }
     running = false;
@@ -145,7 +145,6 @@
     for (const k of SCALARS)
       if (LS.getItem(k) != null && !seen.has('meta|' + k)) ops.push({ c: 'meta', id: k, d: LS.getItem(k) });
     for (let i = 0; i < ops.length; i += 200) await api('POST', key, '', { ops: ops.slice(i, i + 200) });
-    set('cc_outbox', '[]');
     apply(rows);
     set('cc_sync_rev', rev);
     set('cc_sync_key', key);
@@ -166,18 +165,22 @@
     const d = document.body.appendChild(document.createElement('dialog'));
     d.id = 'syncBox';
     d.style.cssText = 'border:0;border-radius:14px;padding:20px;width:min(320px,90vw);background:#fbf4e4;color:#3a1a10;font:15px sans-serif';
-    d.innerHTML = '<b>Database se connect karein</b><p id="syncMsg"></p>' +
-      '<input id="syncKey" type="password" placeholder="Sync key" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px">' +
-      '<p><button id="syncGo" type="button" style="padding:10px 16px">Connect</button> ' +
+    d.innerHTML = '<b>Login</b><p id="syncMsg"></p>' +
+      '<input id="syncUser" placeholder="Username" autocomplete="username" autocapitalize="none" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px;margin-bottom:8px">' +
+      '<input id="syncKey" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px">' +
+      '<p><button id="syncGo" type="button" style="padding:10px 16px">Login</button> ' +
       '<button id="syncSkip" type="button" style="padding:10px 16px">Abhi nahi</button></p>';
     const $ = id => d.querySelector('#' + id);
-    $('syncMsg').textContent = msg || 'Is device par ek baar sync key daalni hai.';
+    $('syncMsg').textContent = msg || 'Is device par ek baar login karna hai.';
     $('syncGo').onclick = async () => {
-      $('syncMsg').textContent = 'Connect ho raha hai…';
-      try { await connect($('syncKey').value.trim()); location.reload(); }
+      $('syncMsg').textContent = 'Login ho raha hai…';
+      try { const text = $('syncUser').value.trim().toLowerCase() + ':' + $('syncKey').value;
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        await connect([...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join(''));
+        location.reload(); }
       catch (e) {
-        $('syncMsg').textContent = e.status === 401 ? 'Galat sync key.'
-          : e.status === 503 ? 'Vercel mein DATABASE_URL / SYNC_KEY set nahi hai.' : 'Connect nahi hua. Internet aur setup check karein.';
+        $('syncMsg').textContent = e.status === 401 ? 'Galat username ya password.'
+          : e.status === 503 ? 'Vercel mein DATABASE_URL / ADMIN_USER / ADMIN_PASS set nahi hai.' : 'Connect nahi hua. Internet aur setup check karein.';
       }
     };
     $('syncKey').onkeydown = e => { if (e.key === 'Enter') $('syncGo').click(); };
