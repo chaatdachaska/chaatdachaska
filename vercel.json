@@ -2,16 +2,39 @@
   "framework": null,
   "outputDirectory": "public",
   "redirects": [
-    { "source": "/", "destination": "/home.html", "permanent": false }
+    {
+      "source": "/",
+      "destination": "/home",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/sw.js", "headers": [
-      { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
-      { "key": "Service-Worker-Allowed", "value": "/" }
-    ]},
-    { "source": "/(.*)\\.html", "headers": [
-      { "key": "Cache-Control", "value": "no-cache" },
-      { "key": "X-Robots-Tag", "value": "noindex" }
-    ]}
-  ]
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/(home|index|billdesk|admin|kitchen|help)?",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "cleanUrls": true
 }
