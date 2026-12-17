@@ -2,9 +2,11 @@
   "framework": null,
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/", "destination": "/home" }
+    { "source": "/", "destination": "/admin" }
   ],
   "redirects": [
+    { "source": "/home", "destination": "/admin", "permanent": false },
+    { "source": "/home.html", "destination": "/admin", "permanent": false },
     { "source": "/index", "destination": "/counter", "permanent": false },
     { "source": "/index.html", "destination": "/counter", "permanent": false }
   ],
@@ -23,7 +25,7 @@
       ]
     },
     {
-      "source": "/(home|counter|billdesk|admin|kitchen|help)?",
+      "source": "/(counter|billdesk|admin|kitchen|help)?",
       "headers": [
         {
           "key": "Cache-Control",

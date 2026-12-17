@@ -291,6 +291,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:0;box-s
 #gate .btn{border-radius:14px;padding:13px;font-weight:700;letter-spacing:.04em;transition:transform .15s,box-shadow .2s}
 #gate .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(138,20,38,.35)}
 @media(prefers-reduced-motion:reduce){#gate:after,#gate .logo{animation:none}}
+
+/* ---- Home tab (inside admin) ---- */
+.hstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.hstats .st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.hstats .st small{color:var(--mut);font-size:12px}.hstats .st b{display:block;font:400 26px/1.2 var(--disp);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+a.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-height:112px;transition:transform .12s,border-color .12s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--maroon);outline:none}
+a.tile .ic{font-size:30px;line-height:1}a.tile b{font-size:17px}a.tile span{color:var(--mut);font-size:13px}
+a.tile.big{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff7e6;border-color:transparent}a.tile.big span{color:#f5dcc0}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr;gap:10px}a.tile{min-height:100px;padding:14px}a.tile span{font-size:12px}}
 </style></head><body class="locked">
 
 <!-- ================= LOGIN GATE (the console never shows without it) ================= -->
@@ -337,7 +348,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:0;box-s
  <div class="hbtns"><span style="font-size:12px;opacity:.85" id="adminMail"></span>
   <button type="button" data-g="reports" id="gReports" aria-label="Reports">📊 Reports</button>
   <button type="button" data-g="settings" id="gSettings" aria-label="Settings">⚙️ Settings</button>
-  <a href="home.html" id="homeBtn">🏠 Home</a> <button type="button" id="moreBtn" aria-label="More" aria-expanded="false" aria-controls="hmore">⋯</button>
+  <a href="#home" id="homeBtn">🏠 Home</a> <button type="button" id="moreBtn" aria-label="More" aria-expanded="false" aria-controls="hmore">⋯</button>
   <div class="hmore" id="hmore"><a href="kitchen.html">🍳 Kitchen</a><a href="help.html">📖 Help</a><button id="theme" type="button">Theme</button><button id="lang" type="button">हिंदी</button><button id="lock" type="button">🔒 Lock</button></div>
  </div>
 </header>
@@ -360,8 +371,31 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:0;box-s
   <span class="upd" id="upd"></span>
  </div>
 
+
+ <!-- ===== HOME ===== -->
+ <div class="view" id="t-home">
+  <h2 class="sec">Today</h2>
+  <div class="hstats" id="hStats"></div>
+  <h2 class="sec">Main</h2>
+  <div class="tiles">
+   <a class="tile big" href="counter.html#billing"><div class="ic">🛒</div><b>Bill desk</b><span>Take an order and generate a token</span></a>
+   <a class="tile" href="counter.html#orders"><div class="ic">🧾</div><b>Orders</b><span>Live queue, reprint, edit</span></a>
+   <a class="tile" href="counter.html#customers"><div class="ic">👥</div><b>Customers</b><span>Repeat customers and visits</span></a>
+   <a class="tile" href="#menu"><div class="ic">🍽️</div><b>Menu</b><span>Items, prices, stock, bulk delete</span></a>
+   <a class="tile" href="#offers"><div class="ic">🏷️</div><b>Offers &amp; WhatsApp</b><span>Coupons and offer messages</span></a>
+  </div>
+  <h2 class="sec">More</h2>
+  <div class="tiles">
+   <a class="tile" href="billdesk.html"><div class="ic">💳</div><b>Cashier Bill desk</b><span>Separate screen for the counter person · no admin</span></a>
+   <a class="tile" href="kitchen.html"><div class="ic">🍳</div><b>Kitchen</b><span>Orders waiting to be served</span></a>
+   <a class="tile" href="#overview"><div class="ic">📊</div><b>Reports</b><span>Sales, expenses, profit and daily report</span></a>
+   <a class="tile" href="#settings"><div class="ic">⚙️</div><b>Settings</b><span>UPI, shop details, password, backup</span></a>
+   <a class="tile" href="help.html"><div class="ic">📖</div><b>Help</b><span>How to use every part of the app</span></a>
+  </div>
+ </div>
+
  <!-- ===== OVERVIEW ===== -->
- <div class="view" id="t-overview">
+ <div class="view hide" id="t-overview">
   <div id="lowbar"></div>
   <div class="grid kpis" id="kpis"></div>
   <div class="grid two" style="margin-top:16px">
@@ -656,7 +690,7 @@ $('fRec').onsubmit=async e=>{e.preventDefault();const w=lockedFor();
  if(a!==b){$('rErr').textContent='The two passwords do not match';return}
  localStorage.setItem('cc_pin',await sha(a));const code=genCode();await saveRecovery(code);clearFail();
  audit('Password reset with recovery code','');$('rCode').value=$('rPw1').value=$('rPw2').value='';$('rErr').textContent='';$('gCodeVal').textContent=code;gateMode('gCode')};
-function unlock(){unlocked=true;document.body.classList.remove('locked');$('gate').classList.add('hide');$('adminMail').textContent=adminMail();fillSettings();go(location.hash.slice(1)||'overview');bump()}
+function unlock(){unlocked=true;document.body.classList.remove('locked');$('gate').classList.add('hide');$('adminMail').textContent=adminMail();fillSettings();go(location.hash.slice(1)||'home');bump()}
 $('lock').onclick=()=>location.reload();
 let idleT;function bump(){clearTimeout(idleT);if(!unlocked)return;const m=+(settings().autoLock||10);idleT=setTimeout(()=>location.reload(),m*60000)}
 ['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,bump,{passive:true}));
@@ -709,7 +743,7 @@ function series(L,b){
  return{labs,rev,cnt,unit:'day'}}
 
 /* =================== tabs / router =================== */
-const TABS=['overview','analytics','orders','offers','customers','menu','profit','expenses','vendors','reports','settings','activity'];
+const TABS=['home','overview','analytics','orders','offers','customers','menu','profit','expenses','vendors','reports','settings','activity'];
 /* the five main tabs stay visible; everything else lives in one of two groups (Reports hub, Settings) */
 const GROUPS={reports:['overview','analytics','profit','expenses','vendors','reports'],settings:['settings','activity']};
 const grpOf=t=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(t))||'';
@@ -717,7 +751,7 @@ const lastIn={reports:'overview',settings:'settings'};
 const HERO={overview:['Business overview','Sales, busiest hours and best sellers in one place.'],analytics:['Sales analytics','See what sells, when it sells and who keeps coming back.'],profit:['Profit & loss','What came in, what went out and what you kept.'],expenses:['Expenses','Daily spends and monthly fixed costs, tracked together.'],vendors:['Vendors','Your suppliers, their contacts and what you buy from them.'],reports:['Daily report','Closing numbers for the day, ready to share on WhatsApp.'],settings:['Settings','Shop details, loyalty points, password and backup.'],activity:['Activity log','A record of every change made in this console.']};
 window.advOpen=false;function syncAdv(){document.querySelectorAll('#sub-reports .adv').forEach(b=>b.classList.toggle('hide',!(window.advOpen||['analytics','vendors'].includes(tab))));const a=$('advBtn');if(a)a.textContent=(window.advOpen||['analytics','vendors'].includes(tab))?'Less ▴':'More ▾'}
 function closeMore(){$('hmore').classList.remove('open');$('moreBtn').setAttribute('aria-expanded','false')}
-function go(t){tab=TABS.includes(t)?t:'overview';if(location.hash.slice(1)!==tab)history.replaceState(null,'','#'+tab);
+function go(t){tab=TABS.includes(t)?t:'home';if(location.hash.slice(1)!==tab)history.replaceState(null,'','#'+tab);
  const g=grpOf(tab);if(g)lastIn[g]=tab;
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide',v.id!=='t-'+tab));
  [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
@@ -735,12 +769,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('#hmore'))closeMore()
 addEventListener('hashchange',()=>{if(unlocked&&TABS.includes(location.hash.slice(1)))go(location.hash.slice(1))});
 function render(){if(!unlocked)return;load();
  $('upd').textContent='Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
- ({overview:rOverview,analytics:rAnalytics,orders:rOrders,offers:rOffers,customers:rCustomers,menu:rMenu,profit:rProfit,expenses:rExpenses,vendors:rVendors,reports:rReports,settings:()=>{},activity:rAudit})[tab]()}
+ ({home:rHome,overview:rOverview,analytics:rAnalytics,orders:rOrders,offers:rOffers,customers:rCustomers,menu:rMenu,profit:rProfit,expenses:rExpenses,vendors:rVendors,reports:rReports,settings:()=>{},activity:rAudit})[tab]()}
 $('range').onclick=e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;[...$('range').children].forEach(x=>x.classList.toggle('on',x===b));render()};
 
 /* =================== OVERVIEW =================== */
 function lowHtml(){const th=+(settings().lowStock??5),l=products.filter(p=>p.stock!=null&&p.stock<=th).sort((a,b)=>a.stock-b.stock);
  return l.length?`<div class="warn">⚠️ <b>Running low:</b> ${l.map(p=>`${esc(p.name)} (${p.stock<=0?'sold out':p.stock+' left'})`).join(' · ')}</div>`:''}
+function rHome(){const o=orders.filter(x=>dayKey(x.ts)===dayKey(Date.now())&&x.status!=='void'),pend=o.filter(x=>stOf(x)==='pending').length,th=+(settings().lowStock??5),low=products.filter(p=>p.stock!=null&&p.stock<=th).length;
+ $('hStats').innerHTML=[['Orders today',o.length],['Sales today',fmt(sum(o,x=>x.total))],['Waiting in kitchen',pend],['Low stock items',low]].map(x=>`<div class="st"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}
 function rOverview(){
  const b=bounds(),L=inRange(orders,b),P=b.prevFrom==null?null:inRange(orders,{from:b.prevFrom,to:b.prevTo}),s=stats(L),p=P&&stats(P);
  const pf=profitOf(L),exo=expenseOf(expFrom(b),b.to),nt=pf.profit-exo.total,pk=['Net Profit / Loss',`<span class="${nt<0?'dn':''}">${nt<0?'− ':''}${fmt(Math.abs(nt))}</span>`,costsSet()?(pf.missing?'Some cost prices missing':(exo.total?'After expenses':'Add expenses in Expenses tab')):'Set cost prices in Profit tab'];
