@@ -126,12 +126,13 @@
     running = true;
     try {
       if (navigator.locks) await navigator.locks.request('cc-sync', cycle); else await cycle();
-      badge('');
+      if (connected()) badge('');
     } catch (e) {
-      if (e.status === 401) { rawDel.call(LS, 'cc_sync_key'); connectBox('Dobara login karein.'); }
+      if (e.status === 401) { rawDel.call(LS, 'cc_sync_key'); askLogin('Dobara login karein.'); }
       else badge('⚠ Sync ruka hua hai · ' + outbox().length + ' change pending');
     }
     running = false;
+    if (!connected()) return;
     schedule(document.hidden ? 60000 : 8000); // gentler polling keeps the free Neon database able to sleep
   }
 
@@ -159,6 +160,15 @@
       b.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9998;background:#8a1426;color:#fff;padding:6px 10px;border-radius:8px;font:12px sans-serif';
     }
     b.textContent = text;
+  }
+  // Bill desk seedha khulta hai: popup ki jagah neeche chhota button, login tabhi jab dabayein.
+  const onDesk = () => document.body.dataset.desk === '1';
+  function askLogin(msg) {
+    if (!onDesk()) return connectBox(msg);
+    badge('⚠ Sync band hai · Login karne ke liye dabayein');
+    const b = document.getElementById('syncBadge');
+    b.style.cursor = 'pointer';
+    b.onclick = () => connectBox(msg);
   }
   function connectBox(msg) {
     if (document.getElementById('syncBox')) return;
@@ -189,5 +199,5 @@
   }
 
   addEventListener('online', () => schedule(0));
-  addEventListener('load', () => { if (connected()) run(); else connectBox(); });
+  addEventListener('load', () => { if (connected()) run(); else askLogin(); });
 })();
