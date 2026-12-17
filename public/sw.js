@@ -1,5 +1,5 @@
 // Offline support: cache the app files so billing keeps working when the internet drops.
-const V='ccc-v21',FILES=['admin','counter','billdesk','splash.js','billdesk-manifest.json','kitchen','style.css','app.js','db-sync.js','i18n.js','qrcode.js','logo.png','simple.css','simple.js','help','icon-192.png','icon-maskable-512.png','apple-touch-icon.png','rozha.woff','manifest.json'];
+const V='ccc-v22',FILES=['admin','counter','billdesk','splash.js','billdesk-manifest.json','kitchen','style.css','app.js','db-sync.js','i18n.js','qrcode.js','logo.png','simple.css','simple.js','help','icon-192.png','icon-maskable-512.png','apple-touch-icon.png','rozha.woff','manifest.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).pathname.startsWith('/api/'))return;
