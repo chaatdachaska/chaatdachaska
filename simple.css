@@ -1,0 +1,33 @@
+/* ===== Simple mode: fewer buttons on screen, details open only when needed ===== */
+/* header: only the essentials; everything else lives in the three-dot menu */
+header #moreBtn{display:inline-grid!important;place-items:center;cursor:pointer}
+header .hmore{display:none!important;position:absolute;right:12px;top:calc(100% - 4px);z-index:60;background:#4a0914;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px;min-width:210px;flex-direction:column;gap:6px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+header .hmore.open{display:flex!important}
+header .hmore a,header .hmore button{display:flex;align-items:center;gap:10px;text-align:left;justify-content:flex-start;border-radius:10px;padding:12px 14px;font-size:14.5px;width:auto;height:auto;min-height:0}
+#clock,#adminMail{display:none!important}
+/* billing: no tip line, customer + discount sections fold away until needed */
+.menu-side>.hint{display:none}
+.custbar{padding:10px 14px}
+.custbar .cb-h{cursor:pointer;margin-bottom:0;align-items:center;flex-wrap:nowrap}
+.custbar .cb-h span{flex:1;text-align:right}
+.custbar .cb-h::after{content:"▾";font-size:15px;color:var(--mute,#7d6a5e);transition:transform .15s}
+.custbar:not(.mini) .cb-h{margin-bottom:10px}
+.custbar:not(.mini) .cb-h::after{transform:rotate(180deg)}
+.custbar.mini .cb-grid,.custbar.mini .cb-row,.custbar.mini .hint2{display:none}
+details.more{margin:12px 0;border:1px solid var(--line,#ecdfc4);border-radius:14px;background:var(--card,#fffdf7)}
+details.more>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary small{font-weight:500;color:var(--mute,#7d6a5e);margin-left:6px}
+details.more>summary::after{content:"+";font-size:20px;line-height:1;color:var(--acc,#8a1426)}
+details.more[open]>summary::after{content:"\2212"}
+details.more>.comp,details.more>.opts{margin-left:12px;margin-right:12px}
+details.more>.opts{margin-bottom:12px}
+/* admin: the less-used report pages hide behind "More" */
+.subtabs .adv.hide{display:none}
+/* home: first-time checklist */
+.start{background:var(--card,#fffdf7);border:1px solid var(--line,#ecdfc4);border-left:5px solid var(--gold,#e0a21b);border-radius:16px;padding:16px 18px;margin:6px 0 18px}
+.start h3{margin:0 0 6px;font-size:17px}
+.start ol{margin:8px 0 0;padding-left:20px;line-height:1.7}
+.start a{color:var(--maroon,#8a1426);font-weight:700}
+/* small screens: keep the header on one line */
+@media(max-width:640px){#hToday{display:none!important}.custbar .cb-h span{display:none}}

@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script src="splash.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Chaat Da Chaska · Admin</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="simple.css"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#8a1426">
+<script>try{var t=localStorage.getItem('rb_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#fbf4e4;--card:#fffdf7;--ink:#2b1a14;--mut:#7d6a5e;--line:#ecdfc4;--maroon:#8a1426;--maroon2:#6b0f1e;--gold:#e0a21b;--green:#1f8a5b;--red:#c0392b;--blue:#2f6fb3;--shadow:0 1px 2px rgba(60,30,10,.06),0 6px 18px rgba(60,30,10,.06)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1210;--card:#251a17;--ink:#f6ecde;--mut:#b09c8e;--line:#3a2a25;--maroon:#e0566a;--maroon2:#c63c52;--gold:#f0b73a;--green:#46c58a;--red:#ef6b5c;--blue:#6aa7e6;--shadow:none}}
+:root[data-theme="dark"]{--bg:#1a1210;--card:#251a17;--ink:#f6ecde;--mut:#b09c8e;--line:#3a2a25;--maroon:#e0566a;--maroon2:#c63c52;--gold:#f0b73a;--green:#46c58a;--red:#ef6b5c;--blue:#6aa7e6;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.hide{display:none!important}
+body.locked nav.tabs,body.locked main,body.locked .hbtns{display:none!important}
+header{background:linear-gradient(135deg,#8a1426,#5e0b19);color:#fff7e6;padding:12px max(16px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:50px;height:50px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold)}
+.brand h1{margin:0;font-size:19px;letter-spacing:.2px}
+.brand span{font-size:12px;opacity:.85}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hbtns a,.hbtns button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff7e6;padding:7px 12px;border-radius:999px;text-decoration:none;font-size:13px}
+.hbtns a:hover,.hbtns button:hover{background:rgba(255,255,255,.22)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:3px solid var(--gold);display:flex;justify-content:center;gap:4px;padding:0 max(10px,env(safe-area-inset-left))}
+nav.tabs>*{display:flex;align-items:center;gap:7px;flex:0 1 auto;border:0;background:none;padding:13px 18px;color:var(--mut);font-weight:600;font-size:14.5px;border-bottom:3px solid transparent;margin-bottom:-3px;white-space:nowrap;text-decoration:none;cursor:pointer}
+nav.tabs>*:hover{color:var(--ink)}
+nav.tabs>*.on{color:var(--maroon);border-bottom-color:var(--maroon)}
+nav.tabs i{font-style:normal;font-size:17px;line-height:1}
+main{max-width:1180px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:2px 0 16px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;color:var(--mut)}
+.seg button.on{background:var(--maroon);color:#fff}
+.upd{color:var(--mut);font-size:12px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:0 0 2px;font-size:15px}
+.card .sub,.sub{margin:0 0 12px;color:var(--mut);font-size:12.5px}
+.kpi small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.kpi b{display:block;font-size:25px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--mut)}
+.up{color:var(--green)}.dn{color:var(--red)}
+.kpi.hl{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff7e6;border-color:transparent}
+.kpi.hl small,.kpi.hl .d{color:#f5dcc0}
+.stack>*+*{margin-top:16px}
+h2.sec{font-size:17px;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h2.sec:first-child{margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.bar-cell{position:relative;min-width:90px}
+.bar-cell i{position:absolute;left:0;top:50%;height:60%;transform:translateY(-50%);background:var(--gold);opacity:.35;border-radius:4px}
+.bar-cell span{position:relative}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.served,.pill.live{background:rgba(31,138,91,.15);color:var(--green)}
+.pill.pending{background:rgba(224,162,27,.2);color:#a8730a}
+:root[data-theme="dark"] .pill.pending{color:var(--gold)}
+.pill.void{background:rgba(192,57,43,.15);color:var(--red)}
+.pill.off,.pill.exp{background:rgba(125,106,94,.18);color:var(--mut)}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.btn:hover{border-color:var(--maroon)}
+.btn.pri{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.btn.wa{background:#1fa855;color:#fff;border-color:#1fa855}
+.btn.dng{color:var(--red)}
+.btn.sm{padding:4px 9px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+a.btn{text-decoration:none;color:var(--ink);display:inline-block}a.btn.wa{color:#fff}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:0}
+input[type=checkbox]{padding:0;accent-color:var(--maroon);width:17px;height:17px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+td input:not([type=checkbox]){width:100%}
+td input[type=number]{width:90px}
+label.f{display:block;font-size:12.5px;color:var(--mut);margin:0 0 4px}
+.fld input,.fld select,.fld textarea{width:100%}
+.empty{color:var(--mut);padding:18px 4px;text-align:center}
+svg text{fill:var(--mut);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:6px 0 10px}
+.split i{display:block;height:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:170px}
+.warn{background:rgba(224,162,27,.16);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13.5px}
+.note{background:rgba(47,111,179,.1);border:1px solid rgba(47,111,179,.35);border-radius:12px;padding:10px 14px;font-size:13.5px}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.insights{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.ins{display:flex;gap:12px;align-items:flex-start}
+.ins .ic{font-size:24px;line-height:1}
+.ins small{color:var(--mut);font-size:12px}
+.ins b{display:block;font-size:17px}
+.ins span{font-size:12.5px;color:var(--mut)}
+.heat{display:grid;gap:3px;font-size:10px;align-items:center}
+.heat i{min-height:18px;border-radius:4px;display:block}
+.hl{text-align:center;color:var(--mut)}.hd{color:var(--mut);font-size:11px}
+#menuWrap{max-height:520px;overflow-y:auto}
+.rcode{font:700 24px/1.2 ui-monospace,Menlo,monospace;letter-spacing:3px;background:var(--bg);border:2px dashed var(--gold);border-radius:12px;padding:12px;text-align:center;margin:10px 0}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:20px;width:min(440px,calc(100% - 24px))}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:block;margin:12px 0 4px;font-size:13px;color:var(--mut)}
+dialog input{width:100%}
+dialog .two2,.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#gate{position:fixed;inset:0;background:linear-gradient(135deg,#8a1426,#4f0916);display:grid;place-items:center;z-index:50;padding:16px;overflow:auto}
+#gate .box{background:var(--card);border-radius:20px;padding:26px;width:min(390px,100%);text-align:center;border:2px solid var(--gold)}
+#gate h2{margin:6px 0 2px}#gate p{color:var(--mut);margin:0 0 14px;font-size:13px}
+#gate input{width:100%;text-align:center;font-size:18px;margin-bottom:10px;padding:10px}
+#gate .err{color:var(--red);min-height:20px;font-size:13px;margin-bottom:6px}
+#gate .logo{display:block;margin:0 auto 8px;width:84px;height:84px}
+#gate .lnk{background:none;border:0;color:var(--maroon);text-decoration:underline;font-size:13px;margin-top:10px}
+#gate .btn{width:100%}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);background:#2b1a14;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:60;max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:560px){.kpi b{font-size:21px}.two{grid-template-columns:1fr}.two2{grid-template-columns:1fr}}
+
+/* ---- header: Reports / Settings buttons + "more" menu ---- */
+header{position:relative}
+.hbtns [data-g].on{background:var(--gold);border-color:var(--gold);color:#2a1d00;font-weight:700}
+.hmore{display:contents}
+#moreBtn{display:none;width:42px;height:38px;padding:0;font-size:20px;line-height:1;place-items:center}
+/* ---- sub tabs (Reports hub / Settings group) ---- */
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.subtabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;font-weight:600;font-size:13.5px;color:var(--mut)}
+.subtabs button:hover{border-color:var(--maroon);color:var(--ink)}
+.subtabs button.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+/* ---- menu: tick-box selection ---- */
+.selbar{position:sticky;top:52px;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px;padding:9px 12px;border-radius:12px;background:var(--maroon);color:#fff}
+.selbar b{font-size:14px}
+.selbar .btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff}
+.selbar .btn.del{background:#fff;color:#b3261e;border-color:#fff;font-weight:700}
+td.ck,th.ck{width:44px;padding-left:10px;padding-right:2px}
+td.ck input,th.ck input{width:20px;height:20px;cursor:pointer}
+th.ck label{display:flex;gap:8px;align-items:center;margin:0}th.ck .lbl{display:none}
+#menu tr.sel{background:color-mix(in srgb,var(--maroon) 9%,transparent)}
+.fl{display:none}
+@media(max-width:700px){
+ header{padding:10px max(12px,env(safe-area-inset-left))}
+ .brand h1{font-size:17px}.brand .logo{width:42px;height:42px}
+ .hbtns{width:100%;flex-wrap:nowrap;gap:6px}
+ .hbtns [data-g]{flex:1;text-align:center;padding:10px 6px;font-size:14px}
+ #adminMail{display:none}
+ #moreBtn{display:inline-grid}
+ .hmore{display:none;position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(100% - 2px);z-index:45;background:#4a0914;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px;min-width:200px;flex-direction:column;gap:6px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+ .hmore.open{display:flex}
+ .hmore a,.hmore button{text-align:left;border-radius:10px;padding:12px 14px;font-size:14.5px}
+ /* bottom navigation: the 5 main tabs sit under the thumb */
+ nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0 0 env(safe-area-inset-bottom);border-bottom:0;border-top:3px solid var(--gold);box-shadow:0 -6px 18px rgba(60,30,10,.14)}
+ nav.tabs>*{flex-direction:column;justify-content:center;gap:2px;padding:7px 2px 6px;min-height:58px;font-size:11px;line-height:1.15;text-align:center;white-space:normal;border-bottom:0;margin:-3px 0 0;border-top:3px solid transparent}
+ nav.tabs>*.on{border-top-color:var(--maroon)}
+ nav.tabs i{font-size:21px}
+ main{padding:12px 12px calc(90px + env(safe-area-inset-bottom))}
+ #toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+ .subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ .subtabs.s2{grid-template-columns:repeat(2,1fr)}
+ .subtabs button{padding:9px 4px;font-size:12.5px;border-radius:12px;min-height:46px}
+ .bar{margin-bottom:12px}.bar .seg{display:flex;width:100%}.bar .seg button{flex:1;padding:9px 2px;font-size:12.5px;white-space:nowrap}
+ .selbar{top:0}
+ #menuWrap{max-height:none;overflow:visible}
+ /* menu table turns into one card per item */
+ #menu table,#menu tbody{display:block}
+ #menu tr{display:grid;grid-template-columns:36px 1fr 1fr 44px;grid-template-areas:"ck nm nm dl" ". ct pr st";gap:8px 8px;padding:10px 6px;border-bottom:1px solid var(--line);align-items:end}
+ #menu tr.h{display:block;padding:4px 6px}
+ #menu tr.h th{display:none}#menu tr.h th.ck{display:block;width:auto;border:0}
+ th.ck .lbl{display:inline;font-size:13px;text-transform:none;letter-spacing:0;color:var(--ink)}
+ #menu td{display:block;padding:0;border:0;min-width:0}
+ #menu td.ck{grid-area:ck;align-self:center;padding:0}
+ #menu td.nm{grid-area:nm}#menu td.ct{grid-area:ct}#menu td.pr{grid-area:pr}#menu td.st{grid-area:st}#menu td.dl{grid-area:dl;align-self:center}
+ #menu td.n{text-align:left}
+ #menu td input:not([type=checkbox]),#menu td input[type=number]{width:100%;min-height:42px}
+ #menu td.ck input{width:26px;height:26px;min-height:0;margin:0 0 0 4px}
+ #menu .fl{display:block;font-size:11px;color:var(--mut);margin:0 0 2px}
+ #menu .dl .btn{min-height:42px;width:44px;padding:0;font-size:0}
+ #menu .dl .btn::before{content:"🗑";font-size:17px}
+ .btn{min-height:40px}.btn.sm{min-height:38px}
+ select,input,textarea{font-size:16px}
+}
+
+/* ================= Chaat Da Chaska admin: visual refresh =================
+   Palette from the logo: maroon, gold, chilli orange + peacock teal (the feather).
+   Headings use Rozha One (Latin + Devanagari), self-hosted so it works offline. */
+@font-face{font-family:"Rozha One";src:url(rozha.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+:root{--teal:#0e6b72;--teal2:#0a4f55;--chili:#e8590c;--wine:#3d0913;--disp:"Rozha One","Iowan Old Style","Palatino Linotype",Georgia,serif;--shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 26px -20px rgba(74,9,20,.45)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--teal:#41b8ba;--chili:#ff8a4c;--shadow:none}}
+:root[data-theme="dark"]{--teal:#41b8ba;--chili:#ff8a4c;--shadow:none}
+.brand h1{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:.3px}
+.brand h1 small{font-family:system-ui,sans-serif;font-size:13px;opacity:.8;letter-spacing:0}
+main{padding-top:18px}
+/* --- hero band at the top of Reports and Settings --- */
+.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;margin:0 0 16px;padding:24px 28px 18px;color:#fbe9c9;background:linear-gradient(115deg,#3a0812 0%,#650e1d 55%,#8a1426 100%);box-shadow:0 16px 30px -18px rgba(74,9,20,.75)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23e0a21b' stroke-opacity='.2' stroke-width='1'%3E%3Cpath d='M28 4c7 7 7 17 0 24-7-7-7-17 0-24zM52 28c-7 7-17 7-24 0 7-7 17-7 24 0zM28 52c-7-7-7-17 0-24 7 7 7 17 0 24zM4 28c7-7 17-7 24 0-7 7-17 7-24 0z'/%3E%3Ccircle cx='28' cy='28' r='2.6'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='56' cy='0' r='2'/%3E%3Ccircle cx='0' cy='56' r='2'/%3E%3Ccircle cx='56' cy='56' r='2'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px 56px;-webkit-mask-image:linear-gradient(100deg,transparent 12%,#000 90%);mask-image:linear-gradient(100deg,transparent 12%,#000 90%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold),rgba(224,162,27,0) 75%)}
+.hero h1{margin:0;font:400 clamp(27px,3.6vw,38px)/1.08 var(--disp);color:#fff4de;letter-spacing:.2px}
+.hero p{margin:7px 0 16px;max-width:54ch;font-size:14.5px;line-height:1.5;opacity:.85}
+.hero .subtabs{margin:0}
+.hero .subtabs button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);color:#fbe9c9;padding:8px 16px}
+.hero .subtabs button:hover{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)}
+.hero .subtabs button.on{background:var(--gold);border-color:var(--gold);color:#2a1d00;font-weight:700}
+/* --- range bar --- */
+.bar{margin:0 0 16px}
+.seg{background:var(--card);border-color:var(--line);box-shadow:var(--shadow)}
+.seg button{padding:7px 16px;font-weight:600;font-size:14px}
+.seg button.on{background:var(--teal);color:#fff}
+.upd{font-size:12.5px}
+/* --- cards, type, tables --- */
+.card{border-radius:20px;padding:20px;border-color:var(--line)}
+.card h3{font-size:16.5px;font-weight:700;letter-spacing:.1px}
+h2.sec{font:400 23px/1.2 var(--disp);margin:28px 0 12px}
+th{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--mut)}
+tbody tr:hover td,table tr:not(:first-child):hover td{background:color-mix(in srgb,var(--gold) 10%,transparent)}
+td.n,th.n{font-variant-numeric:tabular-nums}
+.bar-cell i{background:var(--teal);opacity:.22}
+.pill.served,.pill.live{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+.btn{border-radius:12px;padding:8px 14px;font-weight:500}
+.btn.pri{background:linear-gradient(180deg,var(--maroon),var(--maroon2));border-color:var(--maroon2);font-weight:600;box-shadow:0 8px 16px -10px rgba(138,20,38,.8)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{border-radius:10px}
+input,select,textarea{border-radius:12px;padding:9px 12px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 32%,transparent)}
+.note{background:color-mix(in srgb,var(--teal) 9%,transparent);border-color:color-mix(in srgb,var(--teal) 35%,transparent)}
+/* --- KPI cards: one hero number, the rest in a calm grid --- */
+.kpi small{font-size:13px;text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:7px}
+.kpi small::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--kc,var(--gold))}
+.kpi b{font:400 28px/1.1 var(--disp);margin:8px 0 4px;letter-spacing:.2px}
+.kpi.hl{background:linear-gradient(150deg,#8a1426 0%,#4a0a16 100%);border-color:transparent;box-shadow:0 18px 30px -20px rgba(74,9,20,.9)}
+.kpi.hl small::before{background:var(--gold)}
+.kpis .kpi:nth-child(2){--kc:var(--teal)}.kpis .kpi:nth-child(3){--kc:var(--gold)}.kpis .kpi:nth-child(4){--kc:var(--green)}.kpis .kpi:nth-child(5){--kc:var(--chili)}.kpis .kpi:nth-child(6){--kc:var(--blue)}.kpis .kpi:nth-child(7){--kc:var(--mut)}
+#kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#kpis .kpi:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 26px}
+#kpis .kpi:first-child b{font-size:clamp(42px,5.4vw,64px);margin:10px 0 8px}
+#kpis .kpi:first-child .d{font-size:13.5px}
+/* --- Settings --- */
+.ch{display:flex;gap:13px;align-items:flex-start;margin-bottom:14px}
+.ci{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:color-mix(in srgb,var(--gold) 24%,transparent)}
+.ch h3{margin:2px 0 3px;font:400 20px/1.2 var(--disp)}
+.ch .sub{margin:0}
+.sc .fld{margin-top:13px}.sc .fld:first-of-type{margin-top:0}
+.sc label.f{font-size:13px}
+.switch{position:relative;display:flex;gap:13px;align-items:center;cursor:pointer;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-bottom:14px}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .sl{flex:none;width:46px;height:27px;border-radius:99px;background:color-mix(in srgb,var(--mut) 40%,transparent);position:relative;transition:background .2s}
+.switch .sl::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.switch input:checked+.sl{background:var(--teal)}
+.switch input:checked+.sl::after{transform:translateX(19px)}
+.switch input:focus-visible+.sl{outline:2px solid var(--gold);outline-offset:2px}
+.switch .st{font-size:14px;line-height:1.35}
+.btn.big{width:100%;padding:14px;font-size:16px;font-weight:700;border-radius:14px}
+.sdiv{height:1px;background:var(--line);margin:18px 0}
+@media(prefers-reduced-motion:reduce){.switch .sl,.switch .sl::after{transition:none}}
+@media(max-width:700px){
+ .hero{border-radius:18px;padding:18px 16px 14px;margin-bottom:12px}
+ .hero p{font-size:13.5px;margin-bottom:12px}
+ .hero .subtabs button{padding:9px 4px}
+ .card{padding:16px;border-radius:18px}
+ #kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #kpis .kpi:first-child{grid-column:span 2;grid-row:auto;padding:20px}
+ .kpi b{font-size:24px}
+ .brand h1{font-size:19px}
+ h2.sec{font-size:21px}
+}
+
+/* --- polish --- */
+.kpi.hl{text-align:left;color:#fff4de}
+.kpi.hl .up{color:#8ce6b7}.kpi.hl .dn{color:#ffb4a6}
+.kpi.hl small{color:#f3d9b4}.kpi.hl .d{color:#f3d9b4}
+#kpis .kpi:first-child small{margin-bottom:auto}
+#recent td:nth-child(2){white-space:nowrap}
+.sc .two2{align-items:end}
+.sc .two2 .fld{margin-top:0}
+@media(max-width:700px){
+ .bar .seg button{padding:10px 0;font-size:13px;min-width:0}
+ .kpis .kpi:last-child:nth-child(odd){grid-column:1/-1}
+}
+#vnList td:nth-child(3){white-space:nowrap}
+
+/* ---- login gate polish: warm maroon night, floating glow, golden ring on the logo ---- */
+#gate{background:radial-gradient(90% 75% at 50% 18%,#a21a30 0%,#6a0e1f 52%,#2d0309 100%)}
+#gate:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(240,183,58,.22) 1.4px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:radial-gradient(75% 65% at 50% 40%,#000,transparent);mask-image:radial-gradient(75% 65% at 50% 40%,#000,transparent)}
+#gate:after{content:"";position:absolute;left:50%;top:-18%;width:70vmax;height:70vmax;margin-left:-35vmax;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(240,183,58,.09) 0 5deg,transparent 5deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000,transparent 70%);mask-image:radial-gradient(closest-side,#000,transparent 70%);animation:gSpin 90s linear infinite}
+@keyframes gSpin{to{transform:rotate(360deg)}}
+#gate .box{position:relative;z-index:1;border-radius:26px;padding:30px 26px 24px;border:1.5px solid rgba(224,162,27,.85);box-shadow:0 34px 90px rgba(0,0,0,.55),0 0 0 8px rgba(224,162,27,.12),0 0 80px rgba(255,170,60,.18)}
+#gate .logo{width:104px;height:104px;border-radius:50%;object-fit:cover;background:#fffdf7;margin:-64px auto 12px;box-shadow:0 0 0 4px #fffdf7,0 0 0 7px var(--gold),0 14px 34px rgba(0,0,0,.4);animation:gFloat 4.5s ease-in-out infinite}
+@keyframes gFloat{50%{transform:translateY(-5px)}}
+#gate h2{font-family:"Rozha One",Georgia,serif;font-weight:400;font-size:27px;color:var(--maroon);letter-spacing:.2px;margin:4px 0 4px}
+#gate input{border-radius:14px;border:1.5px solid var(--line);transition:border-color .2s,box-shadow .2s}
+#gate input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(224,162,27,.22)}
+#gate .btn{border-radius:14px;padding:13px;font-weight:700;letter-spacing:.04em;transition:transform .15s,box-shadow .2s}
+#gate .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(138,20,38,.35)}
+@media(prefers-reduced-motion:reduce){#gate:after,#gate .logo{animation:none}}
+</style></head><body class="locked">
+
+<!-- ================= LOGIN GATE (the console never shows without it) ================= -->
+<div id="gate"><div class="box">
+ <img class="logo" src="logo.png" alt="Chaat Da Chaska logo">
+ <h2>Chaat Da Chaska</h2>
+
+ <form id="fLogin" autocomplete="off">
+  <p>Admin console · enter your password</p>
+  <input id="lPw" type="password" placeholder="Password" aria-label="Admin password" autocomplete="current-password">
+  <div class="err" id="lErr" aria-live="polite"></div>
+  <button class="btn pri">Unlock</button>
+  <button type="button" class="lnk" id="toRecover">Forgot password?</button>
+ </form>
+
+ <form id="fSetup" class="hide" autocomplete="off">
+  <p>First time here. Choose an admin password (6+ characters). Without it nobody can open this console.</p>
+  <input id="sPw1" type="password" placeholder="New password" aria-label="New password" autocomplete="new-password">
+  <input id="sPw2" type="password" placeholder="Repeat password" aria-label="Repeat password" autocomplete="new-password">
+  <div class="err" id="sErr" aria-live="polite"></div>
+  <button class="btn pri">Create password</button>
+ </form>
+
+ <form id="fRec" class="hide" autocomplete="off">
+  <p>Enter the recovery code you saved when you created the password.</p>
+  <input id="rCode" placeholder="XXXXX-XXXXX" aria-label="Recovery code" style="text-transform:uppercase;letter-spacing:2px">
+  <input id="rPw1" type="password" placeholder="New password" aria-label="New password" autocomplete="new-password">
+  <input id="rPw2" type="password" placeholder="Repeat new password" aria-label="Repeat new password" autocomplete="new-password">
+  <div class="err" id="rErr" aria-live="polite"></div>
+  <button class="btn pri">Reset password</button>
+  <button type="button" class="lnk" id="toLogin">← Back</button>
+ </form>
+
+ <div id="gCode" class="hide">
+  <p><b>Save this recovery code</b> somewhere safe (photo, notebook). It's the only way back in if you forget the password. It is shown only once.</p>
+  <div class="rcode" id="gCodeVal"></div>
+  <button class="btn pri" id="gCodeOk">I've saved it · Continue</button>
+ </div>
+ <button type="button" class="lnk" id="lang2">हिंदी</button>
+</div></div>
+
+<header>
+ <div class="brand"><img class="logo" src="logo.png" alt="Chaat Da Chaska logo"><div><h1>Chaat Da Chaska <small>Admin</small></h1><span>Har Bite Mein Desi Delight!</span></div></div>
+ <div class="hbtns"><span style="font-size:12px;opacity:.85" id="adminMail"></span>
+  <button type="button" data-g="reports" id="gReports" aria-label="Reports">📊 Reports</button>
+  <button type="button" data-g="settings" id="gSettings" aria-label="Settings">⚙️ Settings</button>
+  <a href="home.html" id="homeBtn">🏠 Home</a> <button type="button" id="moreBtn" aria-label="More" aria-expanded="false" aria-controls="hmore">⋯</button>
+  <div class="hmore" id="hmore"><a href="kitchen.html">🍳 Kitchen</a><a href="help.html">📖 Help</a><button id="theme" type="button">Theme</button><button id="lang" type="button">हिंदी</button><button id="lock" type="button">🔒 Lock</button></div>
+ </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Main sections">
+ <a href="index.html#billing" id="billDesk"><i>🛒</i>Bill desk</a>
+ <button data-t="orders"><i>🧾</i>Orders</button>
+ <button data-t="customers"><i>👥</i>Customers</button>
+ <button data-t="menu"><i>🍽️</i>Menu</button>
+ <button data-t="offers"><i>🏷️</i>Offers &amp; WhatsApp</button>
+</nav>
+
+<main id="app">
+ <section class="hero hide" id="hero" aria-live="polite"><h1 id="heroT"></h1><p id="heroD"></p>
+  <nav class="subtabs hide" id="sub-reports" aria-label="Reports"><button data-t="overview">📊 Overview</button><button data-t="profit">💹 Profit &amp; Loss</button><button data-t="expenses">💸 Expenses</button><button data-t="reports">💰 Daily report</button><button type="button" id="advBtn">More ▾</button><button data-t="analytics" class="adv hide">📈 Analytics</button><button data-t="vendors" class="adv hide">🚚 Vendors</button></nav>
+  <nav class="subtabs s2 hide" id="sub-settings" aria-label="Settings"><button data-t="settings">⚙️ Settings</button><button data-t="activity">📜 Activity log</button></nav>
+ </section>
+ <div class="bar" id="rangebar">
+  <div class="seg" id="range"><button data-r="today" class="on">Today</button><button data-r="7">7 days</button><button data-r="30">30 days</button><button data-r="month">This month</button><button data-r="all">All time</button></div>
+  <span class="upd" id="upd"></span>
+ </div>
+
+ <!-- ===== OVERVIEW ===== -->
+ <div class="view" id="t-overview">
+  <div id="lowbar"></div>
+  <div class="grid kpis" id="kpis"></div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Revenue</h3><p class="sub" id="revSub"></p><div id="chRev"></div></div>
+   <div class="card"><h3>Busiest hours</h3><p class="sub">Orders per hour in this period</p><div id="chHour"></div></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Top selling items</h3><p class="sub">By quantity sold</p><div class="scroll" id="top"></div></div>
+   <div class="card"><h3>Latest orders</h3><p class="sub">Most recent in this period. Manage them in the Orders tab.</p><div class="scroll" id="recent"></div></div>
+  </div>
+ </div>
+
+ <!-- ===== ANALYTICS ===== -->
+ <div class="view hide" id="t-analytics">
+  <div class="grid insights" id="insights"></div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Revenue trend</h3><p class="sub" id="anSub1"></p><div id="anRev"></div></div>
+   <div class="card"><h3>Average bill trend</h3><p class="sub">Revenue ÷ orders for each bar</p><div id="anAvg"></div></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Revenue by weekday</h3><p class="sub">Which days earn the most</p><div id="anWd"></div></div>
+   <div class="card"><h3>Payment methods</h3><p class="sub">Share of revenue and average bill</p><div id="anPay"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Rush-hour heatmap</h3><p class="sub">Orders by weekday and hour. Darker means busier. Use it to plan staff and prep.</p><div id="anHeat"></div></div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Best items by revenue</h3><p class="sub">Share of item sales</p><div class="scroll" id="anTop"></div></div>
+   <div class="card"><h3>Slow movers</h3><p class="sub">Menu items that sold least. Consider a combo, an offer or removing them.</p><div class="scroll" id="anSlow"></div></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Categories</h3><p class="sub">Which part of the menu earns</p><div class="scroll" id="anCat"></div></div>
+   <div class="card"><h3>Often bought together</h3><p class="sub">Pairs of items that appear on the same bill. Good for combo offers.</p><div id="anPairs"></div></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Customers</h3><p class="sub">New vs returning, and how many bills have a WhatsApp number</p><div id="anCust"></div></div>
+   <div class="card"><h3>Coupon results</h3><p class="sub">Did the offers bring sales? Discount given vs sales on those bills</p><div class="scroll" id="anCpn"></div></div>
+  </div>
+ </div>
+
+ <!-- ===== ORDERS ===== -->
+ <div class="view hide" id="t-orders">
+  <div class="card">
+   <div class="row" style="margin-bottom:10px"><select id="os" aria-label="Filter by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="served">Served</option><option value="void">Cancelled</option></select><input class="search" id="oq" type="search" placeholder="Search token, name, phone, dish"><button class="btn sm" id="csv">Export CSV</button></div>
+   <div class="scroll" id="orders"></div>
+  </div>
+ </div>
+
+ <!-- ===== OFFERS & WHATSAPP ===== -->
+ <div class="view hide" id="t-offers">
+  <h2 class="sec">Coupons <button class="btn sm pri" id="addC">+ New coupon</button></h2>
+  <div class="card"><p class="sub">Create a code for any offer. The cashier types it on the bill and the discount applies by itself. Changes reach an open billing screen instantly.</p><div class="scroll" id="cplist"></div></div>
+
+  <h2 class="sec">Send an offer on WhatsApp</h2>
+  <div class="grid two">
+   <div class="card">
+    <h3>1 · Write the message</h3><p class="sub">Works exactly like the bill you send from the counter: WhatsApp opens with the message ready, you tap Send.</p>
+    <div class="fld" style="margin-bottom:10px"><label class="f" for="bTpl">Template</label>
+     <select id="bTpl"><option value="offer">New offer (with coupon)</option><option value="festival">Festival wishes</option><option value="winback">We miss you</option><option value="custom">Write my own</option></select></div>
+    <div class="fld" style="margin-bottom:10px"><label class="f" for="bCpn">Attach a coupon <span style="opacity:.7">(fills {code})</span></label><select id="bCpn"></select></div>
+    <div class="fld" style="margin-bottom:6px"><label class="f" for="bMsg">Message <span style="opacity:.7">· use {name} {code} {points}</span></label><textarea id="bMsg" rows="7"></textarea></div>
+    <label class="row" style="font-size:13px;margin:6px 0 10px"><input type="checkbox" id="bStop" checked> Add “Reply STOP to opt out” line</label>
+    <div class="note" id="bPrev" style="white-space:pre-wrap"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" id="bTest">Send test to my number</button><span class="sub" style="margin:0" id="bTestHint"></span></div>
+   </div>
+   <div class="card">
+    <h3>2 · Choose who gets it</h3><p class="sub">Customers come from bills where a WhatsApp number was entered.</p>
+    <div class="fld" style="margin-bottom:10px"><label class="f" for="bAud">Audience</label>
+     <select id="bAud"><option value="all">All customers</option><option value="repeat">Repeat customers (2+ visits)</option><option value="top">Top 20 spenders</option><option value="recent">Visited in last 7 days</option><option value="inactive">Not visited for 30+ days</option><option value="points">Have loyalty points to use</option></select></div>
+    <div class="row" style="justify-content:space-between;margin-bottom:6px"><b id="bCount"></b><span class="row"><button class="btn sm" id="bNone">Untick all</button><button class="btn sm" id="bAll">Tick all</button></span></div>
+    <div class="scroll" style="max-height:330px;overflow-y:auto;border:1px solid var(--line);border-radius:10px" id="bList"></div>
+    <div class="row" style="margin-top:12px"><button class="btn wa" id="bNext">Send to next ▶</button><span id="bProg" class="sub" style="margin:0"></span></div>
+    <p class="sub" style="margin:10px 0 0">WhatsApp allows one chat to open per tap, so you send one by one (it takes a few seconds each). Tap “Send to next” repeatedly, or use the Send button on each row. Don't send to people who haven't visited you.</p>
+   </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Recent campaigns</h3><div class="scroll" id="bHist"></div><p class="sub" style="margin:10px 0 0" id="bOpt"></p></div>
+ </div>
+
+ <!-- ===== CUSTOMERS ===== -->
+ <div class="view hide" id="t-customers">
+  <div class="grid kpis" id="cKpis"></div>
+  <div class="card" style="margin-top:16px">
+   <div class="row" style="margin-bottom:10px"><select id="cf" aria-label="Customer filter"><option value="all">All customers</option><option value="repeat">Repeat (2+ visits)</option><option value="inactive">Not visited 30+ days</option><option value="points">Have points</option></select><input class="search" id="cq" type="search" placeholder="Search name or phone"></div>
+   <div class="scroll" id="cList"></div>
+  </div>
+ </div>
+
+ <!-- ===== MENU & STOCK ===== -->
+ <div class="view hide" id="t-menu">
+  <div id="lowbar2"></div>
+  <h2 class="sec">Menu manager <button class="btn sm pri" id="addItem">+ Add item</button></h2>
+  <div class="card"><p class="sub">Edit names, prices and stock here. The billing counter updates instantly if it's open. Old bills keep the price they were sold at. Leave Stock blank to not track an item.</p>
+   <div class="row" style="margin-bottom:8px"><input class="search" id="mq" type="search" placeholder="Search menu"></div>
+   <div class="selbar hide" id="mbar" role="region" aria-label="Selected items"><b id="mCnt"></b><span class="row"><button type="button" class="btn sm" id="mClear">Clear</button><button type="button" class="btn sm del" id="mDel">🗑 Delete selected</button></span></div>
+   <div id="menuWrap" class="scroll"><div id="menu"></div></div></div>
+ </div>
+
+ <!-- new item form (phone friendly, replaces the 3 pop-up questions) -->
+ <dialog id="itemDlg"><form method="dialog" id="itemF" autocomplete="off">
+  <h3 style="margin:0 0 4px">Add menu item</h3>
+  <label for="niName">Name</label><input id="niName" required maxlength="60">
+  <div class="two2"><div><label for="niCat">Category</label><input id="niCat" list="catlist" value="Chaat" required maxlength="30"></div><div><label for="niPrice">Price ₹</label><input id="niPrice" type="number" min="0" step="any" inputmode="decimal" required></div></div>
+  <label for="niStock">Stock <span style="opacity:.7">(optional, blank = not tracked)</span></label><input id="niStock" type="number" min="0" step="1" inputmode="numeric">
+  <div class="row" style="margin-top:16px"><button value="cancel" class="btn" formnovalidate>Cancel</button><button value="ok" class="btn pri">Save item</button></div>
+ </form></dialog>
+
+ <!-- ===== PROFIT & LOSS ===== -->
+ <div class="view hide" id="t-profit">
+  <div id="pfWarn"></div>
+  <div class="grid kpis" id="pfKpis"></div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Where the money went</h3><p class="sub" id="pfSub"></p><div id="pfFlow"></div></div>
+   <div class="card"><h3>Day by day</h3><p class="sub">Sales, item cost and profit for each day in this period</p><div class="scroll" id="pfDays"></div></div>
+  </div>
+  <h2 class="sec">Cost price per item</h2>
+  <div class="card"><p class="sub">Type what each item costs you to make. The selling price comes from your menu by itself, and profit per item is worked out for you. Changes save as soon as you leave the box.</p>
+   <div class="row" style="margin-bottom:8px"><input class="search" id="pq" type="search" placeholder="Search item"><label class="row" style="font-size:13px"><input type="checkbox" id="pMiss"> Only items without cost</label></div>
+   <div class="scroll" id="pfItems"></div></div>
+ </div>
+
+ <!-- ===== EXPENSES ===== -->
+ <div class="view hide" id="t-expenses">
+  <div class="grid kpis" id="exKpis"></div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Add daily expense</h3><p class="sub">Gas, raw material, wages, packaging, transport. Anything you spend on a particular day.</p>
+    <form id="exf" autocomplete="off" class="stack">
+     <div class="two2"><div class="fld"><label class="f" for="exDate">Date</label><input id="exDate" type="date" required></div><div class="fld"><label class="f" for="exAmt">Amount ₹</label><input id="exAmt" type="number" min="0.01" step="any" inputmode="decimal" required></div></div>
+     <div class="fld"><label class="f" for="exCat">Category</label><input id="exCat" list="exCats" placeholder="Gas / cylinder" required></div>
+     <div class="fld"><label class="f" for="exNote">Note (optional)</label><input id="exNote" maxlength="80"></div>
+     <button class="btn pri">Add expense</button>
+    </form></div>
+   <div class="card"><h3>Add monthly fixed expense</h3><p class="sub">Rent, salaries, electricity, internet. The amount is shared equally across the days of each month, so every day's profit already carries its share.</p>
+    <form id="fxf" autocomplete="off" class="stack">
+     <div class="fld"><label class="f" for="fxName">Name</label><input id="fxName" list="exCats" placeholder="Rent" required></div>
+     <div class="two2"><div class="fld"><label class="f" for="fxAmt">Amount per month ₹</label><input id="fxAmt" type="number" min="0.01" step="any" inputmode="decimal" required></div><div class="fld"><label class="f" for="fxStart">Starts from month</label><input id="fxStart" type="month" required></div></div>
+     <div class="fld"><label class="f" for="fxEnd">Ends in month (optional)</label><input id="fxEnd" type="month"></div>
+     <button class="btn pri">Add monthly expense</button>
+    </form></div>
+  </div>
+  <datalist id="exCats"><option value="Gas / cylinder"><option value="Raw material"><option value="Labour / wages"><option value="Packaging"><option value="Transport"><option value="Electricity"><option value="Rent"><option value="Salary"><option value="Repairs"><option value="Marketing"><option value="Other"></datalist>
+  <h2 class="sec">Monthly fixed expenses</h2>
+  <div class="card"><div class="scroll" id="fxList"></div>
+   <p class="sub" style="margin:10px 0 0">For a bill that changes every month (like electricity), set “Starts from” and “Ends in” to the same month.</p></div>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><h3>Where expenses went</h3><p class="sub">Daily entries plus monthly share, by category for this period</p><div class="scroll" id="exCat2"></div></div>
+   <div class="card"><h3>Daily expense entries</h3><p class="sub" id="exSub"></p><div class="scroll" id="exLog"></div></div>
+  </div>
+ </div>
+
+ <!-- ===== VENDORS ===== -->
+ <div class="view hide" id="t-vendors">
+  <div class="grid kpis" id="vnKpis"></div>
+  <div class="grid two" style="margin-top:16px;align-items:start">
+   <div class="card"><h3 id="vnFormTitle">Add vendor</h3><p class="sub">Keep all your suppliers in one place: who supplies what, their phone number and any notes.</p>
+    <form id="vnf" autocomplete="off" class="stack">
+     <div class="fld"><label class="f" for="vnName">Vendor / shop name</label><input id="vnName" maxlength="60" placeholder="Sharma Dairy" required></div>
+     <div class="two2"><div class="fld"><label class="f" for="vnPerson">Contact person (optional)</label><input id="vnPerson" maxlength="40"></div><div class="fld"><label class="f" for="vnPhone">Phone / WhatsApp</label><input id="vnPhone" type="tel" inputmode="tel" maxlength="20" placeholder="98765 43210"></div></div>
+     <div class="fld"><label class="f" for="vnCat">What they supply</label><input id="vnCat" list="vnCats" maxlength="40" placeholder="Milk &amp; dairy" required></div>
+     <div class="fld"><label class="f" for="vnAddr">Address / area (optional)</label><input id="vnAddr" maxlength="100"></div>
+     <div class="fld"><label class="f" for="vnNote">Notes (optional)</label><input id="vnNote" maxlength="120" placeholder="Delivers by 7am, pays weekly"></div>
+     <div class="row"><button class="btn pri" id="vnSave">Add vendor</button><button type="button" class="btn hide" id="vnCancel">Cancel edit</button></div>
+    </form>
+    <datalist id="vnCats"><option value="Vegetables"><option value="Milk &amp; dairy"><option value="Oil &amp; ghee"><option value="Spices &amp; masala"><option value="Flour &amp; grains"><option value="Chutney &amp; sauces"><option value="Packaging"><option value="Gas / cylinder"><option value="Beverages"><option value="Sweets"><option value="Other"></datalist></div>
+   <div class="card"><h3>Vendor list</h3><p class="sub" id="vnSub"></p>
+    <div class="row" style="margin-bottom:8px"><input class="search" id="vnQ" type="search" placeholder="Search vendor, item or phone"><select id="vnF" aria-label="Filter by what they supply"></select><button class="btn" id="vnCsv" type="button">⬇ CSV</button></div>
+    <div class="scroll" id="vnList"></div></div>
+  </div>
+ </div>
+
+ <!-- ===== DAILY REPORT ===== -->
+ <div class="view hide" id="t-reports">
+  <div class="grid two">
+   <div class="card"><h3>Closing report &amp; cash drawer</h3><p class="sub">Count the cash at closing. Send the report to yourself on WhatsApp or email.</p>
+    <div class="row" style="margin-bottom:10px"><label class="row">Opening cash ₹ <input id="dOpen" type="number" min="0" step="any" style="width:110px"></label><label class="row">Counted cash ₹ <input id="dCount" type="number" min="0" step="any" style="width:110px"></label></div>
+    <div id="dRes" style="margin-bottom:10px"></div>
+    <textarea id="rpt" readonly rows="12" style="width:100%;font:13px/1.45 ui-monospace,Menlo,monospace"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn wa" id="rWa">Send on WhatsApp</button><button class="btn" id="rMail">Email report</button><button class="btn" id="rCopy">Copy</button></div></div>
+   <div class="card"><h3>Last 14 days</h3><p class="sub">Day-by-day sales by payment method</p><div class="scroll" id="dayLog"></div></div>
+  </div>
+ </div>
+
+ <!-- ===== SETTINGS ===== -->
+ <div class="view hide" id="t-settings">
+  <div class="grid two">
+   <form id="setf" autocomplete="off" class="stack">
+    <div class="card sc"><div class="ch"><span class="ci" aria-hidden="true">🏪</span><div><h3>Shop details</h3><p class="sub">Printed on every token and used for the UPI payment QR.</p></div></div>
+     <div class="fld"><label class="f" for="sUpi">UPI ID (shows a payment QR for UPI bills)</label><input id="sUpi" placeholder="name@bank"></div>
+     <div class="fld"><label class="f" for="sAddr">Shop address (printed on token)</label><input id="sAddr"></div>
+     <div class="fld"><label class="f" for="sPh">Shop phone</label><input id="sPh" type="tel"></div>
+    </div>
+    <div class="card sc"><div class="ch"><span class="ci" aria-hidden="true">🔔</span><div><h3>Reports &amp; alerts</h3><p class="sub">Where the closing report is sent, and when to warn about low stock.</p></div></div>
+     <div class="fld"><label class="f" for="sOwn">Your WhatsApp number (for the closing report)</label><input id="sOwn" type="tel" placeholder="98765 43210"></div>
+     <div class="fld"><label class="f" for="sMail">Admin email (for emailed reports)</label><input id="sMail" type="email" placeholder="you@gmail.com"></div>
+     <div class="fld"><label class="f" for="sLow">Low-stock alert at or below</label><input id="sLow" type="number" min="0" step="1"></div>
+    </div>
+    <div class="card sc"><div class="ch"><span class="ci" aria-hidden="true">⭐</span><div><h3>Loyalty points</h3><p class="sub">Reward regular customers with points they can use on a bill.</p></div></div>
+     <label class="switch"><input id="sLoyOn" type="checkbox"><span class="sl" aria-hidden="true"></span><span class="st">Give points to customers with a WhatsApp number</span></label>
+     <div class="two2"><div class="fld"><label class="f" for="sLoyRate">Earn % of bill (1 point = ₹1)</label><input id="sLoyRate" type="number" min="0" step="any"></div><div class="fld"><label class="f" for="sLoyMin">Redeem from (points)</label><input id="sLoyMin" type="number" min="1" step="1"></div></div>
+    </div>
+    <button class="btn pri big">Save settings</button>
+   </form>
+
+   <div class="stack">
+    <div class="card sc"><div class="ch"><span class="ci" aria-hidden="true">🔐</span><div><h3>Account &amp; security</h3><p class="sub">This password opens the admin console. The billing counter also asks for it before cancelling orders, giving discounts or changing coupons.</p></div></div>
+     <form id="pwf" autocomplete="off" class="stack">
+      <div class="fld"><label class="f" for="pwCur">Current password</label><input id="pwCur" type="password" autocomplete="current-password"></div>
+      <div class="two2"><div class="fld"><label class="f" for="pwNew">New password (6+ characters)</label><input id="pwNew" type="password" autocomplete="new-password"></div><div class="fld"><label class="f" for="pwNew2">Repeat new password</label><input id="pwNew2" type="password" autocomplete="new-password"></div></div>
+      <div class="row"><button class="btn pri">Change password</button><button type="button" class="btn" id="newRec">New recovery code</button></div>
+      <div id="recBox"></div>
+     </form>
+     <div class="sdiv"></div>
+     <div class="fld"><label class="f" for="sLock">Auto-lock after no activity</label>
+      <select id="sLock"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></div>
+     <div class="note" style="margin-top:14px">The console asks for the password every time it is opened or refreshed, and locks itself when idle. Your sales data stays on this device's browser, so also keep the device itself locked.</div>
+    </div>
+    <div class="card sc"><div class="ch"><span class="ci" aria-hidden="true">💾</span><div><h3>Backup &amp; restore</h3><p class="sub">Keep a copy of your data safe outside this device.</p></div></div>
+     <div class="warn">All data lives in this browser on this device. <b>Take a backup regularly</b> and before clearing browser data or changing devices.</div>
+     <div class="row"><button class="btn pri" id="bk" type="button">Download full backup</button><label class="btn" style="cursor:pointer">Restore backup<input type="file" id="rs" accept=".json" class="hide"></label></div>
+     <p class="sub" style="margin:12px 0 0">The backup does not contain your password. It does contain customer phone numbers, so keep the file private.</p></div>
+    <div class="card sc"><div class="ch"><span class="ci" aria-hidden="true">🧹</span><div><h3>Start fresh (set everything to zero)</h3><p class="sub">Use this once, before you open the shop, to remove test bills.</p></div></div>
+     <div class="warn">This deletes <b>all orders, customers, loyalty points, coupons, expenses, vendors, reports and the activity log</b>, and bill numbers start again from 1. Your <b>menu and prices, shop details, UPI and password stay</b>. This cannot be undone, so take a backup first if you are unsure.</div>
+     <div class="row"><button class="btn" id="zeroBtn" type="button" style="border-color:var(--red,#c0392b);color:var(--red,#c0392b)">Delete all data and start from zero</button></div></div>
+   </div>
+  </div>
+ </div>
+
+ <!-- ===== ACTIVITY ===== -->
+ <div class="view hide" id="t-activity">
+  <div class="card"><h3>Activity log</h3><p class="sub">Who did what, latest first (last 100)</p><div class="scroll" id="audit"></div></div>
+ </div>
+</main>
+
+<dialog id="cd"><form method="dialog" id="cfm">
+ <h3 id="cdTitle" style="margin:0">New coupon</h3>
+ <label for="kCode">Coupon code</label><input id="kCode" required maxlength="20" autocomplete="off" spellcheck="false" placeholder="INSTA10">
+ <label for="kLabel">Where is it live? (optional)</label><input id="kLabel" maxlength="50" autocomplete="off" placeholder="Instagram Diwali sale">
+ <label>Discount type</label>
+ <div class="row"><div class="seg" id="kType"><button type="button" class="on" data-t="pct">% off</button><button type="button" data-t="amt">₹ off</button></div><input id="kVal" type="number" min="0.01" step="any" required aria-label="Discount value" placeholder="10" style="flex:1"></div>
+ <div class="two2"><div><label for="kMin">Minimum bill (₹)</label><input id="kMin" type="number" min="0" step="any" value="0"></div><div id="kCapBox"><label for="kCap">Max discount (₹)</label><input id="kCap" type="number" min="0" step="any" value="0" placeholder="0 = no cap"></div></div>
+ <div class="two2"><div><label for="kExp">Valid till (optional)</label><input id="kExp" type="date"></div><div><label for="kLim">Usage limit</label><input id="kLim" type="number" min="0" step="1" value="0" placeholder="0 = unlimited"></div></div>
+ <div class="acts" style="margin-top:18px"><button class="btn pri" value="ok">Save coupon</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'₹'+(Math.round(n*100)/100).toLocaleString('en-IN',{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(3,'0');
+const DAY=864e5;
+const dayKey=t=>new Date(t).toLocaleDateString('en-CA');
+const hl=h=>(h%12||12)+(h<12?'a':'p');
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));return true}catch(e){toast('Could not save – storage blocked or full');return false}};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)}
+const settings=()=>{const s=get('rb_settings',{})||{};if(s.addr==='Opposite Dmart Techzone IV, Amarpali Dream Valley, Greater Noida West 201318')delete s.addr;return s};
+const ownerWa=()=>settings().ownerWa||'9315264440';const adminMail=()=>settings().adminMail||'chaatdachaska.noida@gmail.com';
+function audit(action,detail){const l=get('rb_audit',[])||[];l.unshift({ts:Date.now(),who:'Admin',action,detail});put('rb_audit',l.slice(0,500))}
+
+/* =================== SECURITY: password gate =================== */
+async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ccc:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'plain:'+s}}
+const normCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=crypto.getRandomValues(new Uint8Array(10));return[...a].map(x=>A[x%A.length]).join('').replace(/(.{5})(.{5})/,'$1-$2')}
+async function saveRecovery(code){localStorage.setItem('cc_rec',await sha('rec:'+normCode(code)))}
+let unlocked=false;
+function gateMode(m){['fLogin','fSetup','fRec','gCode'].forEach(id=>$(id).classList.toggle('hide',id!==m));
+ setTimeout(()=>{const f={fLogin:'lPw',fSetup:'sPw1',fRec:'rCode'}[m];if(f)$(f).focus()},50)}
+function lockedFor(){const f=get('cc_fail',{n:0,until:0});return Math.max(0,Math.ceil((f.until-Date.now())/1000))}
+function addFail(){const f=get('cc_fail',{n:0,until:0});f.n++;if(f.n>=5)f.until=Date.now()+60000*Math.min(30,Math.pow(2,f.n-5));put('cc_fail',f);audit('Wrong admin password','attempt #'+f.n)}
+const clearFail=()=>put('cc_fail',{n:0,until:0});
+function initGate(){gateMode(localStorage.getItem('cc_pin')?'fLogin':'fSetup')}
+$('fLogin').onsubmit=async e=>{e.preventDefault();const w=lockedFor();
+ if(w){$('lErr').textContent=`Too many wrong attempts. Try again in ${w}s.`;return}
+ const h=await sha($('lPw').value.trim());
+ if(h!==localStorage.getItem('cc_pin')){addFail();$('lPw').value='';const w2=lockedFor();$('lErr').textContent=w2?`Too many wrong attempts. Try again in ${w2}s.`:'Wrong password';return}
+ clearFail();$('lPw').value='';$('lErr').textContent='';unlock()};
+$('fSetup').onsubmit=async e=>{e.preventDefault();const a=$('sPw1').value.trim(),b=$('sPw2').value.trim();
+ if(localStorage.getItem('cc_pin'))return; // a password already exists, cannot be replaced from here
+ if(a.length<6){$('sErr').textContent='Use at least 6 characters';return}
+ if(a!==b){$('sErr').textContent='The two passwords do not match';return}
+ localStorage.setItem('cc_pin',await sha(a));const code=genCode();await saveRecovery(code);
+ $('sPw1').value=$('sPw2').value='';$('sErr').textContent='';$('gCodeVal').textContent=code;gateMode('gCode');audit('Admin password created','')};
+$('gCodeOk').onclick=()=>{$('gCodeVal').textContent='';unlock()};
+$('toRecover').onclick=()=>gateMode('fRec');$('toLogin').onclick=()=>gateMode('fLogin');
+$('fRec').onsubmit=async e=>{e.preventDefault();const w=lockedFor();
+ if(w){$('rErr').textContent=`Too many attempts. Try again in ${w}s.`;return}
+ const rec=localStorage.getItem('cc_rec');
+ if(!rec){$('rErr').textContent='No recovery code was ever created on this device. Restore from a backup or contact the person who set this up.';return}
+ if(await sha('rec:'+normCode($('rCode').value))!==rec){addFail();$('rErr').textContent='That recovery code is not right';return}
+ const a=$('rPw1').value.trim(),b=$('rPw2').value.trim();
+ if(a.length<6){$('rErr').textContent='New password needs 6+ characters';return}
+ if(a!==b){$('rErr').textContent='The two passwords do not match';return}
+ localStorage.setItem('cc_pin',await sha(a));const code=genCode();await saveRecovery(code);clearFail();
+ audit('Password reset with recovery code','');$('rCode').value=$('rPw1').value=$('rPw2').value='';$('rErr').textContent='';$('gCodeVal').textContent=code;gateMode('gCode')};
+function unlock(){unlocked=true;document.body.classList.remove('locked');$('gate').classList.add('hide');$('adminMail').textContent=adminMail();fillSettings();go(location.hash.slice(1)||'overview');bump()}
+$('lock').onclick=()=>location.reload();
+let idleT;function bump(){clearTimeout(idleT);if(!unlocked)return;const m=+(settings().autoLock||10);idleT=setTimeout(()=>location.reload(),m*60000)}
+['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,bump,{passive:true}));
+
+/* =================== data =================== */
+let orders=[],products=[],coupons=[],range='today',tab='overview';
+function load(){orders=get('rb_orders',[])||[];products=get('rb_products',[])||[];coupons=get('rb_coupons',[])||[]}
+function bounds(){
+ const now=Date.now(),sod=new Date();sod.setHours(0,0,0,0);const s0=sod.getTime();
+ if(range==='all'){const t=orders.map(o=>o.ts);return{from:t.length?Math.min(...t):s0,to:now+1,prevFrom:null,prevTo:null}}
+ if(range==='month'){const f=new Date(sod.getFullYear(),sod.getMonth(),1).getTime();return{from:f,to:s0+DAY,prevFrom:null,prevTo:null}}
+ const n=range==='today'?1:+range,from=s0-(n-1)*DAY;
+ return{from,to:s0+DAY,prevFrom:from-n*DAY,prevTo:from}}
+const live=o=>o.status!=='void';
+const rangeLabel=()=>range==='today'?'Today':range==='all'?'All time':range==='month'?'This month':'Last '+range+' days';
+const stOf=o=>o.status||'pending';
+const stLabel=s=>s==='void'?'Cancelled':s==='served'?'Served':'Pending';
+const inRange=(l,b)=>l.filter(o=>o.ts>=b.from&&o.ts<b.to);
+function stats(list){const L=list.filter(live);const rev=sum(L,o=>o.total);
+ return{n:L.length,rev,avg:L.length?rev/L.length:0,gst:sum(L,o=>o.gst||0),disc:sum(L,o=>(o.disc||0)+(o.coupon?o.coupon.amt:0)+(o.redeem||0)),gross:sum(L,o=>o.sub||0),free:sum(L,o=>sum(o.comps||[],i=>i.price*i.qty)),void:list.length-L.length,voidAmt:sum(list.filter(o=>!live(o)),o=>o.total)}}
+const delta=(a,b)=>b==null?'':b===0?(a>0?'<span class="up">new</span>':''):`<span class="${a>=b?'up':'dn'}">${a>=b?'▲':'▼'} ${Math.abs((a-b)/b*100).toFixed(0)}%</span> vs previous`;
+const catOf=n=>(products.find(x=>x.name===n)||{}).cat||'Other';
+function pointsOf(phone){let e=0,r=0;for(const o of orders){if(o.phone!==phone||o.status==='void')continue;e+=o.earn||0;r+=o.redeem||0}return Math.max(0,e-r)}
+const fmtPhone=n=>n.length===12&&n.startsWith('91')?'+91 '+n.slice(2,7)+' '+n.slice(7):'+'+n;
+function allCustomers(){const m=new Map();for(const o of [...orders].sort((a,b)=>a.ts-b.ts)){if(!live(o)||!o.phone)continue;
+ const c=m.get(o.phone)||{phone:o.phone,name:'',v:0,sp:0,first:o.ts,last:0};c.v++;c.sp+=o.total;c.last=Math.max(c.last,o.ts);if(o.name)c.name=o.name;m.set(o.phone,c)}
+ return[...m.values()].sort((a,b)=>b.last-a.last)}
+
+/* =================== charts (inline SVG) =================== */
+function barChart(vals,labels,color,fmtv){
+ const W=560,H=190,L=44,B=24,T=10,max=Math.max(1,...vals),n=vals.length,bw=(W-L)/n;
+ const nice=(()=>{const p=Math.pow(10,Math.floor(Math.log10(max)));const m=max/p;return(m<=1?1:m<=2?2:m<=5?5:10)*p})();
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Bar chart">`;
+ for(let i=0;i<=2;i++){const y=T+(H-T-B)*(1-i/2);s+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${fmtv(nice*i/2)}</text>`}
+ const step=Math.ceil(n/10);
+ vals.forEach((v,i)=>{const h=(H-T-B)*v/nice,x=L+i*bw+bw*.15,y=H-B-h;
+  s+=`<rect x="${x}" y="${y}" width="${bw*.7}" height="${Math.max(h,v>0?2:0)}" rx="3" fill="${color}"><title>${esc(labels[i])}: ${fmtv(v)}</title></rect>`;
+  if(i%step===0)s+=`<text x="${x+bw*.35}" y="${H-7}" text-anchor="middle">${esc(labels[i])}</text>`});
+ return s+'</svg>'}
+/* revenue/orders series: hourly for Today, daily otherwise */
+function series(L,b){
+ const Lv=L.filter(live);
+ if(range==='today'){const rev=Array(24).fill(0),cnt=Array(24).fill(0);Lv.forEach(o=>{const h=new Date(o.ts).getHours();rev[h]+=o.total;cnt[h]++});
+  const f=cnt.findIndex(x=>x>0);if(f<0)return{labs:[],rev:[],cnt:[],unit:'hour'};const l=23-[...cnt].reverse().findIndex(x=>x>0);
+  return{labs:rev.map((_,i)=>hl(i)).slice(f,l+1),rev:rev.slice(f,l+1),cnt:cnt.slice(f,l+1),unit:'hour'}}
+ const n=range==='all'?Math.max(1,Math.min(60,Math.ceil((b.to-b.from)/DAY))):range==='month'?new Date().getDate():+range;
+ const sod=new Date();sod.setHours(0,0,0,0);const start=range==='all'?sod.getTime()-(n-1)*DAY:b.from;
+ const rm={},cm={};Lv.forEach(o=>{const k=dayKey(o.ts);rm[k]=(rm[k]||0)+o.total;cm[k]=(cm[k]||0)+1});
+ const labs=[],rev=[],cnt=[];for(let i=0;i<n;i++){const t=start+i*DAY,k=dayKey(t);labs.push(new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'}));rev.push(rm[k]||0);cnt.push(cm[k]||0)}
+ return{labs,rev,cnt,unit:'day'}}
+
+/* =================== tabs / router =================== */
+const TABS=['overview','analytics','orders','offers','customers','menu','profit','expenses','vendors','reports','settings','activity'];
+/* the five main tabs stay visible; everything else lives in one of two groups (Reports hub, Settings) */
+const GROUPS={reports:['overview','analytics','profit','expenses','vendors','reports'],settings:['settings','activity']};
+const grpOf=t=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(t))||'';
+const lastIn={reports:'overview',settings:'settings'};
+const HERO={overview:['Business overview','Sales, busiest hours and best sellers in one place.'],analytics:['Sales analytics','See what sells, when it sells and who keeps coming back.'],profit:['Profit & loss','What came in, what went out and what you kept.'],expenses:['Expenses','Daily spends and monthly fixed costs, tracked together.'],vendors:['Vendors','Your suppliers, their contacts and what you buy from them.'],reports:['Daily report','Closing numbers for the day, ready to share on WhatsApp.'],settings:['Settings','Shop details, loyalty points, password and backup.'],activity:['Activity log','A record of every change made in this console.']};
+window.advOpen=false;function syncAdv(){document.querySelectorAll('#sub-reports .adv').forEach(b=>b.classList.toggle('hide',!(window.advOpen||['analytics','vendors'].includes(tab))));const a=$('advBtn');if(a)a.textContent=(window.advOpen||['analytics','vendors'].includes(tab))?'Less ▴':'More ▾'}
+function closeMore(){$('hmore').classList.remove('open');$('moreBtn').setAttribute('aria-expanded','false')}
+function go(t){tab=TABS.includes(t)?t:'overview';if(location.hash.slice(1)!==tab)history.replaceState(null,'','#'+tab);
+ const g=grpOf(tab);if(g)lastIn[g]=tab;
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide',v.id!=='t-'+tab));
+ [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===g));
+ Object.keys(GROUPS).forEach(k=>{const n=$('sub-'+k);n.classList.toggle('hide',k!==g);[...n.children].forEach(b=>b.classList.toggle('on',b.dataset.t===tab))});
+ $('rangebar').classList.toggle('hide',!['overview','analytics','orders','profit','expenses'].includes(tab));
+ $('hero').classList.toggle('hide',!g);syncAdv();if(g){$('heroT').textContent=HERO[tab][0];$('heroD').textContent=HERO[tab][1]}
+ closeMore();scrollTo(0,0);render()}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};
+$('app').addEventListener('click',e=>{const b=e.target.closest('.subtabs [data-t]');if(b)go(b.dataset.t)});
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(lastIn[b.dataset.g]));
+$('advBtn').onclick=()=>{window.advOpen=!window.advOpen;syncAdv()};
+$('moreBtn').onclick=e=>{e.stopPropagation();const o=$('hmore').classList.toggle('open');$('moreBtn').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!e.target.closest('#hmore'))closeMore()});
+addEventListener('hashchange',()=>{if(unlocked&&TABS.includes(location.hash.slice(1)))go(location.hash.slice(1))});
+function render(){if(!unlocked)return;load();
+ $('upd').textContent='Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+ ({overview:rOverview,analytics:rAnalytics,orders:rOrders,offers:rOffers,customers:rCustomers,menu:rMenu,profit:rProfit,expenses:rExpenses,vendors:rVendors,reports:rReports,settings:()=>{},activity:rAudit})[tab]()}
+$('range').onclick=e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;[...$('range').children].forEach(x=>x.classList.toggle('on',x===b));render()};
+
+/* =================== OVERVIEW =================== */
+function lowHtml(){const th=+(settings().lowStock??5),l=products.filter(p=>p.stock!=null&&p.stock<=th).sort((a,b)=>a.stock-b.stock);
+ return l.length?`<div class="warn">⚠️ <b>Running low:</b> ${l.map(p=>`${esc(p.name)} (${p.stock<=0?'sold out':p.stock+' left'})`).join(' · ')}</div>`:''}
+function rOverview(){
+ const b=bounds(),L=inRange(orders,b),P=b.prevFrom==null?null:inRange(orders,{from:b.prevFrom,to:b.prevTo}),s=stats(L),p=P&&stats(P);
+ const pf=profitOf(L),exo=expenseOf(expFrom(b),b.to),nt=pf.profit-exo.total,pk=['Net Profit / Loss',`<span class="${nt<0?'dn':''}">${nt<0?'− ':''}${fmt(Math.abs(nt))}</span>`,costsSet()?(pf.missing?'Some cost prices missing':(exo.total?'After expenses':'Add expenses in Expenses tab')):'Set cost prices in Profit tab'];
+ $('lowbar').innerHTML=lowHtml();
+ $('kpis').innerHTML=[['Revenue',fmt(s.rev),p&&delta(s.rev,p.rev),'hl'],['Orders',s.n,p&&delta(s.n,p.n)],['Average bill',fmt(s.avg),p&&delta(s.avg,p.avg)],pk,['Discounts given',fmt(s.disc),'Manual, coupons, points'],['Given free',fmt(s.free),'Complimentary items'],['Cancelled',s.void,s.void?fmt(s.voidAmt)+' not counted':'Not counted above']]
+  .map(k=>`<div class="card kpi ${k[3]||''}"><small>${k[0]}</small><b>${k[1]}</b><span class="d">${k[2]||''}</span></div>`).join('');
+ const sr=series(L,b);$('revSub').textContent=range==='today'?'Today by hour':range==='all'?'Daily, last 60 days at most':range==='month'?'This month':'Last '+range+' days';
+ $('chRev').innerHTML=sr.labs.length?barChart(sr.rev,sr.labs,'var(--maroon)',fmt):'<p class="empty">No orders in this period yet.</p>';
+ const hc=Array(24).fill(0);L.filter(live).forEach(o=>hc[new Date(o.ts).getHours()]++);
+ $('chHour').innerHTML=s.n?barChart(hc.slice(8,24),hc.map((_,i)=>hl(i)).slice(8,24),'var(--teal)',v=>String(Math.round(v))):'<p class="empty">No data in this period.</p>';
+ const items={};L.filter(live).forEach(o=>o.items.forEach(i=>{const r=items[i.name]||(items[i.name]={q:0,rev:0});r.q+=i.qty;r.rev+=i.price*i.qty}));
+ const tl=Object.entries(items).sort((a,b)=>b[1].q-a[1].q),mx=Math.max(1,...tl.map(x=>x[1].q));
+ $('top').innerHTML=tl.length?`<table><tr><th>#</th><th>Item</th><th>Sold</th><th class="n">Revenue</th></tr>${tl.slice(0,8).map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x[0])}</td><td class="bar-cell"><i style="width:${x[1].q/mx*100}%"></i><span>${x[1].q}</span></td><td class="n">${fmt(x[1].rev)}</td></tr>`).join('')}</table>`:'<p class="empty">No sales in this period.</p>';
+ const rc=[...L].sort((a,b)=>b.ts-a.ts).slice(0,6);
+ $('recent').innerHTML=rc.length?`<table>${rc.map(o=>`<tr><td><b>#${pad(o.token)}</b></td><td>${new Date(o.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}</td><td>${esc(o.items.map(i=>i.qty+'× '+i.name).join(', '))}</td><td><span class="pill ${stOf(o)}">${stLabel(stOf(o))}</span></td><td class="n">${fmt(o.total)}</td></tr>`).join('')}</table>`:'<p class="empty">No orders yet.</p>'}
+
+/* =================== ANALYTICS =================== */
+function rAnalytics(){
+ const b=bounds(),L=inRange(orders,b),Lv=L.filter(live),s=stats(L);
+ if(!Lv.length){['insights','anRev','anAvg','anWd','anPay','anHeat','anTop','anSlow','anCat','anPairs','anCust','anCpn'].forEach(id=>$(id).innerHTML='<p class="empty">No orders in this period. Pick a longer range above.</p>');$('insights').innerHTML='';return}
+ // --- insights
+ const byDay={},hrs=Array(24).fill(0),wdRev=Array(7).fill(0),qty={};
+ Lv.forEach(o=>{const d=new Date(o.ts);byDay[dayKey(o.ts)]=(byDay[dayKey(o.ts)]||0)+o.total;hrs[d.getHours()]++;wdRev[(d.getDay()+6)%7]+=o.total;o.items.forEach(i=>qty[i.name]=(qty[i.name]||0)+i.qty)});
+ const bestDay=Object.entries(byDay).sort((a,b)=>b[1]-a[1])[0],peak=hrs.indexOf(Math.max(...hrs)),bestItem=Object.entries(qty).sort((a,b)=>b[1]-a[1])[0];
+ const withPhone=Lv.filter(o=>o.phone).length,cust=allCustomers(),repeat=cust.filter(c=>c.v>1).length;
+ const itemsPer=sum(Lv,o=>sum(o.items,i=>i.qty))/Lv.length;
+ const ins=[['🏆','Best day',new Date(bestDay[0]+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}),fmt(bestDay[1])+' revenue'],
+  ['⏰','Peak hour',hl(peak).replace('a',' am').replace('p',' pm')+' – '+hl((peak+1)%24).replace('a',' am').replace('p',' pm'),hrs[peak]+(hrs[peak]===1?' order':' orders')+' in this hour'],
+  ['🥇','Best seller',esc(bestItem[0]),bestItem[1]+' sold'],
+  ['🛒','Items per bill',itemsPer.toFixed(1),'Average items on each bill'],
+  ['🏷️','Discount rate',(s.gross?s.disc/s.gross*100:0).toFixed(1)+'%','of sales given away as discounts'],
+  ['❌','Cancellation rate',(L.length?s.void/L.length*100:0).toFixed(1)+'%',s.void+(s.void===1?' order':' orders')+' · '+fmt(s.voidAmt)],
+  ['📱','WhatsApp captured',(withPhone/Lv.length*100).toFixed(0)+'%','of bills have a customer number'],
+  ['🔁','Repeat customers',repeat+' of '+cust.length,'all-time, with a WhatsApp number']];
+ $('insights').innerHTML=ins.map(i=>`<div class="card ins"><span class="ic">${i[0]}</span><div><small>${i[1]}</small><b>${i[2]}</b><span>${i[3]}</span></div></div>`).join('');
+ // --- trends
+ const sr=series(L,b);$('anSub1').textContent=sr.unit==='hour'?'Today by hour':'Revenue for each day';
+ $('anRev').innerHTML=barChart(sr.rev,sr.labs,'var(--maroon)',fmt);
+ $('anAvg').innerHTML=barChart(sr.rev.map((r,i)=>sr.cnt[i]?r/sr.cnt[i]:0),sr.labs,'var(--teal)',fmt);
+ $('anWd').innerHTML=barChart(wdRev,['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],'var(--gold)',fmt);
+ // --- payments
+ const pays={};Lv.forEach(o=>{const r=pays[o.pay]||(pays[o.pay]={n:0,rev:0});r.n++;r.rev+=o.total});
+ const col=['var(--maroon)','var(--gold)','var(--teal)','var(--green)','#8a6bbf','#999'],pe=Object.entries(pays).sort((a,c)=>c[1].rev-a[1].rev);
+ $('anPay').innerHTML=`<div class="split">${pe.map((x,i)=>`<i style="width:${x[1].rev/s.rev*100}%;background:${col[i%6]}"></i>`).join('')}</div><table><tr><th>Method</th><th class="n">Orders</th><th class="n">Revenue</th><th class="n">Share</th><th class="n">Avg bill</th></tr>${pe.map((x,i)=>`<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${col[i%6]};margin-right:6px"></i>${esc(x[0])}</td><td class="n">${x[1].n}</td><td class="n">${fmt(x[1].rev)}</td><td class="n">${(x[1].rev/s.rev*100).toFixed(0)}%</td><td class="n">${fmt(x[1].rev/x[1].n)}</td></tr>`).join('')}</table>`;
+ // --- heatmap
+ const M=Array.from({length:7},()=>Array(24).fill(0));Lv.forEach(o=>{const d=new Date(o.ts);M[(d.getDay()+6)%7][d.getHours()]++});
+ const H=[...Array(18)].map((_,i)=>i+6),mx=Math.max(1,...M.flat()),wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ $('anHeat').innerHTML=`<div class="scroll"><div class="heat" style="grid-template-columns:38px repeat(${H.length},minmax(18px,1fr));min-width:420px"><span></span>${H.map(h=>`<span class="hl">${h%2?'':hl(h)}</span>`).join('')}${M.map((r,i)=>`<span class="hd">${wd[i]}</span>${H.map(h=>`<i title="${wd[i]} ${hl(h)}: ${r[h]} orders" style="background:color-mix(in srgb,var(--maroon) ${Math.round(r[h]/mx*100)}%,var(--line))"></i>`).join('')}`).join('')}</div></div>`;
+ // --- items
+ const items={};Lv.forEach(o=>o.items.forEach(i=>{const r=items[i.name]||(items[i.name]={q:0,rev:0});r.q+=i.qty;r.rev+=i.price*i.qty}));
+ const il=Object.entries(items).sort((a,c)=>c[1].rev-a[1].rev),tot=sum(il,x=>x[1].rev)||1;
+ $('anTop').innerHTML=`<table><tr><th>#</th><th>Item</th><th class="n">Sold</th><th class="n">Revenue</th><th class="n">Share</th></tr>${il.slice(0,10).map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x[0])}</td><td class="n">${x[1].q}</td><td class="n">${fmt(x[1].rev)}</td><td class="n">${(x[1].rev/tot*100).toFixed(0)}%</td></tr>`).join('')}</table>`;
+ const slow=products.map(p=>({n:p.name,q:(items[p.name]||{q:0}).q})).sort((a,c)=>a.q-c.q).slice(0,8);
+ $('anSlow').innerHTML=slow.length?`<table><tr><th>Item</th><th class="n">Sold</th></tr>${slow.map(x=>`<tr><td>${esc(x.n)}</td><td class="n ${x.q?'':'dn'}">${x.q||'0 – none'}</td></tr>`).join('')}</table>`:'<p class="empty">No menu items.</p>';
+ // --- categories
+ const cats={};il.forEach(x=>{const c=catOf(x[0]),r=cats[c]||(cats[c]={q:0,rev:0});r.q+=x[1].q;r.rev+=x[1].rev});
+ $('anCat').innerHTML=`<table><tr><th>Category</th><th class="n">Sold</th><th class="n">Revenue</th><th>Share</th></tr>${Object.entries(cats).sort((a,c)=>c[1].rev-a[1].rev).map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${x[1].q}</td><td class="n">${fmt(x[1].rev)}</td><td class="bar-cell"><i style="width:${x[1].rev/tot*100}%"></i><span>${(x[1].rev/tot*100).toFixed(0)}%</span></td></tr>`).join('')}</table>`;
+ // --- pairs
+ const pr={};Lv.forEach(o=>{const n=[...new Set(o.items.map(i=>i.name))].sort();for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){const k=n[i]+' + '+n[j];pr[k]=(pr[k]||0)+1}});
+ const pl=Object.entries(pr).sort((a,c)=>c[1]-a[1]).slice(0,6);
+ $('anPairs').innerHTML=pl.length?`<table>${pl.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${x[1]} ${x[1]===1?'bill':'bills'}</td></tr>`).join('')}</table>`:'<p class="empty">Not enough multi-item bills yet.</p>';
+ // --- customers
+ const ph=Lv.filter(o=>o.phone),first={};allCustomers().forEach(c=>first[c.phone]=c.first);
+ const nw=ph.filter(o=>first[o.phone]>=b.from),rt=ph.filter(o=>first[o.phone]<b.from),wk=Lv.filter(o=>!o.phone);
+ const row=(l,a)=>`<tr><td>${l}</td><td class="n">${a.length}</td><td class="n">${fmt(sum(a,o=>o.total))}</td></tr>`;
+ $('anCust').innerHTML=`<table><tr><th></th><th class="n">Bills</th><th class="n">Revenue</th></tr>${row('🆕 New customers',nw)}${row('🔁 Returning customers',rt)}${row('🚶 No number (walk-in)',wk)}</table><p class="sub" style="margin:10px 0 0">Ask for the WhatsApp number at billing: every number is a customer you can message with offers for free.</p>`;
+ // --- coupons
+ const cu=coupons.map(c=>{const u=Lv.filter(o=>o.coupon&&o.coupon.code===c.code);return{c,n:u.length,amt:sum(u,o=>o.coupon.amt),sales:sum(u,o=>o.total),gross:sum(u,o=>o.sub)}}).filter(x=>x.n).sort((a,c)=>c.sales-a.sales);
+ $('anCpn').innerHTML=cu.length?`<table><tr><th>Code</th><th class="n">Used</th><th class="n">Discount</th><th class="n">Sales</th><th class="n">Disc %</th></tr>${cu.map(x=>`<tr><td><b>${esc(x.c.code)}</b></td><td class="n">${x.n}</td><td class="n">${fmt(x.amt)}</td><td class="n">${fmt(x.sales)}</td><td class="n">${x.gross?(x.amt/x.gross*100).toFixed(0):0}%</td></tr>`).join('')}</table>`:'<p class="empty">No coupon was used in this period.</p>'}
+
+/* =================== ORDERS =================== */
+let oq='',os='';
+const OCOLS=['Token','Date','Time','Items','Free items','Subtotal','Coupon','Discount','Points used','Total','Payment','Name','Phone','Table','Status'];
+const orderRows=l=>l.map(o=>['#'+pad(o.token),new Date(o.ts).toLocaleDateString('en-IN'),new Date(o.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),o.items.map(i=>i.qty+'x '+i.name).join('; '),(o.comps||[]).map(i=>i.qty+'x '+i.name).join('; '),o.sub,o.coupon?o.coupon.code+' (-'+o.coupon.amt+')':'',o.disc,o.redeem||0,o.total,o.pay,o.name||'',o.phone||'',o.table||'',stLabel(stOf(o))]);
+function stockAdj(o,sign){let ch=false;[...(o.items||[]),...(o.comps||[])].forEach(i=>{const p=products.find(x=>x.name===i.name);if(p&&p.stock!=null){p.stock=Math.max(0,p.stock+sign*i.qty);ch=true}});if(ch)put('rb_products',products)}
+function rOrders(){
+ const b=bounds(),q=oq.toLowerCase();
+ const l=inRange(orders,b).filter(o=>!os||stOf(o)===os).filter(o=>!q||('#'+pad(o.token)+' '+(o.name||'')+' '+(o.phone||'')+' '+(o.table||'')+' '+o.items.map(i=>i.name).join(' ')).toLowerCase().includes(q)).sort((a,c)=>c.ts-a.ts);
+ $('orders').innerHTML=l.length?`<table><tr><th>Token</th><th>When</th><th>Items</th><th>Pay</th><th>Status</th><th class="n">Total</th><th></th></tr>${l.slice(0,150).map(o=>`<tr style="${stOf(o)==='void'?'opacity:.6':''}"><td><b>#${pad(o.token)}</b></td><td>${new Date(o.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}, ${new Date(o.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}</td><td>${esc(o.items.map(i=>i.qty+'× '+i.name).join(', '))}${o.name?`<div style="color:var(--mut);font-size:12px">${esc(o.name)}</div>`:''}</td><td>${esc(o.pay)}</td><td><span class="pill ${stOf(o)}">${stLabel(stOf(o))}</span></td><td class="n">${fmt(o.total)}</td><td><div class="acts">${stOf(o)==='void'?`<button class="btn sm" data-oa="restore" data-oid="${o.id}">↩ Restore</button>`:`<button class="btn sm" data-oa="serve" data-oid="${o.id}">${stOf(o)==='served'?'↩ Undo served':'✓ Served'}</button><button class="btn sm dng" data-oa="cancel" data-oid="${o.id}">✕ Cancel order</button>`}</div></td></tr>`).join('')}</table>${l.length>150?`<p class="sub">Showing latest 150 of ${l.length}. Export CSV for all.</p>`:''}`:'<p class="empty">No orders match.</p>'}
+$('os').onchange=e=>{os=e.target.value;rOrders()};
+$('oq').oninput=e=>{oq=e.target.value;rOrders()};
+$('orders').onclick=e=>{const b=e.target.closest('[data-oa]');if(!b)return;load();const o=orders.find(x=>x.id==b.dataset.oid);if(!o)return;const a=b.dataset.oa;
+ if(a==='cancel'){if(!confirm(`Cancel token #${pad(o.token)} (${fmt(o.total)})? It will be removed from revenue, customers and coupon usage. You can restore it later.`))return;o.status='void';o.voidAt=Date.now();stockAdj(o,1);audit('Order cancelled','Token #'+pad(o.token)+' · '+fmt(o.total))}
+ else if(a==='restore'){o.status='pending';delete o.voidAt;stockAdj(o,-1);audit('Order restored','Token #'+pad(o.token))}
+ else o.status=o.status==='served'?'pending':'served';
+ if(put('rb_orders',orders)){render();toast(a==='cancel'?'Token #'+pad(o.token)+' cancelled':a==='restore'?'Token #'+pad(o.token)+' restored':'Token #'+pad(o.token)+' updated')}};
+const csvCell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('csv').onclick=()=>{const l=inRange(orders,bounds()).sort((a,c)=>a.ts-c.ts);if(!l.length){toast('No orders to export');return}
+ download(`chaat-da-chaska-orders-${dayKey(Date.now())}.csv`,'﻿'+[OCOLS,...orderRows(l)].map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv');toast('CSV downloaded')};
+
+/* =================== OFFERS: coupons =================== */
+let editC=null,kType='pct';
+const shortDate=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const usesOf=code=>orders.filter(o=>o.coupon&&o.coupon.code===code&&o.status!=='void');
+function cStatus(c){if(!c.on)return['off','Off'];if(c.exp&&dayKey(Date.now())>c.exp)return['exp','Expired'];if(c.limit&&usesOf(c.code).length>=c.limit)return['exp','Used up'];return['live','Live']}
+const cRule=c=>(c.type==='pct'?c.value+'% off':fmt(c.value)+' off')+(c.min?` · min bill ${fmt(c.min)}`:'')+(c.type==='pct'&&c.cap?` · max ${fmt(c.cap)}`:'')+(c.exp?` · till ${shortDate(c.exp)}`:'')+(c.limit?` · limit ${c.limit}`:'');
+function renderCouponMgr(){
+ const l=[...coupons].sort((a,b)=>((cStatus(b)[0]==='live')-(cStatus(a)[0]==='live'))||b.id-a.id);
+ $('cplist').innerHTML=l.length?`<table><tr><th>Code</th><th>Offer</th><th>Status</th><th class="n">Used</th><th class="n">Given</th><th></th></tr>${l.map(c=>{const s=cStatus(c),u=usesOf(c.code);return`<tr><td><b>${esc(c.code)}</b><div style="color:var(--mut);font-size:12px">${esc(c.label||'')}</div></td><td>${esc(cRule(c))}</td><td><span class="pill ${s[0]}">${s[1]}</span></td><td class="n">${u.length}</td><td class="n">${fmt(sum(u,o=>o.coupon.amt))}</td><td><div class="acts"><button class="btn sm" data-ca="toggle" data-cid="${c.id}">${c.on?'Switch off':'Switch on'}</button><button class="btn sm" data-ca="edit" data-cid="${c.id}">Edit</button><button class="btn sm dng" data-ca="del" data-cid="${c.id}">Delete</button></div></td></tr>`}).join('')}</table>`:'<p class="empty">No coupons yet. Tap “+ New coupon”, for example INSTA10 for 10% off.</p>'}
+function setKType(){[...$('kType').children].forEach(x=>x.classList.toggle('on',x.dataset.t===kType));$('kCapBox').classList.toggle('hide',kType!=='pct')}
+function openCoupon(c){editC=c||null;kType=c?c.type:'pct';$('cfm').reset();$('cdTitle').textContent=c?'Edit coupon':'New coupon';
+ if(c){$('kCode').value=c.code;$('kLabel').value=c.label||'';$('kVal').value=c.value;$('kMin').value=c.min||0;$('kCap').value=c.cap||0;$('kExp').value=c.exp||'';$('kLim').value=c.limit||0}
+ setKType();$('cd').showModal()}
+$('kType').onclick=e=>{const b=e.target.closest('button');if(b){kType=b.dataset.t;setKType()}};
+$('kCode').oninput=()=>{$('kCode').value=$('kCode').value.toUpperCase().replace(/[^A-Z0-9_-]/g,'')};
+$('addC').onclick=()=>openCoupon();
+$('cfm').onsubmit=e=>{e.preventDefault();
+ if(!e.submitter||e.submitter.value!=='ok'){$('cd').close();return}
+ const code=$('kCode').value.trim().toUpperCase(),val=+$('kVal').value;
+ if(code.length<2){toast('Code needs at least 2 letters or numbers');return}
+ load();if(coupons.some(x=>x.code===code&&(!editC||x.id!==editC.id))){toast('That code already exists');return}
+ if(!(val>0)||(kType==='pct'&&val>100)){toast(kType==='pct'?'Percent must be between 1 and 100':'Enter a discount amount');return}
+ const n={code,label:$('kLabel').value.trim(),type:kType,value:val,min:Math.max(0,+$('kMin').value||0),cap:kType==='pct'?Math.max(0,+$('kCap').value||0):0,exp:$('kExp').value,limit:Math.max(0,Math.floor(+$('kLim').value||0))};
+ if(editC){const t=coupons.find(x=>x.id===editC.id);if(t)Object.assign(t,n);else coupons.push({id:Date.now(),on:true,...n})}else coupons.push({id:Date.now(),on:true,...n});
+ if(put('rb_coupons',coupons)){audit(editC?'Coupon edited':'Coupon created',code+' · '+cRule(n));$('cd').close();render();toast(editC?'Coupon updated':'Coupon '+code+' created')}};
+$('cplist').onclick=e=>{const b=e.target.closest('[data-ca]');if(!b)return;load();const c=coupons.find(x=>x.id==b.dataset.cid);if(!c)return;
+ if(b.dataset.ca==='edit'){openCoupon(c);return}
+ if(b.dataset.ca==='toggle')c.on=!c.on;
+ else if(confirm(`Delete coupon ${c.code}? Past bills that used it keep their discount.`))coupons=coupons.filter(x=>x!==c);else return;
+ audit('Coupon '+(b.dataset.ca==='toggle'?(c.on?'switched on':'switched off'):'deleted'),c.code);put('rb_coupons',coupons);render()};
+
+/* =================== OFFERS: WhatsApp broadcast =================== */
+const TPL={
+ offer:'Hi {name}! 🎉 Special offer at Chaat Da Chaska!\n\n🏷️ Use code *{code}* on your next bill.\n\nHar Bite Mein Desi Delight! See you soon! 🥗',
+ festival:'Hi {name}! 🪔 Wishing you a very happy festival from all of us at Chaat Da Chaska!\n\nCome and enjoy your favourite chaat with family. 🥗',
+ winback:'Hi {name}! We miss you at Chaat Da Chaska 🥗\n\nYour chatpati cravings are waiting. Use code *{code}* on your next visit!',
+ custom:''};
+const optouts=()=>new Set(get('rb_optout',[])||[]);
+let unticked=new Set(),camp=null,bcInit=false;
+function audienceList(){const sel=$('bAud').value,now=Date.now(),oo=optouts();let l=allCustomers().filter(c=>!oo.has(c.phone));
+ if(sel==='repeat')l=l.filter(c=>c.v>1);
+ else if(sel==='top')l=[...l].sort((a,c)=>c.sp-a.sp).slice(0,20);
+ else if(sel==='recent')l=l.filter(c=>now-c.last<=7*DAY);
+ else if(sel==='inactive')l=l.filter(c=>now-c.last>30*DAY);
+ else if(sel==='points')l=l.filter(c=>pointsOf(c.phone)>=(+(settings().loyMin||50)));
+ return l}
+function msgFor(c){const code=$('bCpn').value;let m=$('bMsg').value.replace(/\{name\}/g,c.name||'there').replace(/\{code\}/g,code).replace(/\{points\}/g,String(c.phone?pointsOf(c.phone):0));
+ if($('bStop').checked)m+='\n\n_Reply STOP to stop these messages._';return m}
+function msgProblem(){const m=$('bMsg').value.trim();if(!m)return'Write a message first';if(/\{code\}/.test(m)&&!$('bCpn').value)return'Your message uses {code}. Pick a coupon to attach, or remove {code}.';return''}
+function rOffers(){renderCouponMgr();
+ const act=coupons.filter(c=>cStatus(c)[0]==='live'),cur=$('bCpn').value;
+ $('bCpn').innerHTML='<option value="">No coupon</option>'+act.map(c=>`<option value="${esc(c.code)}" ${c.code===cur?'selected':''}>${esc(c.code)} · ${esc(cRule(c))}</option>`).join('');
+ if(!bcInit){bcInit=true;$('bMsg').value=TPL.offer;if(act.length)$('bCpn').value=act[0].code}
+ renderBc()}
+function renderBc(){
+ const l=audienceList(),sent=camp?camp.sent:new Set(),sel=l.filter(c=>!unticked.has(c.phone)),prob=msgProblem();
+ $('bCount').textContent=`${sel.length} selected of ${l.length}`;
+ $('bPrev').textContent=prob?'⚠️ '+prob:msgFor(l[0]||{name:'Ashish',phone:''});
+ $('bList').innerHTML=l.length?`<table>${l.map(c=>`<tr><td style="width:34px"><input type="checkbox" data-pick="${c.phone}" ${unticked.has(c.phone)?'':'checked'} aria-label="Include ${esc(c.name||c.phone)}"></td><td>${esc(c.name||'Customer')}<div style="color:var(--mut);font-size:12px">${fmtPhone(c.phone)} · ${c.v} visit${c.v>1?'s':''} · last ${Math.floor((Date.now()-c.last)/DAY)}d ago</div></td><td class="n">${sent.has(c.phone)?'<span class="pill served">Sent ✓</span>':`<div class="acts"><button class="btn sm wa" data-send="${c.phone}" ${prob?'disabled':''}>Send</button><button class="btn sm dng" data-stop="${c.phone}" title="Customer asked to stop messages">Opt-out</button></div>`}</td></tr>`).join('')}</table>`:'<p class="empty">Nobody in this group yet. Customers appear when a bill has a WhatsApp number.</p>';
+ const left=sel.filter(c=>!sent.has(c.phone)).length;
+ $('bNext').disabled=!!prob||!left;$('bNext').textContent=left?`Send to next ▶ (${left} left)`:'All sent ✓';
+ $('bProg').textContent=camp?`Sent ${sel.filter(c=>sent.has(c.phone)).length} of ${sel.length}`:'';
+ const ownN=String(ownerWa()).replace(/\D/g,'');$('bTest').disabled=!ownN||!!prob;$('bTestHint').textContent=ownN?'':'Add your number in Settings first';
+ const hist=get('rb_broadcasts',[])||[];
+ $('bHist').innerHTML=hist.length?`<table><tr><th>When</th><th>Message</th><th class="n">Sent</th></tr>${hist.slice(0,8).map(h=>`<tr><td style="white-space:nowrap">${new Date(h.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}, ${new Date(h.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}</td><td style="color:var(--mut)">${esc(h.msg.slice(0,90))}${h.msg.length>90?'…':''}</td><td class="n">${h.sent}</td></tr>`).join('')}</table>`:'<p class="empty">No campaigns sent yet.</p>';
+ const oo=optouts();$('bOpt').innerHTML=oo.size?`${oo.size} customer${oo.size>1?'s':''} opted out and are skipped. <button class="btn sm" id="ooClear">Restore all</button>`:''}
+function newCamp(){camp=null}
+function sendOne(phone){const prob=msgProblem();if(prob){toast(prob);return}
+ const c=allCustomers().find(x=>x.phone===phone);if(!c)return;
+ if(!camp)camp={id:Date.now(),ts:Date.now(),msg:$('bMsg').value,sent:new Set()};
+ open(`https://wa.me/${phone}?text=${encodeURIComponent(msgFor(c))}`,'_blank','noopener');
+ camp.sent.add(phone);
+ const h=get('rb_broadcasts',[])||[],e=h.find(x=>x.id===camp.id);if(e)e.sent=camp.sent.size;else h.unshift({id:camp.id,ts:camp.ts,msg:camp.msg,sent:camp.sent.size});put('rb_broadcasts',h.slice(0,50));
+ if(camp.sent.size===1)audit('WhatsApp campaign started',camp.msg.slice(0,60));
+ renderBc()}
+$('bTpl').onchange=e=>{if(e.target.value!=='custom')$('bMsg').value=TPL[e.target.value];newCamp();renderBc()};
+['bCpn','bAud'].forEach(id=>$(id).onchange=()=>{newCamp();renderBc()});
+$('bMsg').oninput=()=>{newCamp();renderBc()};$('bStop').onchange=()=>{newCamp();renderBc()};
+$('bList').onclick=e=>{const p=e.target.closest('[data-pick]'),s=e.target.closest('[data-send]'),o=e.target.closest('[data-stop]');
+ if(p){p.checked?unticked.delete(p.dataset.pick):unticked.add(p.dataset.pick);renderBc()}
+ else if(s)sendOne(s.dataset.send);
+ else if(o&&confirm('Mark this customer as opted out? They will be skipped in all future campaigns.')){const oo=optouts();oo.add(o.dataset.stop);put('rb_optout',[...oo]);audit('Customer opted out',o.dataset.stop);renderBc()}};
+$('bNext').onclick=()=>{const l=audienceList().filter(c=>!unticked.has(c.phone)&&!(camp&&camp.sent.has(c.phone)));if(l.length)sendOne(l[0].phone)};
+$('bAll').onclick=()=>{unticked.clear();renderBc()};
+$('bNone').onclick=()=>{audienceList().forEach(c=>unticked.add(c.phone));renderBc()};
+$('bTest').onclick=()=>{const n=String(ownerWa()).replace(/\D/g,''),p=n.length===10?'91'+n:n;open(`https://wa.me/${p}?text=${encodeURIComponent(msgFor({name:'Test',phone:''}))}`,'_blank','noopener')};
+$('bOpt').onclick=e=>{if(e.target.id==='ooClear'&&confirm('Restore all opted-out customers?')){put('rb_optout',[]);renderBc()}};
+
+/* =================== CUSTOMERS =================== */
+function rCustomers(){
+ const all=allCustomers(),now=Date.now(),q=$('cq').value.trim().toLowerCase(),f=$('cf').value;
+ const pts=sum(all,c=>pointsOf(c.phone));
+ $('cKpis').innerHTML=[['Customers',all.length,'With a WhatsApp number'],['Repeat customers',all.filter(c=>c.v>1).length,all.length?(all.filter(c=>c.v>1).length/all.length*100).toFixed(0)+'% of customers':''],['Avg spend per customer',fmt(all.length?sum(all,c=>c.sp)/all.length:0),'Lifetime'],['Not visited 30+ days',all.filter(c=>now-c.last>30*DAY).length,'Send them an offer'],['Loyalty points out',pts,'Worth '+fmt(pts)]]
+  .map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${k[1]}</b><span class="d">${k[2]}</span></div>`).join('');
+ let l=all.filter(c=>f==='all'||(f==='repeat'&&c.v>1)||(f==='inactive'&&now-c.last>30*DAY)||(f==='points'&&pointsOf(c.phone)>0));
+ if(q)l=l.filter(c=>(c.name+' '+c.phone+' '+fmtPhone(c.phone)).toLowerCase().includes(q)||c.phone.includes(q.replace(/\D/g,'')||'¤'));
+ l=[...l].sort((a,c)=>c.sp-a.sp);
+ $('cList').innerHTML=l.length?`<table><tr><th>Customer</th><th class="n">Visits</th><th class="n">Spent</th><th class="n">Avg bill</th><th class="n">Points</th><th class="n">Last visit</th><th></th></tr>${l.slice(0,200).map(c=>`<tr><td>${esc(c.name||'Customer')}<div style="color:var(--mut);font-size:12px">${fmtPhone(c.phone)}</div></td><td class="n">${c.v}</td><td class="n">${fmt(c.sp)}</td><td class="n">${fmt(c.sp/c.v)}</td><td class="n">${pointsOf(c.phone)}</td><td class="n">${Math.floor((now-c.last)/DAY)}d ago</td><td class="n"><button class="btn sm wa" data-w="${c.phone}" data-n="${esc(c.name)}">WhatsApp</button></td></tr>`).join('')}</table>`:'<p class="empty">No customers match. Customers appear when a bill has a WhatsApp number.</p>'}
+$('cf').onchange=rCustomers;$('cq').oninput=rCustomers;
+$('cList').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const p=pointsOf(b.dataset.w);
+ open(`https://wa.me/${b.dataset.w}?text=${encodeURIComponent(`Hi ${b.dataset.n||'there'}! Thank you for being our customer at Chaat Da Chaska 🥗${p?` You have ${p} loyalty points waiting ⭐`:''} See you soon! 🙏`)}`,'_blank','noopener')};
+
+/* =================== MENU & STOCK =================== */
+let mq='';const msel=new Set(); // ticked menu items (ids as strings), kept while searching
+function updSel(){const n=msel.size;$('mbar').classList.toggle('hide',!n);$('mCnt').textContent=n+' selected';
+ const boxes=[...document.querySelectorAll('#menu [data-sel]')],a=$('mAll');
+ if(a){const c=boxes.filter(b=>b.checked).length;a.checked=boxes.length>0&&c===boxes.length;a.indeterminate=c>0&&c<boxes.length}}
+function rMenu(){$('lowbar2').innerHTML=lowHtml();
+ for(const id of [...msel])if(!products.some(p=>String(p.id)===id))msel.delete(id);
+ const q=mq.toLowerCase(),l=products.filter(p=>!q||(p.name+' '+p.cat).toLowerCase().includes(q)),cats=[...new Set(products.map(p=>p.cat))];
+ $('menu').innerHTML=l.length?`<table><tr class="h"><th class="ck"><label><input type="checkbox" id="mAll" aria-label="Select all shown items"><span class="lbl">Select all</span></label></th><th>Item</th><th>Category</th><th class="n">Price ₹</th><th class="n">Stock <span style="text-transform:none;font-weight:400">(blank = not tracked)</span></th><th></th></tr>${l.map(p=>`<tr class="${msel.has(String(p.id))?'sel':''}"><td class="ck"><input type="checkbox" data-sel="${p.id}" ${msel.has(String(p.id))?'checked':''} aria-label="Select ${esc(p.name)}"></td><td class="nm"><input data-f="name" data-id="${p.id}" value="${esc(p.name)}" aria-label="Name"></td><td class="ct"><small class="fl">Category</small><input data-f="cat" data-id="${p.id}" value="${esc(p.cat)}" list="catlist" aria-label="Category"></td><td class="n pr"><small class="fl">Price ₹</small><input type="number" min="0" step="any" data-f="price" data-id="${p.id}" value="${p.price}" aria-label="Price"></td><td class="n st"><small class="fl">Stock</small><input type="number" min="0" step="1" data-f="stock" data-id="${p.id}" value="${p.stock??''}" placeholder="–" aria-label="Stock"></td><td class="n dl"><button class="btn sm dng" data-del="${p.id}" aria-label="Delete ${esc(p.name)}">Delete</button></td></tr>`).join('')}</table><datalist id="catlist">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`:'<p class="empty">'+(products.length?'No items match.':'No menu yet. Open the billing counter once to load the starter menu, or add an item.')+'</p>';
+ updSel()}
+$('menu').addEventListener('change',e=>{const t=e.target;
+ if(t.id==='mAll'){document.querySelectorAll('#menu [data-sel]').forEach(b=>{b.checked=t.checked;t.checked?msel.add(b.dataset.sel):msel.delete(b.dataset.sel);b.closest('tr').classList.toggle('sel',t.checked)});updSel()}
+ else if(t.dataset.sel){t.checked?msel.add(t.dataset.sel):msel.delete(t.dataset.sel);t.closest('tr').classList.toggle('sel',t.checked);updSel()}});
+$('mClear').onclick=()=>{msel.clear();rMenu()};
+$('mDel').onclick=()=>{load();const del=products.filter(p=>msel.has(String(p.id)));if(!del.length)return;
+ const names=del.slice(0,8).map(p=>'• '+p.name).join('\n')+(del.length>8?'\n…and '+(del.length-8)+' more':'');
+ if(!confirm(`Delete ${del.length} item${del.length>1?'s':''} from the menu?\n\n${names}\n\nPast bills are not affected.`))return;
+ products=products.filter(p=>!msel.has(String(p.id)));
+ if(put('rb_products',products)){audit('Menu items deleted',del.length+': '+del.map(p=>p.name).join(', ').slice(0,300));msel.clear();rMenu();toast('Deleted '+del.length+' item'+(del.length>1?'s':''))}else{load();rMenu()}};
+$('mq').oninput=e=>{mq=e.target.value;rMenu()};
+$('menu').onchange=e=>{const t=e.target,id=t.dataset.id;if(!id)return;load();const p=products.find(x=>x.id==id);if(!p)return;
+ let v=t.value.trim();
+ if(String(p[t.dataset.f]??'')===v)return;
+ if(t.dataset.f==='stock'){if(v===''){delete p.stock}else{v=Math.max(0,Math.floor(+v)||0);p.stock=v;t.value=v}if(put('rb_products',products)){audit('Stock set',p.name+' → '+(p.stock??'not tracked'));toast('Saved '+p.name);$('lowbar2').innerHTML=lowHtml()}return}
+ if(t.dataset.f==='price'){v=+v;if(!(v>=0)){toast('Enter a valid price');t.value=p.price;return}}
+ else if(!v){toast('This cannot be empty');t.value=p[t.dataset.f];return}
+ const was=p[t.dataset.f];p[t.dataset.f]=v;if(put('rb_products',products)){audit(t.dataset.f==='price'?'Price changed':'Menu item edited',p.name+(t.dataset.f==='price'?': '+fmt(was)+' → '+fmt(v):''));toast('Saved '+p.name)}};
+$('menu').onclick=e=>{const id=e.target.dataset.del;if(!id)return;load();const p=products.find(x=>x.id==id);
+ if(p&&confirm(`Delete "${p.name}" from the menu? Past bills are not affected.`)){products=products.filter(x=>x!==p);put('rb_products',products);audit('Menu item deleted',p.name);rMenu();toast('Deleted '+p.name)}};
+$('addItem').onclick=()=>{$('itemF').reset();$('niCat').value=(products.length&&products[products.length-1].cat)||'Chaat';$('itemDlg').showModal();$('niName').focus()};
+$('itemF').onsubmit=e=>{if(!e.submitter||e.submitter.value!=='ok')return;
+ const name=$('niName').value.trim(),cat=$('niCat').value.trim()||'Other',price=parseFloat($('niPrice').value),sv=$('niStock').value.trim();
+ if(!name||!(price>=0)){e.preventDefault();toast('Enter a name and a valid price');return}
+ load();const it={id:Date.now(),name,cat,price};if(sv!=='')it.stock=Math.max(0,Math.floor(+sv)||0);
+ products.push(it);put('rb_products',products);audit('Menu item added',name+' · '+fmt(price));mq='';$('mq').value='';rMenu();toast('Added '+name)};
+
+/* =================== PROFIT & LOSS =================== */
+// cost saved on the sold item wins; older bills fall back to the cost set on the menu item today
+function itemCost(i){if(i.cost!=null&&i.cost!=='')return+i.cost;const p=products.find(x=>x.name===i.name);return p&&p.cost!=null&&p.cost!==''?+p.cost:null}
+const costsSet=()=>products.some(p=>p.cost!=null&&p.cost!=='');
+// the shop is not GST registered, so any GST on very old bills is not shop money
+function profitOf(list){const L=list.filter(live);let rev=0,gross=0,disc=0,cogs=0,missing=0;
+ for(const o of L){rev+=o.total-(o.gst||0);gross+=o.sub||0;disc+=(o.disc||0)+(o.coupon?o.coupon.amt:0)+(o.redeem||0);
+  for(const i of [...(o.items||[]),...(o.comps||[])]){const c=itemCost(i);if(c==null)missing+=i.qty;else cogs+=c*i.qty}}
+ return{n:L.length,rev,gross,disc,cogs,missing,profit:rev-cogs,margin:rev>0?(rev-cogs)/rev*100:0}}
+const signed=n=>(n<0?'− ':'')+fmt(Math.abs(n));
+
+/* ---- operating expenses: daily entries + monthly fixed costs shared across the days of each month ---- */
+const expList=()=>get('rb_expenses',[])||[];
+const fixList=()=>get('rb_fixed',[])||[];
+const dimOf=k=>new Date(+k.slice(0,4),+k.slice(5,7),0).getDate(); // days in the month of 'YYYY-MM-DD'
+const fixOn=(f,ym)=>f.start<=ym&&(!f.end||ym<=f.end);
+function expCtx(){const by={};for(const e of expList())by[e.date]=(by[e.date]||0)+e.amt;return{by,fx:fixList()}}
+function fixedShare(ctx,key){const ym=key.slice(0,7),d=dimOf(key);let s=0;for(const f of ctx.fx)if(fixOn(f,ym))s+=f.amt/d;return s}
+function dayExp(ctx,key){return{d:ctx.by[key]||0,f:fixedShare(ctx,key)}}
+function eachDay(from,to,fn){const t=new Date(from);t.setHours(0,0,0,0);for(;t.getTime()<to;t.setDate(t.getDate()+1))fn(dayKey(t.getTime()))}
+function expenseOf(from,to){const ctx=expCtx();let d=0,f=0;eachDay(from,to,k=>{const x=dayExp(ctx,k);d+=x.d;f+=x.f});return{daily:d,fixed:f,total:d+f}}
+// "All time" also starts from the earliest expense, so rent paid before the first sale is not hidden
+function expFrom(b){if(range!=='all')return b.from;let m=b.from;
+ for(const e of expList()){const t=new Date(e.date+'T00:00').getTime();if(t<m)m=t}
+ for(const f of fixList()){const t=new Date(f.start+'-01T00:00').getTime();if(t<m)m=t}return m}
+
+function rProfit(){
+ const b=bounds(),L=inRange(orders,b),pf=profitOf(L),eFrom=expFrom(b),ex=expenseOf(eFrom,b.to),net=pf.profit-ex.total,noCost=products.filter(p=>p.cost==null||p.cost==='');
+ const haveExp=expList().length||fixList().length;
+ $('pfWarn').innerHTML=(!costsSet()?'<div class="warn">💡 <b>Start here:</b> type the cost price of your items in the table below. Until then profit cannot be worked out.</div>'
+  :pf.missing?`<div class="warn">⚠️ <b>${pf.missing} item${pf.missing===1?'':'s'} sold in this period ${pf.missing===1?'has':'have'} no cost price</b>, so profit shown is a little higher than real. ${noCost.length} menu item${noCost.length===1?'':'s'} still need a cost.</div>`:'')
+  +(haveExp?'':'<div class="note" style="margin-bottom:14px">💡 Add your daily and monthly expenses in the Expenses tab to get the exact net profit.</div>');
+ const cls=net<0?'dn':'up',gcls=pf.profit<0?'dn':'up',nm=pf.rev>0?net/pf.rev*100:0;
+ $('pfKpis').innerHTML=[['Net profit / loss',(net<0?'Loss ':'Profit ')+fmt(Math.abs(net)),pf.n+(pf.n===1?' order':' orders'),'hl'],['Sales (money in)',fmt(pf.rev),'After all discounts'],['Cost of items',fmt(pf.cogs),'Including free items'],['Gross profit',signed(pf.profit),'Sales − item cost'],['Operating expenses',fmt(ex.total),'Daily + monthly share'],['Net margin',nm.toFixed(1)+'%',pf.rev>0?`<span class="${cls}">${net<0?'▼ loss':'▲ profit'}</span>`:'No sales yet']]
+  .map(k=>`<div class="card kpi ${k[3]||''}"><small>${k[0]}</small><b>${k[1]}</b><span class="d">${k[2]||''}</span></div>`).join('');
+ $('pfSub').textContent=rangeLabel();
+ const row=(l,v,c)=>`<tr><td>${l}</td><td class="n ${c||''}">${v}</td></tr>`;
+ $('pfFlow').innerHTML=(pf.n||ex.total)?`<table>${row('Sales at menu price',fmt(pf.gross))}${row('Discounts, coupons, points','− '+fmt(pf.disc),'dn')}${row('<b>Money collected</b>','<b>'+fmt(pf.rev)+'</b>')}${row('Cost of items sold','− '+fmt(pf.cogs),'dn')}${row('<b>Gross profit</b>','<b>'+signed(pf.profit)+'</b>',gcls)}${row('Daily expenses','− '+fmt(ex.daily),'dn')}${row('Monthly expenses (share)','− '+fmt(ex.fixed),'dn')}${row('<b>'+(net<0?'Net loss':'Net profit')+'</b>','<b>'+signed(net)+'</b>',cls)}</table>`:'<p class="empty">No orders in this period.</p>';
+ // day by day: every day of the period, so a day with only expenses shows as a loss
+ const ctx=expCtx(),byDay={};L.filter(live).forEach(o=>{const k=dayKey(o.ts);(byDay[k]||(byDay[k]=[])).push(o)});
+ const keys=[];eachDay(eFrom,b.to,k=>keys.push(k));
+ const dl=keys.reverse().slice(0,31).map(k=>{const p=profitOf(byDay[k]||[]),x=dayExp(ctx,k),e=x.d+x.f;return{k,rev:p.rev,cogs:p.cogs,e,net:p.profit-e,has:(byDay[k]||[]).length>0||e>0}}).filter(d=>d.has);
+ $('pfDays').innerHTML=dl.length?`<table><tr><th>Date</th><th class="n">Sales</th><th class="n">Cost</th><th class="n">Expenses</th><th class="n">Net</th></tr>${dl.map(d=>`<tr><td>${new Date(d.k+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</td><td class="n">${fmt(d.rev)}</td><td class="n">${fmt(d.cogs)}</td><td class="n">${fmt(d.e)}</td><td class="n ${d.net<0?'dn':'up'}"><b>${signed(d.net)}</b></td></tr>`).join('')}</table>`:'<p class="empty">No orders in this period.</p>';
+ rPfItems(L)}
+function rPfItems(L){
+ L=L||inRange(orders,bounds());const sold={};
+ L.filter(live).forEach(o=>[...o.items].forEach(i=>{const r=sold[i.name]||(sold[i.name]={q:0});r.q+=i.qty}));
+ const q=pq.toLowerCase(),l=products.filter(p=>(!q||(p.name+' '+p.cat).toLowerCase().includes(q))&&(!pMiss||p.cost==null||p.cost===''));
+ $('pfItems').innerHTML=l.length?`<table><tr><th>Item</th><th class="n">Selling price</th><th class="n">Cost price ₹</th><th class="n">Profit per item</th><th class="n">Margin</th><th class="n">Sold</th><th class="n">Total profit</th></tr>${l.map(p=>{
+  const has=p.cost!=null&&p.cost!=='',c=has?+p.cost:null,u=has?p.price-c:null,qn=(sold[p.name]||{q:0}).q;
+  return`<tr><td>${esc(p.name)}<div style="color:var(--mut);font-size:12px">${esc(p.cat)}</div></td><td class="n">${fmt(p.price)}</td><td class="n"><input type="number" min="0" step="any" data-cost="${p.id}" value="${has?c:''}" placeholder="–" aria-label="Cost price of ${esc(p.name)}"></td><td class="n ${has?(u<0?'dn':'up'):''}">${has?signed(u):'–'}</td><td class="n">${has&&p.price>0?(u/p.price*100).toFixed(0)+'%':'–'}</td><td class="n">${qn}</td><td class="n ${has?(u<0?'dn':''):''}">${has?signed(u*qn):'–'}</td></tr>`}).join('')}</table>`:'<p class="empty">'+(products.length?'No items match.':'No menu yet. Open the billing counter once to load the menu.')+'</p>'}
+let pq='',pMiss=false;
+$('pq').oninput=e=>{pq=e.target.value;rPfItems()};
+$('pMiss').onchange=e=>{pMiss=e.target.checked;rPfItems()};
+$('pfItems').onchange=e=>{const t=e.target,id=t.dataset.cost;if(!id)return;load();const p=products.find(x=>x.id==id);if(!p)return;
+ const v=t.value.trim();
+ if(v===''){if(p.cost==null)return;delete p.cost}
+ else{const n=+v;if(!(n>=0)){toast('Enter a valid cost price');t.value=p.cost??'';return}if(p.cost!=null&&+p.cost===n)return;p.cost=n}
+ if(put('rb_products',products)){audit('Cost price set',p.name+' → '+(p.cost==null?'removed':fmt(p.cost)));toast('Saved '+p.name);rProfit()}};
+
+/* =================== EXPENSES =================== */
+const monthName=ym=>new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+function rExpenses(){
+ const b=bounds(),eFrom=expFrom(b),ctx=expCtx(),tk=dayKey(Date.now()),mk=tk.slice(0,7),td=dayExp(ctx,tk),ex=expenseOf(eFrom,b.to);
+ const mDaily=sum(expList().filter(e=>e.date.slice(0,7)===mk),e=>e.amt),mFixed=sum(ctx.fx.filter(f=>fixOn(f,mk)),f=>f.amt);
+ if(!$('exDate').value)$('exDate').value=tk;if(!$('fxStart').value)$('fxStart').value=mk;
+ $('exKpis').innerHTML=[['Expenses in period',fmt(ex.total),rangeLabel(),'hl'],["Today's expenses",fmt(td.d+td.f),'Daily + monthly share'],['This month so far',fmt(mDaily+mFixed),'Daily entries + monthly costs'],['Monthly fixed costs',fmt(mFixed),'Running this month'],['Fixed cost per day',fmt(td.f),'Monthly ÷ days in month']]
+  .map(k=>`<div class="card kpi ${k[3]||''}"><small>${k[0]}</small><b>${k[1]}</b><span class="d">${k[2]||''}</span></div>`).join('');
+ // monthly fixed list
+ const fl=[...ctx.fx].sort((a,c)=>c.id-a.id),dim=dimOf(tk);
+ $('fxList').innerHTML=fl.length?`<table><tr><th>Name</th><th class="n">Per month</th><th class="n">Per day</th><th>From</th><th>Until</th><th>Status</th><th></th></tr>${fl.map(f=>{const run=fixOn(f,mk),later=f.start>mk,stop=run&&(!f.end||f.end>mk);
+  return`<tr><td><b>${esc(f.name)}</b></td><td class="n">${fmt(f.amt)}</td><td class="n">${fmt(f.amt/dim)}</td><td>${monthName(f.start)}</td><td>${f.end?monthName(f.end):'Ongoing'}</td><td><span class="pill ${run?'live':'off'}">${run?'Running':later?'Starts later':'Ended'}</span></td><td><div class="acts">${stop?`<button class="btn sm" data-fa="stop" data-fid="${f.id}">Stop after this month</button>`:''}<button class="btn sm dng" data-fa="del" data-fid="${f.id}">Delete</button></div></td></tr>`}).join('')}</table>`:'<p class="empty">No monthly expenses yet. Add rent, salaries, electricity and other fixed costs above.</p>';
+ // where it went (category / name) for the selected period
+ const cat={},add=(n,t,v)=>{const r=cat[n]||(cat[n]={t,v:0});r.v+=v};
+ const from=new Date(eFrom);from.setHours(0,0,0,0);const fk=dayKey(from.getTime()),tkk=dayKey(b.to-1);
+ expList().filter(e=>e.date>=fk&&e.date<=tkk).forEach(e=>add(e.cat,'Daily',e.amt));
+ eachDay(eFrom,b.to,k=>{for(const f of ctx.fx)if(fixOn(f,k.slice(0,7)))add(f.name,'Monthly',f.amt/dimOf(k))});
+ const cl=Object.entries(cat).sort((a,c)=>c[1].v-a[1].v),ct=sum(cl,x=>x[1].v)||1;
+ $('exCat2').innerHTML=cl.length?`<table><tr><th>Category</th><th>Type</th><th class="n">Amount</th><th>Share</th></tr>${cl.map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1].t}</td><td class="n">${fmt(x[1].v)}</td><td class="bar-cell"><i style="width:${x[1].v/ct*100}%"></i><span>${(x[1].v/ct*100).toFixed(0)}%</span></td></tr>`).join('')}</table>`:'<p class="empty">No expenses in this period.</p>';
+ // daily entries in the period
+ const dl=expList().filter(e=>e.date>=fk&&e.date<=tkk).sort((a,c)=>c.date.localeCompare(a.date)||c.id-a.id);
+ $('exSub').textContent=rangeLabel();
+ $('exLog').innerHTML=dl.length?`<table><tr><th>Date</th><th>Category</th><th>Note</th><th class="n">Amount</th><th></th></tr>${dl.slice(0,100).map(e=>`<tr><td style="white-space:nowrap">${new Date(e.date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</td><td>${esc(e.cat)}</td><td style="color:var(--mut)">${esc(e.note||'')}</td><td class="n">${fmt(e.amt)}</td><td><div class="acts"><button class="btn sm dng" data-ed="${e.id}">Delete</button></div></td></tr>`).join('')}</table>${dl.length>100?`<p class="sub">Showing latest 100 of ${dl.length}.</p>`:''}`:'<p class="empty">No daily expenses in this period.</p>'}
+$('exf').onsubmit=e=>{e.preventDefault();const date=$('exDate').value,amt=+$('exAmt').value,cat=$('exCat').value.trim(),note=$('exNote').value.trim();
+ if(!date){toast('Pick the date');return}if(!(amt>0)){toast('Enter an amount');return}if(!cat){toast('Enter a category');return}
+ const l=expList();l.unshift({id:Date.now(),date,cat,note,amt});
+ if(put('rb_expenses',l)){audit('Expense added',cat+' · '+fmt(amt)+' · '+date);$('exAmt').value='';$('exNote').value='';rExpenses();toast('Expense added')}};
+$('fxf').onsubmit=e=>{e.preventDefault();const name=$('fxName').value.trim(),amt=+$('fxAmt').value,start=$('fxStart').value,end=$('fxEnd').value;
+ if(!name){toast('Enter a name');return}if(!(amt>0)){toast('Enter an amount');return}if(!start){toast('Pick the starting month');return}
+ if(end&&end<start){toast('End month cannot be before the start month');return}
+ const l=fixList();l.push({id:Date.now(),name,amt,start,end});
+ if(put('rb_fixed',l)){audit('Monthly expense added',name+' · '+fmt(amt)+'/month from '+start+(end?' to '+end:''));$('fxName').value='';$('fxAmt').value='';$('fxEnd').value='';rExpenses();toast('Monthly expense added')}};
+$('fxList').onclick=e=>{const b=e.target.closest('[data-fa]');if(!b)return;const l=fixList(),f=l.find(x=>x.id==b.dataset.fid);if(!f)return;const mk=dayKey(Date.now()).slice(0,7);
+ if(b.dataset.fa==='stop'){f.end=mk;put('rb_fixed',l);audit('Monthly expense stopped',f.name+' after '+mk);toast('Stopped after this month')}
+ else if(confirm(`Delete “${f.name}”? Past profit figures will no longer include it.`)){put('rb_fixed',l.filter(x=>x!==f));audit('Monthly expense deleted',f.name);toast('Monthly expense removed')}
+ rExpenses()};
+$('exLog').onclick=e=>{const b=e.target.closest('[data-ed]');if(!b)return;const l=expList(),x=l.find(y=>y.id==b.dataset.ed);if(!x)return;
+ if(confirm(`Delete this expense (${x.cat}, ${fmt(x.amt)})?`)){put('rb_expenses',l.filter(y=>y!==x));audit('Expense deleted',x.cat+' · '+fmt(x.amt));rExpenses();toast('Expense deleted')}};
+
+/* =================== VENDORS =================== */
+const vnList=()=>get('rb_vendors',[])||[];
+let vnEdit=null;
+const vnDigits=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length===11&&d[0]==='0')d=d.slice(1);return d.length===10?'91'+d:d};
+const vnShow=p=>{const d=String(p||'').replace(/\D/g,'');return d.length===10?d.slice(0,5)+' '+d.slice(5):(p||'')};
+function vnFiltered(){const q=$('vnQ').value.trim().toLowerCase(),f=$('vnF').value;
+ return vnList().filter(v=>(!f||v.cat===f)&&(!q||[v.name,v.person,v.cat,v.phone,v.addr,v.note].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name))}
+function vnReset(){vnEdit=null;$('vnf').reset();$('vnFormTitle').textContent='Add vendor';$('vnSave').textContent='Add vendor';$('vnCancel').classList.add('hide')}
+function rVendors(){
+ const all=vnList(),cats=[...new Set(all.map(v=>v.cat))].sort(),cur=$('vnF').value;
+ $('vnF').innerHTML='<option value="">All suppliers</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');$('vnF').value=cats.includes(cur)?cur:'';
+ $('vnKpis').innerHTML=[['Total vendors',all.length,'In your list','hl'],['Types of supplies',cats.length,'Different categories'],['With phone number',all.filter(v=>v.phone).length,'Can call or WhatsApp']]
+  .map(k=>`<div class="card kpi ${k[3]||''}"><small>${k[0]}</small><b>${k[1]}</b><span class="d">${k[2]}</span></div>`).join('');
+ const l=vnFiltered();$('vnSub').textContent=l.length===all.length?all.length+(all.length===1?' vendor':' vendors'):'Showing '+l.length+' of '+all.length;
+ $('vnList').innerHTML=l.length?`<table><tr><th>Vendor</th><th>Supplies</th><th>Contact</th><th></th></tr>${l.map(v=>{const d=vnDigits(v.phone);
+  return`<tr><td><b>${esc(v.name)}</b>${v.addr?`<div style="color:var(--mut);font-size:12px">${esc(v.addr)}</div>`:''}${v.note?`<div style="color:var(--mut);font-size:12px">${esc(v.note)}</div>`:''}</td><td>${esc(v.cat)}</td><td>${v.person?esc(v.person)+'<br>':''}${v.phone?esc(vnShow(v.phone)):'<span style="color:var(--mut)">–</span>'}</td><td><div class="acts">${d?`<a class="btn sm" href="tel:+${d}">Call</a><a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/${d}">WhatsApp</a>`:''}<button class="btn sm" data-va="edit" data-vid="${v.id}">Edit</button><button class="btn sm dng" data-va="del" data-vid="${v.id}">Delete</button></div></td></tr>`}).join('')}</table>`
+  :'<p class="empty">'+(all.length?'No vendors match.':'No vendors yet. Add your first supplier using the form.')+'</p>'}
+$('vnQ').oninput=rVendors;$('vnF').onchange=rVendors;
+$('vnf').onsubmit=e=>{e.preventDefault();
+ const name=$('vnName').value.trim(),cat=$('vnCat').value.trim(),phone=$('vnPhone').value.trim(),person=$('vnPerson').value.trim(),addr=$('vnAddr').value.trim(),note=$('vnNote').value.trim();
+ if(!name){toast('Enter the vendor name');return}if(!cat){toast('Enter what they supply');return}
+ if(phone&&!/^[0-9+\-()\s]{7,20}$/.test(phone)){toast('Enter a valid phone number');return}
+ const l=vnList();
+ if(vnEdit){const v=l.find(x=>x.id===vnEdit);if(!v){vnReset();return}Object.assign(v,{name,cat,phone,person,addr,note});
+  if(put('rb_vendors',l)){audit('Vendor edited',name+' · '+cat);vnReset();rVendors();toast('Vendor updated')}}
+ else{if(l.some(v=>v.name.toLowerCase()===name.toLowerCase()&&v.cat.toLowerCase()===cat.toLowerCase())&&!confirm(`“${name}” already exists for ${cat}. Add again?`))return;
+  l.push({id:Date.now(),name,cat,phone,person,addr,note});
+  if(put('rb_vendors',l)){audit('Vendor added',name+' · '+cat);vnReset();rVendors();toast('Vendor added')}}};
+$('vnCancel').onclick=()=>{vnReset()};
+$('vnList').onclick=e=>{const b=e.target.closest('[data-va]');if(!b)return;const l=vnList(),v=l.find(x=>x.id==b.dataset.vid);if(!v)return;
+ if(b.dataset.va==='edit'){vnEdit=v.id;$('vnName').value=v.name;$('vnCat').value=v.cat;$('vnPhone').value=v.phone||'';$('vnPerson').value=v.person||'';$('vnAddr').value=v.addr||'';$('vnNote').value=v.note||'';
+  $('vnFormTitle').textContent='Edit vendor';$('vnSave').textContent='Save changes';$('vnCancel').classList.remove('hide');$('vnf').scrollIntoView({behavior:'smooth',block:'center'});$('vnName').focus()}
+ else if(confirm(`Delete vendor “${v.name}”?`)){put('rb_vendors',l.filter(x=>x!==v));audit('Vendor deleted',v.name);if(vnEdit===v.id)vnReset();rVendors();toast('Vendor deleted')}};
+$('vnCsv').onclick=()=>{const l=vnList().sort((a,b)=>a.name.localeCompare(b.name));if(!l.length){toast('No vendors to export');return}
+ download(`chaat-da-chaska-vendors-${dayKey(Date.now())}.csv`,'﻿'+[['Vendor','Supplies','Contact person','Phone','Address','Notes'],...l.map(v=>[v.name,v.cat,v.person||'',v.phone||'',v.addr||'',v.note||''])].map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv');toast('CSV downloaded')};
+
+/* =================== DAILY REPORT =================== */
+const todayOrders=()=>orders.filter(o=>dayKey(o.ts)===dayKey(Date.now()));
+const dKey=()=>dayKey(Date.now());
+const drawer=()=>(get('rb_drawer',{})||{})[dKey()]||{};
+function saveDrawer(k,v){const dr=get('rb_drawer',{})||{};dr[dKey()]=Object.assign(dr[dKey()]||{},{[k]:v});put('rb_drawer',dr)}
+function reportText(){
+ const T=todayOrders(),Lv=T.filter(live),s=stats(T),sd=drawer(),st=settings();
+ const pays={};Lv.forEach(o=>pays[o.pay]=(pays[o.pay]||0)+o.total);
+ const top={};Lv.forEach(o=>o.items.forEach(i=>top[i.name]=(top[i.name]||0)+i.qty));
+ const tl=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,3),cash=pays.Cash||0;
+ const open=sd.open==null||sd.open===''?null:+sd.open,exp=open==null?null:open+cash,cnt=sd.count==null||sd.count===''?null:+sd.count;
+ const th=+(st.lowStock??5),low=products.filter(p=>p.stock!=null&&p.stock<=th);
+ const f=n=>'Rs '+(Math.round(n*100)/100).toLocaleString('en-IN'),pf=profitOf(T);
+ const t0=new Date();t0.setHours(0,0,0,0);const ex=expenseOf(t0.getTime(),t0.getTime()+DAY),net=pf.profit-ex.total;
+ return[`*Chaat Da Chaska – Daily report*`,new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),'',
+  `Revenue: ${f(s.rev)} (${s.n} orders, avg ${f(s.avg)})`,
+  `Payments: ${Object.keys(pays).length?Object.entries(pays).map(x=>x[0]+' '+f(x[1])).join(' · '):'none'}`,
+  `Top items: ${tl.length?tl.map(x=>x[0]+' ('+x[1]+')').join(', '):'none'}`,
+  ...(costsSet()?[`Gross ${pf.profit<0?'loss':'profit'}: ${f(Math.abs(pf.profit))} (item cost ${f(pf.cogs)}${pf.missing?', some cost prices missing':''})`,`Expenses: ${f(ex.total)} (daily ${f(ex.daily)} + monthly share ${f(ex.fixed)})`,`Net ${net<0?'loss':'profit'}: ${f(Math.abs(net))}`]:[]),
+  `Discounts: ${f(s.disc)} · Free items: ${f(s.free)}`,
+  `Cancelled: ${s.void} order${s.void===1?'':'s'}${s.void?' ('+f(s.voidAmt)+')':''}`,'',
+  `Cash drawer: ${open==null?'opening cash not entered':'opening '+f(open)+' + cash sales '+f(cash)+' = expected '+f(exp)}`,
+  cnt==null?'Counted cash: not entered':`Counted cash: ${f(cnt)}${exp==null?'':' → '+(cnt-exp===0?'matches':cnt>exp?'excess '+f(cnt-exp):'SHORT '+f(exp-cnt))}`,
+  low.length?'\nLow stock: '+low.map(p=>p.name+' ('+p.stock+')').join(', '):''].join('\n').trim()}
+function rReports(){const sd=drawer(),a=document.activeElement;
+ if(a!==$('dOpen'))$('dOpen').value=sd.open??'';if(a!==$('dCount'))$('dCount').value=sd.count??'';
+ const cash=sum(todayOrders().filter(o=>live(o)&&o.pay==='Cash'),o=>o.total),open=sd.open==null||sd.open===''?null:+sd.open,exp=open==null?null:open+cash,cnt=sd.count==null||sd.count===''?null:+sd.count;
+ $('dRes').innerHTML=`Cash sales today <b>${fmt(cash)}</b>${exp!=null?` · Expected in drawer <b>${fmt(exp)}</b>`:' · enter opening cash to see expected'}${exp!=null&&cnt!=null?` · <b class="${cnt===exp?'up':'dn'}">${cnt===exp?'Matches ✓':cnt>exp?'Excess '+fmt(cnt-exp):'Short '+fmt(exp-cnt)}</b>`:''}`;
+ $('rpt').value=reportText();
+ const days=[];for(let i=0;i<14;i++)days.push(dayKey(Date.now()-i*DAY));
+ const rows=days.map(k=>{const L=orders.filter(o=>dayKey(o.ts)===k),Lv=L.filter(live),by=m=>sum(Lv.filter(o=>o.pay===m),o=>o.total);return{k,n:Lv.length,rev:sum(Lv,o=>o.total),cash:by('Cash'),upi:by('UPI'),card:by('Card'),v:L.length-Lv.length}}).filter(r=>r.n||r.v);
+ $('dayLog').innerHTML=rows.length?`<table><tr><th>Date</th><th class="n">Orders</th><th class="n">Revenue</th><th class="n">Cash</th><th class="n">UPI</th><th class="n">Card</th><th class="n">Cancel</th></tr>${rows.map(r=>`<tr><td>${new Date(r.k+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</td><td class="n">${r.n}</td><td class="n"><b>${fmt(r.rev)}</b></td><td class="n">${fmt(r.cash)}</td><td class="n">${fmt(r.upi)}</td><td class="n">${fmt(r.card)}</td><td class="n">${r.v}</td></tr>`).join('')}</table>`:'<p class="empty">No sales in the last 14 days.</p>'}
+$('dOpen').oninput=e=>{saveDrawer('open',e.target.value);rReports()};
+$('dCount').oninput=e=>{saveDrawer('count',e.target.value);rReports()};
+$('rWa').onclick=()=>{const n=String(ownerWa()).replace(/\D/g,''),p=n.length===10?'91'+n:n;open(`https://wa.me/${p}?text=${encodeURIComponent($('rpt').value)}`,'_blank','noopener')};
+$('rMail').onclick=()=>{location.href=`mailto:${adminMail()}?subject=${encodeURIComponent('Chaat Da Chaska daily report '+dKey())}&body=${encodeURIComponent($('rpt').value)}`};
+$('rCopy').onclick=()=>{$('rpt').select();try{navigator.clipboard.writeText($('rpt').value)}catch(e){document.execCommand('copy')}toast('Report copied')};
+
+/* =================== SETTINGS & ACCOUNT =================== */
+function fillSettings(){const s=settings();$('sUpi').value=s.upi||'';$('sOwn').value=s.ownerWa||'9315264440';$('sMail').value=s.adminMail||'chaatdachaska.noida@gmail.com';$('sAddr').value=s.addr||'Opposite D Mart, Tech Zone IV, Amrapali Dream Valley, Greater Noida, Uttar Pradesh 201318';$('sPh').value=s.shopPhone||'+91 93152 64440 · +91 97160 94440';$('sLow').value=s.lowStock??5;$('sLoyOn').checked=s.loyOn!==false;$('sLoyRate').value=s.loyRate??5;$('sLoyMin').value=s.loyMin??50;$('sLock').value=String(s.autoLock||10);
+ if(!localStorage.getItem('cc_rec'))$('recBox').innerHTML='<div class="warn" style="margin:10px 0 0">No recovery code exists yet. Tap “New recovery code” (needs your current password) and save it.</div>'}
+$('setf').onsubmit=e=>{e.preventDefault();const upi=$('sUpi').value.trim(),mail=$('sMail').value.trim();
+ if(upi&&!/^[\w.\-]{2,}@\w{2,}$/.test(upi)){toast('UPI ID looks wrong (example: name@okhdfcbank)');return}
+ if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){toast('Email looks wrong');return}
+ const s=Object.assign(settings(),{upi,adminMail:mail,ownerWa:$('sOwn').value.trim(),addr:$('sAddr').value.trim(),shopPhone:$('sPh').value.trim(),lowStock:Math.max(0,+$('sLow').value||0),loyOn:$('sLoyOn').checked,loyRate:Math.max(0,+$('sLoyRate').value||0),loyMin:Math.max(1,+$('sLoyMin').value||50)});
+ if(put('rb_settings',s)){audit('Settings saved','');$('adminMail').textContent=adminMail();toast('Settings saved')}};
+$('sLock').onchange=()=>{const s=settings();s.autoLock=+$('sLock').value;put('rb_settings',s);audit('Auto-lock changed',s.autoLock+' min');bump();toast('Auto-lock set to '+s.autoLock+' minutes')};
+$('pwf').onsubmit=async e=>{e.preventDefault();
+ if(await sha($('pwCur').value.trim())!==localStorage.getItem('cc_pin')){toast('Current password is wrong');return}
+ const a=$('pwNew').value.trim(),b=$('pwNew2').value.trim();
+ if(a.length<6){toast('New password needs 6+ characters');return}
+ if(a!==b){toast('The new passwords do not match');return}
+ localStorage.setItem('cc_pin',await sha(a));audit('Admin password changed','');$('pwCur').value=$('pwNew').value=$('pwNew2').value='';toast('Password changed. Use it on the billing counter too.')};
+$('newRec').onclick=async()=>{if(await sha($('pwCur').value.trim())!==localStorage.getItem('cc_pin')){toast('Type your current password above first');return}
+ const code=genCode();await saveRecovery(code);audit('New recovery code generated','');$('pwCur').value='';
+ $('recBox').innerHTML=`<div class="rcode">${code}</div><p class="sub">Save this code now (photo or notebook). It will not be shown again, and the old code no longer works.</p>`};
+
+/* =================== ACTIVITY LOG =================== */
+function rAudit(){const l=(get('rb_audit',[])||[]).slice(0,100);
+ $('audit').innerHTML=l.length?`<table><tr><th>When</th><th>Who</th><th>Action</th><th>Details</th></tr>${l.map(a=>`<tr><td style="white-space:nowrap">${new Date(a.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}, ${new Date(a.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}</td><td>${esc(a.who)}</td><td><b>${esc(a.action)}</b></td><td style="color:var(--mut)">${esc(a.detail)}</td></tr>`).join('')}</table>`:'<p class="empty">Nothing logged yet.</p>'}
+
+/* =================== backup / restore, theme, misc =================== */
+const KEYS=['rb_products','rb_orders','rb_coupons','rb_order','rb_fb','rb_menu_v','rb_settings','rb_audit','rb_drawer','rb_broadcasts','rb_optout','rb_expenses','rb_fixed','rb_vendors'];
+$('zeroBtn').onclick=()=>{
+ if(!confirm('Saare orders, customers, coupons, expenses, vendors aur reports delete ho jayenge.\nMenu, prices, shop details aur password rahenge.\n\nKya aap sure hain?'))return;
+ const w=prompt('Confirm karne ke liye ZERO type karein');
+ if(!w||w.trim().toUpperCase()!=='ZERO'){toast('Cancelled. Nothing was deleted.');return}
+ ['rb_orders','rb_coupons','rb_audit','rb_broadcasts','rb_drawer','rb_expenses','rb_fixed','rb_optout','rb_vendors'].forEach(k=>localStorage.removeItem(k));
+ localStorage.setItem('rb_order','1');
+ audit('Fresh start','All sales data cleared, menu kept');
+ toast('Done. Everything is at zero.');render()};
+$('bk').onclick=()=>{const o={app:'chaat-da-chaska',at:new Date().toISOString()};KEYS.forEach(k=>o[k]=localStorage.getItem(k));download(`chaat-da-chaska-backup-${dayKey(Date.now())}.json`,JSON.stringify(o),'application/json');audit('Backup downloaded','');toast('Backup downloaded')};
+$('rs').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o.app!=='chaat-da-chaska')throw 0;
+ if(!confirm('Restore this backup? It REPLACES the current menu, orders, coupons and settings on this device. Your password is not changed.'))return;
+ KEYS.forEach(k=>{if(o[k]!=null)localStorage.setItem(k,o[k])});audit('Backup restored',f.name);fillSettings();toast('Backup restored');render()}catch(x){toast('That is not a valid backup file')}};r.readAsText(f);e.target.value=''};
+const dark=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
+$('theme').onclick=()=>{const t=dark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('rb_theme',t)}catch(e){}};
+addEventListener('storage',e=>{if(unlocked&&e.key&&e.key.startsWith('rb_')&&!document.activeElement.matches('input,textarea,select'))render()});
+setInterval(()=>{if(unlocked&&!document.hidden&&!document.activeElement.matches('input,textarea,select'))render()},60000);
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+initGate();
+</script><script src="i18n.js"></script></body></html>

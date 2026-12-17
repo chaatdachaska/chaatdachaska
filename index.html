@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script src="splash.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Chaat Da Chaska · Billing</title>
+<script>try{var t=localStorage.getItem('rb_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="simple.css"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#8a1426"><link rel="stylesheet" href="style.css"></head><body>
+<header>
+ <div class="brand"><img class="logoimg" src="logo.png" alt="Chaat Da Chaska logo"><div><h1>Chaat Da Chaska</h1><span>Billing counter · Har Bite Mein Desi Delight!</span></div></div>
+ <div class="meta"><span class="chip" id="hToday" title="Today's orders and revenue"></span><span id="clock"></span><span id="orderNo"></span><a href="home.html" class="chip" title="Main menu">🏠 Home</a><button id="moreBtn" type="button" class="chip" aria-label="More" aria-expanded="false" aria-controls="hmore">⋯</button>
+  <div class="hmore" id="hmore"><a href="kitchen.html" class="chip" title="Kitchen screen">🍳 Kitchen</a><a href="admin.html#overview" class="chip" title="Sales, expenses, profit">📊 Reports</a><a href="admin.html#settings" class="chip" title="Shop settings">⚙️ Settings</a><a href="help.html" class="chip" title="How to use">📖 Help</a><button id="theme" type="button" class="chip" aria-label="Switch between light and dark theme"></button><button id="lang" type="button" class="chip" style="cursor:pointer;font:inherit;font-weight:700" aria-label="Language">हिंदी</button></div></div>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Main sections">
+ <button role="tab" class="on" data-v="billing" aria-selected="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5H5l2.6 12a2 2 0 0 0 2 1.5h7.6a2 2 0 0 0 2-1.5L20.8 8H6"/></svg>Bill desk</button>
+ <button role="tab" data-v="orders" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5v2h6v-2M9 11h6M9 15h4"/></svg>Orders</button>
+ <button role="tab" data-v="customers" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3-5.4 6.5-5.4s5.9 1.8 6.5 5.4M16 4.8a3.5 3.5 0 0 1 0 6.4M18.2 14.8c1.9.7 3 2.4 3.3 5.2"/></svg>Customers</button>
+ <a href="admin.html#menu" id="menuLink" title="Menu and stock (owner password)"><svg viewBox="0 0 24 24"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.2-3.5 3.6-3.5 7 0 2 1 3.2 3.5 3.5"/></svg>Menu</a>
+ <button role="tab" data-v="coupons" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 6v3.5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V15a2 2 0 0 1 0-6V5.5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v2.5M14 11v2M14 16.5V19"/></svg>Offers &amp; WhatsApp</button>
+</nav>
+
+<!-- BILLING (original screen) -->
+<div class="app view" id="v-billing">
+ <section class="menu-side">
+  <div class="custbar mini" id="custBar">
+   <div class="cb-h"><b>Customer name / number</b><span class="muted tiny" id="custHint">Optional · tap to add</span></div>
+   <div class="cb-grid">
+    <input id="cname" placeholder="Customer name" autocomplete="off" aria-label="Customer name">
+    <input id="cphone" type="tel" inputmode="tel" placeholder="Mobile number" autocomplete="off" aria-label="Customer mobile number">
+   </div>
+   <div class="cb-row">
+    <div class="seg" id="otype"><button type="button" class="on" data-o="take">Takeaway</button><button type="button" data-o="dine">Dine-in table</button></div>
+    <input id="table" class="hide" placeholder="Table number" autocomplete="off" aria-label="Table number">
+   </div>
+   <p class="hint2" id="cHint"></p>
+  </div>
+  <div class="searchrow">
+   <input id="q" type="search" placeholder="Search dish or drink" autofocus aria-label="Search products">
+   <button id="addP">+ New item</button>
+  </div>
+  <p class="hint">Press Enter to add the first match, or tap any item.</p>
+  <div class="cats" id="cats"></div>
+  <div id="menu"></div>
+ </section>
+
+ <aside class="slip" id="bill">
+  <div class="editbar hide" id="editBar"><div><b id="editTitle"></b><span>Changes update the same token. Served orders are locked.</span></div><div class="eb"><button id="editCancel" type="button">Discard changes</button><button id="editVoid" type="button" class="cnl">Cancel order</button></div></div>
+  <div id="step1">
+   <div class="slip-h"><div><h2>Current bill</h2><span class="muted tiny" id="itemCount">No items yet</span></div></div>
+   <div class="topline" style="margin-top:14px"><span class="muted tiny" id="custLine" style="flex:1"></span><button id="clear">Clear</button></div>
+   <div id="lines"></div>
+   <details class="more" id="moreOpts"><summary><span>Discount, coupon or free item <small>(optional)</small></span></summary>
+   <div class="comp" id="comp">
+    <div class="comp-h"><div><b>🎁 Complimentary</b><span class="muted tiny">Free items from the full menu</span></div><button id="compAdd" type="button">+ Add free item</button></div>
+    <div id="compLines"></div>
+   </div>
+   <div class="opts">
+    <label for="dval">Discount</label>
+    <div class="row"><div class="seg" id="dtype"><button class="on" data-t="pct" aria-label="Percent">%</button><button data-t="amt" aria-label="Rupees">₹</button></div><input id="dval" type="number" min="0" step="any" value="0" aria-label="Discount value"></div>
+    <label for="cpn">Coupon code</label>
+    <div class="row"><input id="cpn" placeholder="e.g. INSTA10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Coupon code"><button id="cpx" type="button" class="hide" aria-label="Remove coupon">✕</button></div>
+    <p class="cpmsg" id="cpMsg" aria-live="polite"></p>
+    <div class="cpchips" id="cpChips"></div>
+   </div>
+   </details>
+   <div class="sum">
+    <div><span>Subtotal</span><span id="sub"></span></div>
+    <div class="cmp hide" id="cmpRow"><span>🎁 Complimentary</span><span id="cmpAmt"></span></div>
+    <div class="neg hide" id="rdRow"><span>⭐ Loyalty points</span><span id="rdAmt"></span></div>
+    <div class="neg hide" id="cpRow"><span id="cpName">Coupon</span><span id="cpAmt"></span></div>
+    <div class="neg"><span>Discount</span><span id="disc"></span></div>
+    <div class="total"><span>Total</span><span id="tot"></span></div>
+   </div>
+   <button class="primary" id="next">Continue to payment</button>
+  </div>
+
+  <div id="step2" class="hide">
+   <button id="back" class="link">← Back to order</button>
+   <h2>Amount to pay</h2>
+   <p class="paytot" id="payTot"></p>
+
+   <p class="hint2" id="custSum"></p>
+   <div id="loyBox"></div>
+
+   <label>Payment method</label>
+   <div class="seg pm" id="pm"><button class="on" data-p="Cash">Cash</button><button data-p="UPI">UPI</button><button data-p="Card">Card</button></div>
+   <div id="upiBox" class="hide"></div>
+   <div id="cashBox">
+    <label for="recv">Cash received</label>
+    <input id="recv" type="number" min="0" step="any" inputmode="decimal">
+    <div class="quick" id="quick"><button data-v="exact">Exact</button><button data-v="50">₹50</button><button data-v="100">₹100</button><button data-v="200">₹200</button><button data-v="500">₹500</button><button data-v="1000">₹1000</button><button data-v="2000">₹2000</button></div>
+    <div class="change"><span>Change to return</span><b id="chg">₹0.00</b></div>
+   </div>
+   <button class="primary" id="done">Generate token</button>
+  </div>
+ </aside>
+</div>
+
+<!-- ORDERS & TOKENS -->
+<div class="page view hide" id="v-orders">
+ <h2>Orders &amp; tokens</h2>
+ <p class="muted">Live token queue and order history with reprint and WhatsApp resend.</p>
+ <div class="toolbar">
+  <div class="seg" id="range"><button class="on" data-r="today">Today</button><button data-r="all">All</button></div>
+  <input id="oq" type="search" placeholder="Search token, name, dish" aria-label="Search orders">
+ </div>
+ <div class="cards3" id="ostats"></div>
+  <div id="olist"></div>
+</div>
+
+<!-- CUSTOMERS -->
+<div class="page view hide" id="v-customers">
+ <h2>Customers</h2>
+ <p class="muted">Built automatically from orders where a WhatsApp number was entered.</p>
+ <div class="cards3 c2" id="cstats"></div>
+ <input id="cq" type="search" placeholder="Search phone or name…" aria-label="Search customers" class="bigsearch">
+ <div id="clist"></div>
+</div>
+
+<!-- COUPONS -->
+<div class="page view hide" id="v-coupons">
+ <div class="pagehead"><div><h2>Coupons</h2>
+ <p class="muted">Running a sale on Instagram or anywhere else? Create its code here. When a customer shows it, type the code on the bill and the discount applies by itself.</p></div>
+ <div class="pgact"><button id="addC" type="button" class="solid">+ New coupon</button><a class="wlink" href="admin.html#offers">📣 Send offers on WhatsApp</a></div></div>
+ <div id="cplist"></div>
+</div>
+
+<button id="cartBar" type="button" aria-label="Go to current bill"><span><b id="cbT"></b> <span id="cbN"></span></span><em>View bill</em></button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="od"><form method="dialog" id="of">
+ <h3>Owner approval</h3><p class="muted" id="owhy"></p>
+ <input id="opin" type="password" autocomplete="off" aria-label="Owner password" placeholder="Owner password">
+ <div class="row" style="margin-top:14px;flex-direction:row-reverse"><button class="primary" value="ok" style="margin-top:0;min-height:44px">Approve</button><button value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+<dialog id="pd"><form method="dialog" id="pf">
+ <h3>New item</h3>
+ <label for="pn">Name</label><input id="pn" required>
+ <label for="pc">Category</label><input id="pc" value="Mains" required>
+ <label for="pp">Price (₹)</label><input id="pp" type="number" min="0" step="any" required>
+ <div class="row" style="margin-top:18px"><button value="cancel" formnovalidate>Cancel</button><button class="primary" value="ok" style="margin-top:0;min-height:44px">Save item</button></div>
+</form></dialog>
+
+<dialog id="cd"><form method="dialog" id="cf">
+ <h3 id="cdTitle">New coupon</h3>
+ <label for="kCode">Coupon code</label><input id="kCode" required maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="INSTA10">
+ <label for="kLabel">Where is it live? <i>(optional)</i></label><input id="kLabel" maxlength="50" autocomplete="off" placeholder="Instagram Diwali sale">
+ <label>Discount type</label>
+ <div class="row"><div class="seg" id="kType"><button type="button" class="on" data-t="pct">% off</button><button type="button" data-t="amt">₹ off</button></div><input id="kVal" type="number" min="0.01" step="any" required aria-label="Discount value" inputmode="decimal" placeholder="10"></div>
+ <div class="two">
+  <div><label for="kMin">Minimum bill (₹)</label><input id="kMin" type="number" min="0" step="any" value="0" inputmode="decimal"></div>
+  <div id="kCapBox"><label for="kCap">Max discount (₹)</label><input id="kCap" type="number" min="0" step="any" value="0" inputmode="decimal" placeholder="0 = no cap"></div>
+ </div>
+ <div class="two">
+  <div><label for="kExp">Valid till <i>(optional)</i></label><input id="kExp" type="date"></div>
+  <div><label for="kLim">Usage limit</label><input id="kLim" type="number" min="0" step="1" value="0" inputmode="numeric" placeholder="0 = unlimited"></div>
+ </div>
+ <div class="row dfoot"><button value="cancel" formnovalidate>Cancel</button><button class="primary" value="ok">Save coupon</button></div>
+</form></dialog>
+
+<dialog id="fd">
+ <div class="rhead"><div><h3>Add free items</h3><p class="muted">Tap any item to give it free. It prints on the token as FREE.</p></div><button id="fx" type="button" class="xbtn" aria-label="Close">✕</button></div>
+ <input id="fq" type="search" placeholder="Search the full menu" aria-label="Search menu" autocomplete="off">
+ <div id="fgrid"></div>
+ <button id="fdone" type="button" class="primary">Done</button>
+</dialog>
+
+<dialog id="rd">
+ <div class="rhead"><div><h3 id="rTitle">Order placed</h3><p class="muted" id="rSub"></p></div><button id="rx" type="button" class="xbtn" aria-label="Close">✕</button></div>
+ <div id="rcpt" class="rcpt"></div>
+ <div class="ract">
+  <button id="prn" class="primary" type="button">Print token</button>
+  <div id="waBox"></div>
+  <button id="newOrd" type="button">Done · New order</button>
+ </div>
+</dialog>
+<div id="printArea" class="rcpt" aria-hidden="true"></div>
+<script src="qrcode.js"></script>
+<script src="app.js"></script><script src="simple.js"></script><script src="i18n.js"></script></body></html>
