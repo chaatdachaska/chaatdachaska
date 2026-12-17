@@ -296,7 +296,6 @@ $('rx').onclick=()=>$('rd').close();
 /* ---------- edit an order until it is served ---------- */
 async function cancelOrder(o){
  if(o.status!=='pending'){toast('Served orders are locked. Tap Undo first.');return}
- if(!(await ownerOk('Cancel token #'+pad(o.token)+' ('+fmt(o.total)+')')))return;
  if(!confirm(`Cancel token #${pad(o.token)}? It will be removed from revenue and customers. You can restore it later from Orders.`))return;
  o.status='void';o.voidAt=Date.now();adjStock(allIt(o),1);audit('Order cancelled','Token #'+pad(o.token)+' · '+fmt(o.total));
  if(edit&&edit.id===o.id){exitEdit();resetBill();$('step2').classList.add('hide');$('step1').classList.remove('hide')}
