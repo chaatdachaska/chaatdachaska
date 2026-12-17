@@ -132,7 +132,7 @@
       else badge('⚠ Sync ruka hua hai · ' + outbox().length + ' change pending');
     }
     running = false;
-    schedule(document.hidden ? 30000 : 5000);
+    schedule(document.hidden ? 60000 : 8000); // gentler polling keeps the free Neon database able to sleep
   }
 
   // ---- first time on a device: database wins, anything only on this device is uploaded ----

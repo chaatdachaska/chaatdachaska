@@ -1,12 +1,12 @@
 {
   "framework": null,
   "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/", "destination": "/home" }
+  ],
   "redirects": [
-    {
-      "source": "/",
-      "destination": "/home",
-      "permanent": false
-    }
+    { "source": "/index", "destination": "/counter", "permanent": false },
+    { "source": "/index.html", "destination": "/counter", "permanent": false }
   ],
   "headers": [
     {
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "source": "/(home|index|billdesk|admin|kitchen|help)?",
+      "source": "/(home|counter|billdesk|admin|kitchen|help)?",
       "headers": [
         {
           "key": "Cache-Control",

@@ -159,11 +159,12 @@ $('q').oninput=renderMenu;
 $('q').onkeydown=e=>{if(e.key==='Enter'){const l=shown();if(l.length&&add(l[0].id)){$('q').value='';renderMenu()}}};
 $('menu').onclick=e=>{const b=e.target.closest('[data-id]');if(b)add(+b.dataset.id)};
 $('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderMenu()}};
+const stockCap=(id,n)=>{const p=prod(id);if(edit||!p||p.stock==null||n<=p.stock)return n;toast(p.stock<=0?p.name+' is sold out':'Only '+p.stock+' '+p.name+' left');return Math.max(0,p.stock)};
 $('lines').onclick=e=>{const t=e.target;
- if(t.dataset.p)cart[t.dataset.p]++;
+ if(t.dataset.p)cart[t.dataset.p]=stockCap(t.dataset.p,cart[t.dataset.p]+1);
  else if(t.dataset.m){cart[t.dataset.m]=Math.max(0,cart[t.dataset.m]-1)}
  else if(t.dataset.rm)delete cart[t.dataset.rm];else return;renderBill()};
-$('lines').onchange=e=>{const id=e.target.dataset.q;if(id){cart[id]=Math.max(0,Math.floor(+e.target.value)||0);renderBill()}};
+$('lines').onchange=e=>{const id=e.target.dataset.q;if(id){cart[id]=stockCap(id,Math.max(0,Math.floor(+e.target.value)||0));renderBill()}};
 $('dtype').onclick=e=>{const b=e.target.closest('button');if(!b)return;dtype=b.dataset.t;[...$('dtype').children].forEach(x=>x.classList.toggle('on',x===b));renderBill()};
 $('dval').oninput=renderBill;
 $('cpn').oninput=()=>{$('cpn').value=$('cpn').value.toUpperCase().replace(/\s/g,'');renderBill()};
@@ -239,7 +240,7 @@ function ticket(o){
  const who=[o.name,o.phone?fmtPhone(o.phone):'',o.table].filter(Boolean).map(esc).join(' · ');
  const payl=`${esc(o.pay)}${o.pay==='Cash'&&o.recv?` · received ${fmt(o.recv)}${o.recv>=o.total?' · change '+fmt(o.recv-o.total):''}`:''}`;
  return`<img class="tk-logo" src="logo.png" alt=""><p class="tk-shop">${SHOP}</p>${S('addr','')?`<p class="tk-who">${esc(S('addr',''))}${S('shopPhone','')?' · '+esc(S('shopPhone','')):''}</p>`:''}<p class="tk-who">${esc(SHOPMAIL)} · Instagram ${esc(SHOPINSTA)}</p><div class="tk-token"><small>TOKEN</small><strong>#${pad(o.token)}</strong><span>${dt(o.ts)}, ${tm(o.ts)} · Bill #${String(o.bill).padStart(4,'0')}</span></div>${who?`<p class="tk-who">${who}</p>`:''}<hr>${rows}<hr>
- <div class="r"><span>Subtotal</span><span>${fmt(o.sub)}</span></div>${o.coupon?`<div class="r"><span>Coupon ${esc(o.coupon.code)}</span><span>− ${fmt(o.coupon.amt)}</span></div>`:''}<div class="r"><span>${esc(o.discLabel)}</span><span>− ${fmt(o.disc)}</span></div>${o.redeem?`<div class="r"><span>Loyalty points</span><span>− ${fmt(o.redeem)}</span></div>`:''}
+ <div class="r"><span>Subtotal</span><span>${fmt(o.sub)}</span></div>${o.coupon?`<div class="r"><span>Coupon ${esc(o.coupon.code)}</span><span>− ${fmt(o.coupon.amt)}</span></div>`:''}${o.disc?`<div class="r"><span>${esc(o.discLabel)}</span><span>− ${fmt(o.disc)}</span></div>`:''}${o.redeem?`<div class="r"><span>Loyalty points</span><span>− ${fmt(o.redeem)}</span></div>`:''}
  <div class="r tot"><b>TOTAL</b><b>${fmt(o.total)}</b></div><p class="tk-pay">Paid by ${payl}</p>${o.earn?`<p class="tk-pay">⭐ Points earned: ${o.earn}${o.redeem?' · redeemed '+o.redeem:''}</p>`:''}<hr>
  <p class="tk-thanks">Thank you, visit again!</p><p class="tk-who">${SHOPMOOD}</p>`}
 function waMsg(o){return`Hi ${o.name||'there'}! Thank you for visiting ${SHOP}. Token #${pad(o.token)}, total ${fmt(o.total)} (paid by ${o.pay}).`+(o.earn?` You earned ${o.earn} loyalty points ⭐.`:'')+`\nSee you again! 🙏`}

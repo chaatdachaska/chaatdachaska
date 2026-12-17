@@ -343,7 +343,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:0;box-s
 </header>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Main sections">
- <a href="index.html#billing" id="billDesk"><i>🛒</i>Bill desk</a>
+ <a href="counter.html#billing" id="billDesk"><i>🛒</i>Bill desk</a>
  <button data-t="orders"><i>🧾</i>Orders</button>
  <button data-t="customers"><i>👥</i>Customers</button>
  <button data-t="menu"><i>🍽️</i>Menu</button>
@@ -1185,5 +1185,7 @@ $('theme').onclick=()=>{const t=dark()?'light':'dark';document.documentElement.d
 addEventListener('storage',e=>{if(unlocked&&e.key&&e.key.startsWith('rb_')&&!document.activeElement.matches('input,textarea,select'))render()});
 setInterval(()=>{if(unlocked&&!document.hidden&&!document.activeElement.matches('input,textarea,select'))render()},60000);
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* fresh install: load the starter menu so Menu / Profit are not empty before the counter is opened (never when synced: the database is the source of truth) */
+try{if(!localStorage.getItem('rb_products')&&!localStorage.getItem('cc_sync_key')){const d=[["Desi Ghee Tikki","Tikki",120],["Single Tikki","Tikki",70],["Golgappe","Golgappe",30],["Bharva Golgappe","Golgappe",70],["Palak Patta Chaat","Chaat",90],["Dahi Bhalle","Chaat",90],["Bhalla Papdi","Chaat",90],["Sev Puri","Chaat",60],["Raj Kachori","Chaat",120],["Tomato Soup","Soups",80],["Vegetables Soup","Soups",80]].map((p,i)=>({id:201+i,name:p[0],cat:p[1],price:p[2]}));localStorage.setItem('rb_products',JSON.stringify(d));localStorage.setItem('rb_menu_v','ccd2')}}catch(e){}
 initGate();
 </script><script src="i18n.js"></script></body></html>

@@ -1,7 +1,7 @@
 /* Chaat Da Chaska · opening animation
    Logo draws in -> brand name appears letter by letter -> tagline -> the page opens through a closing "iris".
    Shows once per browser tab session (so locking/reloading the admin does not replay it). Tap / key = skip.
-   Add ?splash to any address to force it again. Used by admin.html, billdesk.html and index.html. */
+   Add ?splash to any address to force it again. Used by admin.html, billdesk.html and counter.html. */
 (function(){
  'use strict';
  var de=document.documentElement,force=/[?&]splash\b/.test(location.search);
