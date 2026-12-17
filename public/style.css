@@ -404,3 +404,6 @@ header{position:relative}
  .page{padding-bottom:120px}
  html{scroll-padding-top:12px}
 }
+
+/* dark theme: enough contrast for light text on selected buttons */
+:root[data-theme="dark"] :is(.cats .on,.cats .on:hover,.badge,.seg .on,.primary){background:var(--acc-dk);border-color:var(--acc-dk)}

@@ -128,8 +128,8 @@
       if (navigator.locks) await navigator.locks.request('cc-sync', cycle); else await cycle();
       if (connected()) badge('');
     } catch (e) {
-      if (e.status === 401) { rawDel.call(LS, 'cc_sync_key'); askLogin('Dobara login karein.'); }
-      else badge('⚠ Sync ruka hua hai · ' + outbox().length + ' change pending');
+      if (e.status === 401) { rawDel.call(LS, 'cc_sync_key'); askLogin('Your session has ended. Please sign in again.'); }
+      else badge('⚠ Sync paused · Changes pending: ' + outbox().length);
     }
     running = false;
     if (!connected()) return;
@@ -165,7 +165,7 @@
   const onDesk = () => document.body.dataset.desk === '1';
   function askLogin(msg) {
     if (!onDesk()) return connectBox(msg);
-    badge('⚠ Sync band hai · Login karne ke liye dabayein');
+    badge('⚠ Not synced · Tap to sign in');
     const b = document.getElementById('syncBadge');
     b.style.cursor = 'pointer';
     b.onclick = () => connectBox(msg);
@@ -174,23 +174,25 @@
     if (document.getElementById('syncBox')) return;
     const d = document.body.appendChild(document.createElement('dialog'));
     d.id = 'syncBox';
-    d.style.cssText = 'border:0;border-radius:14px;padding:20px;width:min(320px,90vw);background:#fbf4e4;color:#3a1a10;font:15px sans-serif';
-    d.innerHTML = '<b>Login</b><p id="syncMsg"></p>' +
-      '<input id="syncUser" placeholder="Username" autocomplete="username" autocapitalize="none" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px;margin-bottom:8px">' +
-      '<input id="syncKey" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px">' +
-      '<p><button id="syncGo" type="button" style="padding:10px 16px">Login</button> ' +
-      '<button id="syncSkip" type="button" style="padding:10px 16px">Abhi nahi</button></p>';
+    d.style.cssText = 'border:1px solid var(--line,#ecdfc4);border-radius:14px;padding:22px;width:min(340px,90vw);background:var(--card,#fffdf7);color:var(--ink,#2b1a14);font:15px/1.45 system-ui,sans-serif';
+    const field = 'display:block;width:100%;box-sizing:border-box;padding:11px 12px;font-size:16px;margin:0 0 10px;border-radius:10px;border:1px solid var(--mut,#7d6a5e);background:var(--card,#fffdf7);color:var(--ink,#2b1a14)';
+    const btn = 'padding:11px 18px;min-height:44px;border-radius:10px;font-weight:700;cursor:pointer;border:1px solid #8a1426;';
+    d.innerHTML = '<b style="font-size:18px">Sign in</b><p id="syncMsg"></p>' +
+      '<input id="syncUser" placeholder="Username" aria-label="Username" autocomplete="username" autocapitalize="none" style="' + field + '">' +
+      '<input id="syncKey" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" style="' + field + '">' +
+      '<div style="display:flex;gap:10px;margin-top:6px"><button id="syncGo" type="button" style="' + btn + 'background:#8a1426;color:#fff7e6">Sign in</button>' +
+      '<button id="syncSkip" type="button" style="' + btn + 'background:transparent;color:var(--ink,#2b1a14)">Not now</button></div>';
     const $ = id => d.querySelector('#' + id);
-    $('syncMsg').textContent = msg || 'Is device par ek baar login karna hai.';
+    $('syncMsg').textContent = msg || 'Sign in once to sync this device.';
     $('syncGo').onclick = async () => {
-      $('syncMsg').textContent = 'Login ho raha hai…';
+      $('syncMsg').textContent = 'Signing in…';
       try { const text = $('syncUser').value.trim().toLowerCase() + ':' + $('syncKey').value;
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
         await connect([...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join(''));
         location.reload(); }
       catch (e) {
-        $('syncMsg').textContent = e.status === 401 ? 'Galat username ya password.'
-          : e.status === 503 ? 'Vercel mein DATABASE_URL / ADMIN_USER / ADMIN_PASS set nahi hai.' : 'Connect nahi hua. Internet aur setup check karein.';
+        $('syncMsg').textContent = e.status === 401 ? 'Incorrect username or password.'
+          : e.status === 503 ? 'The server is not configured. Set DATABASE_URL, ADMIN_USER and ADMIN_PASS in Vercel.' : 'Could not connect. Check the internet connection and server setup.';
       }
     };
     $('syncKey').onkeydown = e => { if (e.key === 'Enter') $('syncGo').click(); };

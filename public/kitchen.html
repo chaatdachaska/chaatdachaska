@@ -1,27 +1,30 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<script>document.documentElement.dataset.theme='light';try{var t=localStorage.getItem('rb_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chaat Da Chaska · Kitchen</title>
 <link rel="icon" href="logo.png"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#8a1426">
 <style>
+:root{--bg:#fbf4e4;--card:#fffdf7;--ink:#2b1a14;--mut:#6e5c51;--line:#ecdfc4;--qty:#8a1426;--free:#17704a;--late:#b02e20;color-scheme:light}
+:root[data-theme="dark"]{--bg:#1a1210;--card:#251a17;--ink:#f6ecde;--mut:#b09c8e;--line:#3a2a25;--qty:#f0b73a;--free:#46c58a;--late:#ef6b5c;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:#1a1210;color:#f6ecde;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:linear-gradient(135deg,#8a1426,#5e0b19);border-bottom:3px solid #e0a21b;flex-wrap:wrap}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:linear-gradient(135deg,#8a1426,#5e0b19);color:#fff7e6;border-bottom:3px solid #e0a21b;flex-wrap:wrap}
 header img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px #e0a21b}
 header h1{margin:0;font-size:20px}header .sp{flex:1}
 header a,header button{color:#fff7e6;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px;text-decoration:none;font:inherit;font-size:14px;cursor:pointer}
 main{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.t{background:#251a17;border:2px solid #3a2a25;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.t{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .t.old{border-color:#c0392b}.t.mid{border-color:#e0a21b}
 .top{display:flex;justify-content:space-between;align-items:baseline}
 .tok{font-size:40px;font-weight:800;letter-spacing:-1px}
-.age{font-size:14px;color:#b09c8e}.old .age{color:#ef6b5c}
-.t ul{margin:0;padding:0;list-style:none;font-size:20px}.t li b{color:#f0b73a;margin-right:6px}
-.t .free{color:#46c58a;font-size:16px}.t .who{color:#b09c8e;font-size:14px}
-.t button{margin-top:auto;border:0;border-radius:14px;padding:14px;font:inherit;font-size:18px;font-weight:700;background:#1f8a5b;color:#fff;cursor:pointer}
-.empty{grid-column:1/-1;text-align:center;color:#b09c8e;padding:60px 10px;font-size:20px}
-h2{margin:6px 16px 0;font-size:14px;color:#b09c8e;text-transform:uppercase;letter-spacing:.6px}
-.done{padding:0 16px 24px;color:#b09c8e;font-size:14px}
+.age{font-size:14px;color:var(--mut)}.old .age{color:var(--late)}
+.t ul{margin:0;padding:0;list-style:none;font-size:20px}.t li b{color:var(--qty);margin-right:6px}
+.t .free{color:var(--free);font-size:16px}.t .who{color:var(--mut);font-size:14px}
+.t button{margin-top:auto;border:0;border-radius:14px;padding:14px;font:inherit;font-size:18px;font-weight:700;background:#17704a;color:#fff;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:60px 10px;font-size:20px}
+h2{margin:6px 16px 0;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.done{padding:0 16px 24px;color:var(--mut);font-size:14px}
 </style></head><body>
 <header><img src="logo.png" alt=""><h1>Kitchen · Chaat Da Chaska</h1><span class="sp"></span><a href="admin.html#home" id="homeLink">🏠 Home</a><span id="cnt"></span><button id="lang" type="button">हिंदी</button><button id="snd" type="button">🔔 Sound on</button><a href="counter.html" id="billLink">← Billing</a></header>
 <main id="q"></main>

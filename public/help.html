@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>Chaat Da Chaska · Help</title>
 <link rel="icon" href="logo.png"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#8a1426">
-<script>try{var t=localStorage.getItem('rb_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.dataset.theme='light';try{var t=localStorage.getItem('rb_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{--bg:#fbf4e4;--card:#fffdf7;--ink:#2b1a14;--mut:#7d6a5e;--line:#ecdfc4;--maroon:#8a1426;--gold:#e0a21b;--soft:#f4e9d0}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1412;--card:#2a1d19;--ink:#f6ebdd;--mut:#b7a595;--line:#43312b;--soft:#35251f}}
-:root[data-theme="dark"]{--bg:#1d1412;--card:#2a1d19;--ink:#f6ebdd;--mut:#b7a595;--line:#43312b;--soft:#35251f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1412;--card:#2a1d19;--ink:#f6ebdd;--mut:#b7a595;--line:#43312b;--soft:#35251f;--maroon:#f08a9a}}
+:root[data-theme="dark"]{--bg:#1d1412;--card:#2a1d19;--ink:#f6ebdd;--mut:#b7a595;--line:#43312b;--soft:#35251f;--maroon:#f08a9a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:linear-gradient(135deg,#8a1426,#5f0d1b);color:#fff7e6;padding:14px max(16px,env(safe-area-inset-left));padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px;justify-content:space-between}
@@ -46,158 +46,158 @@ a{color:var(--maroon)}
 </head>
 <body>
 <header>
- <div class="b"><img src="logo.png" alt="Chaat Da Chaska logo"><div><h1>Chaat Da Chaska</h1><span>Help · Kaise use karein</span></div></div>
+ <div class="b"><img src="logo.png" alt="Chaat Da Chaska logo"><div><h1>Chaat Da Chaska</h1><span>Help &amp; user guide</span></div></div>
  <a href="admin.html#home">🏠 Home</a>
 </header>
 <main>
- <h2>App kaise use karein</h2>
- <p class="lead">Neeche har part ka naam hai. Jis cheez ke baare mein jaanna ho, uspar tap karein.</p>
+ <h2>How to use the app</h2>
+ <p class="lead">Select a topic below to read more.</p>
 
  <div class="quick">
-  <h3>Roz ka kaam (sirf 4 steps)</h3>
+  <h3>Daily routine in four steps</h3>
   <ol>
-   <li><b>Bill desk</b> kholein, customer ka order dishes par tap karke add karein.</li>
-   <li><b>Continue to payment</b> dabayein, Cash / UPI / Card chunein, phir <b>Generate token</b>.</li>
-   <li>Token print karke ya bolkar customer ko dein. Kitchen screen par order apne aap dikhega.</li>
-   <li>Raat ko <b>Reports → Daily report</b> mein din ka hisaab dekhein.</li>
+   <li>Open the <b>Bill desk</b> and tap dishes to add the customer's order.</li>
+   <li>Press <b>Continue to payment</b>, choose Cash, UPI or Card, then <b>Generate token</b>.</li>
+   <li>Print the token or announce it to the customer. The order appears on the Kitchen screen.</li>
+   <li>At closing time, review the day under <b>Reports → Daily report</b>.</li>
   </ol>
  </div>
 
- <details open><summary>1. Bill banana (Bill desk)</summary><div class="body">
-  <p>Yahi sabse zaroori screen hai. Cashier sara din yahin kaam karta hai.</p>
-  <h4>Order add karna</h4>
+ <details open><summary>1. Creating a bill (Bill desk)</summary><div class="body">
+  <p>This is the main screen for the cashier.</p>
+  <h4>Adding items</h4>
   <ul>
-   <li>Dish par <b>tap</b> karein, ek baar tap = ek quantity. Dobara tap karne par quantity badhti hai.</li>
-   <li>Upar <b>Search</b> mein naam likhein (jaise "gol"), phir <kbd>Enter</kbd> dabane par pehli dish add ho jati hai.</li>
-   <li>Category buttons (Tikki, Golgappe, Chaat, Soups) se list chhoti kar sakte hain.</li>
-   <li>Right side ke <b>Current bill</b> mein quantity <b>+ / −</b> se badal sakte hain, ya <b>remove</b> se hata sakte hain. <b>Clear</b> se poora bill khali hota hai.</li>
+   <li><b>Tap</b> a dish to add one. Tap again to increase the quantity.</li>
+   <li>Type a name in <b>Search</b> (for example "gol") and press <kbd>Enter</kbd> to add the first match.</li>
+   <li>Use the category buttons (Tikki, Golgappe, Chaat, Soups) to narrow the list.</li>
+   <li>In <b>Current bill</b>, change quantities with <b>+ / −</b> or use <b>remove</b>. <b>Clear</b> empties the bill.</li>
   </ul>
-  <h4>Customer ka naam / number (optional)</h4>
-  <p>Zaroori nahi hai. Agar customer ko WhatsApp par bill bhejna ho ya loyalty points dene hon to <b>Customer name / number</b> par tap karke naam aur mobile number daalein. Dine-in ho to <b>Dine-in table</b> chunkar table number likhein.</p>
-  <h4>Discount, coupon ya free item (optional)</h4>
-  <p><b>Discount, coupon or free item</b> par tap karein tab ye khulta hai:</p>
+  <h4>Customer name and number (optional)</h4>
+  <p>Add these to send the bill on WhatsApp or to award loyalty points. Tap <b>Customer name / number</b>. For table service, choose <b>Dine-in table</b> and enter the table number.</p>
+  <h4>Discount, coupon or free item (optional)</h4>
+  <p>Tap <b>Discount, coupon or free item</b> to open these options:</p>
   <ul>
-   <li><b>Discount:</b> % ya ₹ chunkar number daalein.</li>
-   <li><b>Coupon code:</b> customer ka code type karein (jaise INSTA10). Valid hone par discount apne aap lag jata hai.</li>
-   <li><b>Complimentary:</b> kisi dish ko free dena ho to <b>+ Add free item</b>. Token par "FREE" likha aata hai.</li>
+   <li><b>Discount:</b> choose % or ₹ and enter the value.</li>
+   <li><b>Coupon code:</b> enter the customer's code (for example INSTA10). A valid code is applied automatically.</li>
+   <li><b>Complimentary:</b> use <b>+ Add free item</b>. The token shows it as "FREE".</li>
   </ul>
-  <div class="tip">Agar owner password set hai to discount, coupon aur order cancel karne se pehle password poocha jayega. Ye galti ya misuse se bachata hai.</div>
-  <h4>Payment aur token</h4>
+  <div class="tip">If an owner password is set, it is required for discounts, coupons and order cancellation. This prevents mistakes and misuse.</div>
+  <h4>Payment and token</h4>
   <ul>
-   <li><b>Continue to payment</b> dabayein.</li>
-   <li><b>Cash:</b> customer ne kitne diye wo daalein (ya ₹100, ₹500 jaisa button dabayein). App batayegi kitna <b>change</b> wapas karna hai.</li>
-   <li><b>UPI:</b> screen par QR aata hai, customer scan karke pay kare. (Iske liye Settings mein UPI ID honi chahiye.)</li>
-   <li><b>Card:</b> machine se payment lekar Card chunein.</li>
-   <li><b>Generate token</b> dabate hi order ban jata hai, token number milta hai aur kitchen ko chala jata hai. <b>Print token</b> se receipt nikal sakte hain.</li>
+   <li>Press <b>Continue to payment</b>.</li>
+   <li><b>Cash:</b> enter the amount received or use a quick button. The app shows the <b>change</b> to return.</li>
+   <li><b>UPI:</b> the customer scans the QR code on screen. A UPI ID must be saved in Settings.</li>
+   <li><b>Card:</b> take the payment on your card machine, then select Card.</li>
+   <li><b>Generate token</b> saves the order, assigns a token number and sends it to the kitchen. Use <b>Print token</b> for a receipt.</li>
   </ul>
  </div></details>
 
- <details><summary>2. Orders (live queue aur purane bills)</summary><div class="body">
-  <p>Bill desk ke upar <b>Orders</b> tab mein saare bane hue orders dikhte hain. <b>Today</b> aaj ke orders, <b>All</b> sab orders.</p>
+ <details><summary>2. Orders (live queue and past bills)</summary><div class="body">
+  <p>The <b>Orders</b> tab lists all orders. Choose <b>Today</b> or <b>All</b>.</p>
   <ul>
-   <li><b>Search:</b> token number, customer ka naam ya dish likhkar order dhundh sakte hain.</li>
-   <li><b>Reprint:</b> receipt dobara nikalna ho to order kholein aur print karein.</li>
-   <li><b>Edit:</b> jab tak order serve nahi hua, usme item badal sakte hain. Token wahi rehta hai.</li>
-   <li><b>Cancel order:</b> galat bana order cancel kar sakte hain. Cancel hua order sales mein nahi ginta.</li>
-   <li><b>WhatsApp:</b> customer ka number ho to bill WhatsApp par bhej sakte hain. WhatsApp khulega aur message pehle se likha hoga, aapko bas Send dabana hai.</li>
+   <li><b>Search:</b> find an order by token number, customer name or dish.</li>
+   <li><b>Reprint:</b> open the order and print it again.</li>
+   <li><b>Edit:</b> items can be changed until the order is served. The token stays the same.</li>
+   <li><b>Cancel order:</b> cancelled orders are not counted in sales.</li>
+   <li><b>WhatsApp:</b> if the customer's number is saved, WhatsApp opens with the bill ready. Press Send.</li>
   </ul>
-  <div class="tip">Jo order kitchen se "Served" ho gaya wo lock ho jata hai, usme badlav nahi hota.</div>
+  <div class="tip">An order marked "Served" by the kitchen is locked and cannot be edited.</div>
  </div></details>
 
  <details><summary>3. Kitchen screen</summary><div class="body">
-  <p>Kitchen ke tablet ya phone par <b>Home → Kitchen</b> kholein. Yahan wo orders dikhte hain jo abhi banne baaki hain.</p>
+  <p>On the kitchen tablet or phone, open <b>Home → Kitchen</b>. It lists the orders still to be prepared.</p>
   <ul>
-   <li>Naya order aate hi <b>sound</b> bajti hai (upar button se sound on/off kar sakte hain).</li>
-   <li>Order taiyar hone par uspar <b>Ready / Served</b> dabayein. Wo "Recently served" mein chala jata hai.</li>
+   <li>A <b>sound</b> plays for each new order. Use the button at the top to turn it on or off.</li>
+   <li>When an order is prepared, press <b>Ready / Served</b>. It moves to "Recently served".</li>
   </ul>
-  <div class="warn">Kitchen screen tabhi live orders dikhayegi jab wo billing wale <b>usi device ke usi browser</b> mein khuli ho. Alag phone par orders nahi dikhenge, kyunki data har device mein alag save hota hai.</div>
+  <div class="warn">To show orders from another device, <b>sign in</b> on both the billing device and the kitchen device, and keep both connected to the internet.</div>
  </div></details>
 
- <details><summary>4. Customers aur Loyalty points</summary><div class="body">
-  <p><b>Customers</b> tab apne aap banta hai. Jis order mein mobile number daala gaya, wo customer yahan aa jata hai.</p>
+ <details><summary>4. Customers and loyalty points</summary><div class="body">
+  <p>Customers are added automatically when a mobile number is entered on a bill.</p>
   <ul>
-   <li>Har customer ke saamne visits, kul kharcha aur last visit dikhta hai.</li>
-   <li><b>WhatsApp</b> button se usse seedha message bhej sakte hain.</li>
-   <li><b>Loyalty points:</b> number wale customer ko har bill par points milte hain (default 5%, 1 point = ₹1). Agle bill par ye points discount ki tarah use ho sakte hain. Percent aur minimum Settings mein badal sakte hain.</li>
-  </ul>
- </div></details>
-
- <details><summary>5. Menu (dishes, price, stock)</summary><div class="body">
-  <p><b>Home → Menu</b> (ya upar Menu tab) mein dishes manage hoti hain. Ye owner password se khulta hai.</p>
-  <ul>
-   <li><b>Add item:</b> naam, category aur price daalkar naya item jodein. Naya item turant Bill desk par aa jata hai.</li>
-   <li><b>Edit:</b> naam ya price badalne par purane bills ka price nahi badalta, wo us din ke hisaab se hi rehta hai.</li>
-   <li><b>Stock (optional):</b> kisi item ka stock likhein to har bill par wo ghatta hai. Khatam hone par "Sold out" dikhta hai, aur kam hone par alert aata hai. Khali chhodein to stock track nahi hoga.</li>
-   <li><b>Cost price (optional):</b> har item ka banane ka kharcha likhein, tabhi profit sahi nikalega.</li>
-   <li><b>Delete:</b> ek ya kai items select karke ek saath hata sakte hain.</li>
+   <li>Each customer shows visits, total spend and last visit.</li>
+   <li>Use the <b>WhatsApp</b> button to send a message.</li>
+   <li><b>Loyalty points:</b> customers with a number earn points on each bill (5% by default, 1 point = ₹1) and can redeem them later. The rate and minimum can be changed in Settings.</li>
   </ul>
  </div></details>
 
- <details><summary>6. Offers, Coupons aur WhatsApp messages</summary><div class="body">
-  <h4>Coupon banana</h4>
-  <p><b>Offers &amp; WhatsApp</b> tab → <b>+ New coupon</b>. Code (jaise INSTA10), kitna discount (% ya ₹), minimum bill, max discount, kab tak valid aur kitni baar use ho sakta hai, ye sab set kar sakte hain. Customer jab code bataye, bill par wo type kar dein.</p>
-  <h4>WhatsApp par offer bhejna</h4>
-  <p>Admin mein <b>Offers</b> page par message likhein (ready templates bhi hain: offer, festival), phir chunein kisko bhejna hai. Jin customers ne mana kiya hai unhe nahi bheja jata. Pichhle campaigns ki list bhi rehti hai.</p>
-  <div class="tip">WhatsApp automatic nahi bhejta. Har message ke liye WhatsApp khulta hai aur aapko Send dabana hota hai.</div>
+ <details><summary>5. Menu (dishes, prices, stock)</summary><div class="body">
+  <p>Open <b>Home → Menu</b>. The owner password is required.</p>
+  <ul>
+   <li><b>Add item:</b> enter the name, category and price.</li>
+   <li><b>Edit:</b> a price change does not alter past bills.</li>
+   <li><b>Stock (optional):</b> stock reduces with each bill, with alerts when it runs low and "Sold out" at zero. Leave blank to skip tracking.</li>
+   <li><b>Cost price (optional):</b> needed for accurate profit figures.</li>
+   <li><b>Delete:</b> select one or more items and remove them together.</li>
+  </ul>
  </div></details>
 
- <details><summary>7. Reports (sales, kharche, profit)</summary><div class="body">
-  <p><b>Home → Reports</b> (owner password lagta hai). Upar <b>Today / 7 days / 30 days / This month / All time</b> se period chun sakte hain.</p>
+ <details><summary>6. Offers, coupons and WhatsApp messages</summary><div class="body">
+  <h4>Creating a coupon</h4>
+  <p>Open <b>Offers &amp; WhatsApp</b> and choose <b>+ New coupon</b>. Set the code, discount (% or ₹), minimum bill, maximum discount, validity and usage limit.</p>
+  <h4>Sending offers</h4>
+  <p>Write a message or pick a template, then choose the recipients. Customers who have opted out are skipped. Past campaigns are listed.</p>
+  <div class="tip">Messages are not sent automatically. WhatsApp opens for each one and you press Send.</div>
+ </div></details>
+
+ <details><summary>7. Reports (sales, expenses, profit)</summary><div class="body">
+  <p>Open <b>Home → Reports</b> (owner password required). Choose Today, 7 days, 30 days, This month or All time.</p>
   <ul>
-   <li><b>Overview:</b> kul sale, orders, average bill, kitna discount diya, kitna free gaya, kitne cancel hue. Saath mein busiest hours aur top selling items.</li>
-   <li><b>Profit &amp; Loss:</b> kitna aaya, kitna gaya, kitna bacha. Iske liye menu mein cost price aur Expenses mein kharche bharna zaroori hai.</li>
-   <li><b>Expenses:</b> roz ke kharche (gas, saman, salary) aur mahine ke fixed kharche (kiraya, bijli) yahan likhein.</li>
-   <li><b>Daily report:</b> din ka closing hisaab. Opening cash aur gine hue cash daalein, phir report WhatsApp ya email par bhej dein.</li>
-   <li><b>More → Analytics:</b> kaunsi dish slow chal rahi hai, kaunse din rush rehta hai, kya saath mein bikta hai.</li>
-   <li><b>More → Vendors:</b> supplier ka naam, number aur kya lete hain, ye list.</li>
+   <li><b>Overview:</b> sales, orders, average bill, discounts, free items, cancellations, busiest hours and top items.</li>
+   <li><b>Profit &amp; Loss:</b> requires cost prices in the menu and your expense entries.</li>
+   <li><b>Expenses:</b> record daily expenses and monthly fixed costs.</li>
+   <li><b>Daily report:</b> enter opening and counted cash, then share the report by WhatsApp or email.</li>
+   <li><b>More → Analytics:</b> slow items, busy days and items often bought together.</li>
+   <li><b>More → Vendors:</b> supplier names, numbers and what they supply.</li>
   </ul>
  </div></details>
 
  <details><summary>8. Settings</summary><div class="body">
-  <p><b>Home → Settings</b>.</p>
+  <p>Open <b>Home → Settings</b>.</p>
   <ul>
-   <li><b>Shop details:</b> UPI ID (isse payment QR banta hai), address aur phone jo token par chhapta hai.</li>
-   <li><b>Reports &amp; alerts:</b> aapka WhatsApp number aur email (closing report ke liye), aur kitne stock par "low stock" alert chahiye.</li>
-   <li><b>Loyalty points:</b> on/off, kitna percent milega, kab se use kar sakte hain.</li>
-   <li><b>Password:</b> admin password badalna, naya recovery code banana, aur kitni der baad auto-lock ho.</li>
-   <li><b>Backup &amp; restore:</b> poora data file mein download karna ya wapas daalna.</li>
-   <li><b>Activity log:</b> kisne kab kya kiya (order, cancel, discount, galat password) ka record.</li>
+   <li><b>Shop details:</b> UPI ID for the payment QR, plus the address and phone printed on tokens.</li>
+   <li><b>Reports &amp; alerts:</b> your WhatsApp number, email and low stock level.</li>
+   <li><b>Loyalty points:</b> turn on or off and set the rate.</li>
+   <li><b>Password:</b> change the admin password, create a recovery code and set auto-lock.</li>
+   <li><b>Backup &amp; restore:</b> download or restore all data.</li>
+   <li><b>Activity log:</b> a record of orders, cancellations, discounts and wrong password attempts.</li>
   </ul>
  </div></details>
 
- <details><summary>9. Backup aur data safety (zaroor padhein)</summary><div class="body">
-  <div class="warn">Aapka saara data <b>us device ke browser</b> mein save hota hai. Browser ka data clear karne ya phone badalne par data chala jata hai.</div>
+ <details><summary>9. Sync, backup and data safety (please read)</summary><div class="body">
+  <div class="warn">On a device that is <b>not signed in</b>, data is saved only in that browser. Clearing browser data or changing the device will erase it.</div>
   <ul>
-   <li>Hafte mein ek baar (ya roz band karte waqt) <b>Settings → Backup → Download full backup</b> karein.</li>
-   <li>Backup file ko Google Drive ya WhatsApp par apne aap ko bhej dein.</li>
-   <li>Naye device par <b>Restore backup</b> se wahi data wapas aa jata hai.</li>
-   <li>Backup mein customers ke phone numbers hote hain, isliye file kisi ko na dein.</li>
+   <li>Sign in once on every device so that data is saved to the database and shared between devices.</li>
+   <li>Download a backup regularly from <b>Settings → Backup → Download full backup</b>.</li>
+   <li>Use <b>Restore backup</b> to load a backup file.</li>
+   <li>Backups contain customer phone numbers. Keep them private.</li>
   </ul>
  </div></details>
 
- <details><summary>10. Test bills hatana (sab kuch zero karna)</summary><div class="body">
-  <p>Agar aapne pehle test ke liye bills banaye hain, to shop shuru karne se pehle sab zero kar sakte hain:</p>
+ <details><summary>10. Removing test bills (start fresh)</summary><div class="body">
+  <p>To clear test data before opening the shop:</p>
   <ol>
-   <li><b>Settings</b> kholein aur neeche <b>Start fresh</b> tak jayein.</li>
-   <li><b>Delete all data and start from zero</b> dabayein.</li>
-   <li>Confirm karein aur box mein <code>ZERO</code> likhein.</li>
+   <li>Open <b>Settings</b> and scroll to <b>Start fresh</b>.</li>
+   <li>Press <b>Delete all data and start from zero</b>.</li>
+   <li>Confirm and type <code>ZERO</code>.</li>
   </ol>
-  <p>Orders, customers, points, coupons, expenses, vendors, reports aur log sab hat jayenge. Bill numbers 1 se shuru honge. <b>Menu, prices, UPI, address aur password nahi hatenge.</b></p>
+  <p>Orders, customers, points, coupons, expenses, vendors, reports and logs are deleted, and bill numbers restart at 1. <b>The menu, prices, UPI ID, address and password are kept.</b></p>
  </div></details>
 
- <details><summary>11. Aam sawaal</summary><div class="body">
-  <h4>Internet chala jaye to?</h4>
-  <p>Billing chalti rahegi. App pehli baar internet par khulne ke baad offline ke liye save ho jati hai. Sirf WhatsApp bhejne ke liye internet chahiye.</p>
-  <h4>Hindi mein kaise karein?</h4>
-  <p>Upar <b>हिंदी</b> button dabayein. Dobara dabane par English aa jayegi.</p>
-  <h4>Dark mode?</h4>
-  <p><b>Theme</b> button (ya three-dot menu mein) se light aur dark badal sakte hain.</p>
-  <h4>Admin password bhool gaye?</h4>
-  <p>Admin login par <b>Forgot password?</b> dabayein aur password banate waqt jo recovery code save kiya tha wo daalein.</p>
-  <h4>Galat order ban gaya?</h4>
-  <p>Orders tab mein usse kholein aur edit karein ya cancel karein.</p>
-  <h4>Phone par kaise rakhein?</h4>
-  <p>Browser menu se <b>Add to Home Screen</b> karein. Phir ye normal app ki tarah khulegi.</p>
+ <details><summary>11. Common questions</summary><div class="body">
+  <h4>What if the internet is down?</h4>
+  <p>Billing continues to work once the app has been opened online at least once. Changes sync when the connection returns. Sending WhatsApp messages needs the internet.</p>
+  <h4>Can I use the app in Hindi?</h4>
+  <p>Press <b>हिंदी</b> at the top. Press it again for English.</p>
+  <h4>Can I use dark mode?</h4>
+  <p>The app opens in light mode. Use the <b>Theme</b> button (also in the three-dot menu) to switch.</p>
+  <h4>Forgot the admin password?</h4>
+  <p>Choose <b>Forgot password?</b> on the admin screen and enter your recovery code.</p>
+  <h4>Made a wrong order?</h4>
+  <p>Open it in the Orders tab, then edit or cancel it.</p>
+  <h4>How do I add the app to a phone?</h4>
+  <p>In the browser menu, choose <b>Add to Home Screen</b>.</p>
  </div></details>
 </main>
 </body>

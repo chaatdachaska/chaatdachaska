@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <script src="splash.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>Chaat Da Chaska · Admin</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="simple.css"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#8a1426">
-<script>try{var t=localStorage.getItem('rb_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.dataset.theme='light';try{var t=localStorage.getItem('rb_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{--bg:#fbf4e4;--card:#fffdf7;--ink:#2b1a14;--mut:#7d6a5e;--line:#ecdfc4;--maroon:#8a1426;--maroon2:#6b0f1e;--gold:#e0a21b;--green:#1f8a5b;--red:#c0392b;--blue:#2f6fb3;--shadow:0 1px 2px rgba(60,30,10,.06),0 6px 18px rgba(60,30,10,.06)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1210;--card:#251a17;--ink:#f6ecde;--mut:#b09c8e;--line:#3a2a25;--maroon:#e0566a;--maroon2:#c63c52;--gold:#f0b73a;--green:#46c58a;--red:#ef6b5c;--blue:#6aa7e6;--shadow:none}}
@@ -302,6 +302,8 @@ a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--
 a.tile .ic{font-size:30px;line-height:1}a.tile b{font-size:17px}a.tile span{color:var(--mut);font-size:13px}
 a.tile.big{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff7e6;border-color:transparent}a.tile.big span{color:#f5dcc0}
 @media(max-width:560px){.tiles{grid-template-columns:1fr 1fr;gap:10px}a.tile{min-height:100px;padding:14px}a.tile span{font-size:12px}}
+/* dark theme: readable selected filter */
+:root[data-theme="dark"] .seg button.on{background:#c63c52;border-color:#c63c52;color:#fff7e6}
 </style></head><body class="locked">
 
 <!-- ================= LOGIN GATE (the console never shows without it) ================= -->
@@ -1205,8 +1207,8 @@ function rAudit(){const l=(get('rb_audit',[])||[]).slice(0,100);
 /* =================== backup / restore, theme, misc =================== */
 const KEYS=['rb_products','rb_orders','rb_coupons','rb_order','rb_fb','rb_menu_v','rb_settings','rb_audit','rb_drawer','rb_broadcasts','rb_optout','rb_expenses','rb_fixed','rb_vendors'];
 $('zeroBtn').onclick=()=>{
- if(!confirm('Saare orders, customers, coupons, expenses, vendors aur reports delete ho jayenge.\nMenu, prices, shop details aur password rahenge.\n\nKya aap sure hain?'))return;
- const w=prompt('Confirm karne ke liye ZERO type karein');
+ if(!confirm('All orders, customers, coupons, expenses, vendors and reports will be permanently deleted.\nThe menu, prices, shop details and password will be kept.\n\nDo you want to continue?'))return;
+ const w=prompt('Type ZERO to confirm');
  if(!w||w.trim().toUpperCase()!=='ZERO'){toast('Cancelled. Nothing was deleted.');return}
  ['rb_orders','rb_coupons','rb_audit','rb_broadcasts','rb_drawer','rb_expenses','rb_fixed','rb_optout','rb_vendors'].forEach(k=>localStorage.removeItem(k));
  localStorage.setItem('rb_order','1');
