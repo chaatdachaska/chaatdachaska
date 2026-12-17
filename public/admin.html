@@ -604,6 +604,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:0;box-s
 </form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="db-sync.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const fmt=n=>'₹'+(Math.round(n*100)/100).toLocaleString('en-IN',{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});

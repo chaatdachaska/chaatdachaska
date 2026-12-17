@@ -26,6 +26,7 @@ h2{margin:6px 16px 0;font-size:14px;color:#b09c8e;text-transform:uppercase;lette
 <header><img src="logo.png" alt=""><h1>Kitchen · Chaat Da Chaska</h1><span class="sp"></span><a href="home.html" id="homeLink">🏠 Home</a><span id="cnt"></span><button id="lang" type="button">हिंदी</button><button id="snd" type="button">🔔 Sound on</button><a href="index.html" id="billLink">← Billing</a></header>
 <main id="q"></main>
 <h2>Recently served</h2><div class="done" id="dn"></div>
+<script src="db-sync.js"></script>
 <script>
 // opened from the cashier's Bill desk page: no Home / admin links, and "Billing" goes back to the Bill desk
 try{if(sessionStorage.getItem("cc_desk")==="1"){document.getElementById("homeLink").remove();document.getElementById("billLink").href="billdesk.html"}}catch(e){}
